@@ -80,10 +80,10 @@ public class Conexao {
             stmt.execute(sqlPartidas);
             stmt.execute(sqlPopularConquistas);
 
-            System.out.println("✅ Banco de dados inicializado e populado com sucesso!");
+            System.out.println("Banco de dados inicializado e populado com sucesso!");
 
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao inicializar o banco de dados: " + e.getMessage());
+            System.err.println("Erro ao inicializar o banco de dados: " + e.getMessage());
         }
     }
 }
