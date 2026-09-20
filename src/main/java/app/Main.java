@@ -1,4 +1,10 @@
+package app;
+
 import java.util.Scanner;
+import modelo.Baralho;
+import modelo.Carta;
+import modelo.Mao;
+
 public class Main {
 	public static void main(String[] args) {
 		Scanner input = new Scanner(System.in);

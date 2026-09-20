@@ -1,3 +1,4 @@
+package modelo;
 public class Baralho {
 	private Carta[] cartas = new Carta[52];
 	private int indice = 0;

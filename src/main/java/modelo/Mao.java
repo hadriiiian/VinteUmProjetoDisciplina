@@ -1,3 +1,4 @@
+package modelo;
 public class Mao {
 	private Carta[] baralho = new Carta[12];
 	private int qtdCartas = 0;

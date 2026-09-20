@@ -1,3 +1,4 @@
+package modelo;
 public class Carta {
 	private String naipe;
 	private String numeracao;
