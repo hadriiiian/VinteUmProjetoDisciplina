@@ -1,7 +1,7 @@
 package modelo;
 
 public enum Conquista {
-	PRIMERA_VITORIA("Primeira Vitória!", "Vencer sua Primeira Partida."), 
+	PRIMEIRA_VITORIA("Primeira Vitória!", "Vencer sua Primeira Partida."), 
 	BLACKJACK_NATURAL("BlackJack Natural", "Conseguir 21 pontos com 2 cartas."), 
 	CINCO_CARTAS("Mão Cheia", "Acumular 5 cartas na mão sem estourar 21 pontos."), 
 	APOSTA_ALTA("High Roller", "Aposta 500 ou mais fichas numa única rodada."), 
