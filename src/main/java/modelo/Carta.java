@@ -24,6 +24,10 @@ public class Carta {
 	public int getValor() {
 		return valor;
 	}
+	
+	public String getDiretorio() {
+		return String.format("/baralho_PT_110x154/%s.png", toString());
+	}
  
 	public String toString() {
 		return String.format("%s de %s", numeracao, naipe);

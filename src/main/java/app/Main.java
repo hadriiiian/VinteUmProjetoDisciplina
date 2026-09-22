@@ -9,27 +9,27 @@ public class Main {
 	public static void main(String[] args) {
 		Scanner input = new Scanner(System.in);
 		
-		Baralho deck = new Baralho();
-		
-		Mao player = new Mao();
-		Mao cpu = new Mao();
+//		Baralho deck = new Baralho();
+//		
+//		Mao player = new Mao();
+//		Mao cpu = new Mao();
 		
 		System.out.printf("%s VINTE E UM %s%n", "=".repeat(6), "=".repeat(6));
 		
-		player.addCartas(deck.puxarCarta());
-		player.addCartas(deck.puxarCarta());
-		
+//		player.addCartas(deck.puxarCarta());
+//		player.addCartas(deck.puxarCarta());
+//		
 		System.out.printf("""
 				SUAS CARTAS SÃO:
 				%s
 				""", player.toString());
-		Carta cCpu = deck.puxarCarta();
-		
-		cpu.addCartas(cCpu);
+//		Carta cCpu = deck.puxarCarta();
+//		
+//		cpu.addCartas(cCpu);
 		System.out.printf("A PRIMEIRA CARTA QUE O ADVERSÁRIO RECEBEU FOI: %s.", cCpu.toString());
 		
-		cpu.addCartas(deck.puxarCarta());
-		
+//		cpu.addCartas(deck.puxarCarta());
+//		
 		System.out.println("=".repeat(12));
 		
 		while (true) {
