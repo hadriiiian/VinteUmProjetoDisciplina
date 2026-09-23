@@ -8,7 +8,6 @@ public class Jogo {
 	private Baralho b;
 	private Mao p;
 	private Mao c;
-	private Carta cartaCpuJogada;
 	
 	//getters
 	public Mao getP() {
@@ -18,12 +17,8 @@ public class Jogo {
 	public Mao getC() {
 		return c;
 	}
-	
-	public Carta getCartaCpuJogada() {
-		return cartaCpuJogada;
-	}
 
-	public Carta iniciar() {
+	public void iniciar() {
 		//jogador
 		b = new Baralho();
 		p = new Mao();
@@ -33,23 +28,19 @@ public class Jogo {
 		p.addCartas(b.puxarCarta());
 		
 		//cpu
-		Carta carta = b.puxarCarta();
 		Carta cartaEscondida = b.puxarCarta();
 
-		c.addCartas(carta);
 		c.addCartas(cartaEscondida);
-		
-		
-		return cartaEscondida;
-	}
+		c.addCartas(b.puxarCarta());
+		}
 	
-	public Carta jogadorComprar() {
+	public void jogadorComprar() {
 		Carta carta = b.puxarCarta();
 		p.addCartas(carta);
-
-		cartaCpuJogada = b.puxarCarta();
-		c.addCartas(cartaCpuJogada);
-		
-		return carta;
+	}
+	
+	public void cpuComprar() {
+		Carta carta = b.puxarCarta();
+		c.addCartas(carta);
 	}
 }
