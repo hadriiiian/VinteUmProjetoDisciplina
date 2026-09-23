@@ -56,7 +56,7 @@ public class TelaJogo extends JFrame {
 					botaoPuxar.setEnabled(false);
 					vencedor();
 				}
-				atualizarMesa();
+				atualizarMesa(true, game.getC().getBaralho()[0]);
 			}
 		});
 		botaoPuxar.setFocusable(false);
