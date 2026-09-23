@@ -1,8 +1,6 @@
 package gui;
 
 import modelo.Carta;
-//import modelo.Baralho;
-//import modelo.Mao;
 import logica.Jogo;
 
 import java.awt.*;
@@ -10,15 +8,21 @@ import java.awt.event.*;
 import java.net.URL;
 
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
 
 public class TelaJogo extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel fundo;
+	
+	//botões
 	private final JPanel painelBotoes = new JPanel();
-	private Jogo game = new Jogo();
+	private JButton botaoPuxar;
+	private JButton botaoFicar;
+	private JButton botaoRevanche;
+
+	//jogo
 	private JPanel painelJogo;
+	private Jogo game = new Jogo();
 	private JLabel resultado;
 	JLabel cartaEscondidaLabel;
 	
@@ -44,11 +48,31 @@ public class TelaJogo extends JFrame {
 		fundo = new JPanel();
 		fundo.setBackground(new Color(53, 101, 77));
 		setContentPane(fundo);
+		fundo.setLayout(null);
+		
+		painelBotoes.setBackground(new Color(94, 170, 132));
+		painelBotoes.setBounds(0, 520, 686, 43);
+		painelBotoes.setLayout(null);
+		
+		//botão de revanche
+		botaoRevanche = new JButton("Revanche");
+		botaoRevanche.setFont(new Font("Times New Normal", Font.PLAIN, 10));
+		botaoRevanche.setEnabled(false);
+		botaoRevanche.setFocusable(false);
+		botaoRevanche.setBounds(301, 12, 83, 23);
+		botaoRevanche.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				novaPartida();
+			}
+		});
+		painelBotoes.add(botaoRevanche);
 		
 		//botão de puxar carta
-		JButton botaoPuxar = new JButton("Puxar");
-		botaoPuxar.setFont(new Font("DejaVu Sans", Font.PLAIN, 10));
+		botaoPuxar = new JButton("Puxar");
+		botaoPuxar.setFont(new Font("Times New Normal", Font.PLAIN, 10));
 		botaoPuxar.setFocusable(false);
+		botaoPuxar.setFocusable(false);
+		botaoPuxar.setBounds(493, 12, 83, 23);
 		botaoPuxar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				game.jogadorComprar();
@@ -56,23 +80,22 @@ public class TelaJogo extends JFrame {
 					botaoPuxar.setEnabled(false);
 					vencedor();
 				}
-				atualizarMesa(true, game.getC().getBaralho()[0]);
+				atualizarMesa();
 			}
 		});
-		botaoPuxar.setFocusable(false);
-		botaoPuxar.setBounds(429, 12, 83, 23);
 		painelBotoes.add(botaoPuxar);
 		
 
 		//botão de ficar
-		JButton botaoFicar = new JButton("Ficar");
-		botaoFicar.setFont(new Font("DejaVu Sans", Font.PLAIN, 10));
-		botaoFicar.setBounds(173, 12, 83, 23);
+		botaoFicar = new JButton("Ficar");
+		botaoFicar.setFont(new Font("Times New Normal", Font.PLAIN, 10));
+		botaoFicar.setBounds(109, 12, 83, 23);
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				botaoPuxar.setEnabled(false);
 				botaoFicar.setEnabled(false);
+				botaoRevanche.setEnabled(true);
 				
 				while (game.getC().totalDePontosAtual() < 17) {
 					game.cpuComprar();
@@ -83,10 +106,6 @@ public class TelaJogo extends JFrame {
 				vencedor();
 			}
 		});
-		fundo.setLayout(null);
-		painelBotoes.setBackground(new Color(94, 170, 132));
-		painelBotoes.setBounds(0, 520, 686, 43);
-		painelBotoes.setLayout(null);
 		painelBotoes.add(botaoFicar);
 		
 		fundo.add(painelBotoes);
@@ -100,7 +119,7 @@ public class TelaJogo extends JFrame {
 		resultado.setForeground(new Color(212, 175, 55));
 		resultado.setFont(new Font("Times New Normal", Font.BOLD, 42));
 		resultado.setHorizontalAlignment(SwingConstants.CENTER);
-		resultado.setBounds(100, 200, 466, 60);
+		resultado.setBounds(100, 218, 466, 60);
 		
 		fundo.add(painelJogo);
 		
@@ -109,6 +128,18 @@ public class TelaJogo extends JFrame {
 	}	
 
 	//funcionalidades
+	private void novaPartida() {
+		game = new Jogo();
+		game.iniciar();
+		resultado.setText("");
+		
+		botaoRevanche.setEnabled(false);
+		botaoPuxar.setEnabled(true);
+		botaoFicar.setEnabled(true);
+		
+		atualizarMesa();
+	}
+	
 	private void vencedor() {
 		if (game.getC().totalDePontosAtual() > game.getP().totalDePontosAtual() || game.getP().totalDePontosAtual() > 21) {
 			resultado.setText("Você Perdeu!");
@@ -195,13 +226,6 @@ public class TelaJogo extends JFrame {
 		cartaEscondidaLabel = new JLabel(iconeCartaEscondida);
 		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
 		painelJogo.add(cartaEscondidaLabel);
-		
-		JLabel resultado_1 = new JLabel("");
-		resultado_1.setHorizontalAlignment(SwingConstants.CENTER);
-		resultado_1.setForeground(new Color(255, 215, 0));
-		resultado_1.setFont(new Font("Times New Normal", Font.BOLD, 40));
-		resultado_1.setBounds(203, 251, 260, 40);
-		painelJogo.add(resultado_1);
 		
 		//dealer
 		for (int i = 1; i < deckC.length; i++) {
