@@ -9,7 +9,7 @@ public class Baralho {
  
 		int indexCartas = 0;
  
-		String[] naipes = { "Copas", "Ouro", "Espadas", "Paus" };
+		String[] naipes = { "Copas", "Ouros", "Espadas", "Paus" };
  
 		String[] numeracoes = { "Ás", "2", "3", "4", "5", "6", "7", "8", "9", "10", "Valete", "Dama", "Rei" };
  

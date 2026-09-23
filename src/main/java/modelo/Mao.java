@@ -4,8 +4,9 @@ public class Mao {
 	private Carta[] baralho = new Carta[12];
 	private int qtdCartas = 0;
  
-	public void addCartas(Carta c) {
-		baralho[qtdCartas++] = c;
+	//getters
+	public Carta[] getBaralho() {
+		return baralho;
 	}
  
 	public int getQtdCartas() {
@@ -16,6 +17,14 @@ public class Mao {
 		if (indice < 0 || indice >= qtdCartas)
 			throw new IndexOutOfBoundsException("Carta inexistente: " + indice);
 		return baralho[indice];
+	}
+	
+	public void addCartas(Carta c) {
+		if (qtdCartas >= baralho.length) {
+			throw new IllegalStateException("Mão cheia");
+		}
+		
+		baralho[qtdCartas++] = c;
 	}
  
 	public int totalDePontosAtual() {

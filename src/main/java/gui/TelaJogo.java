@@ -1,22 +1,24 @@
 package gui;
 
+import modelo.Carta;
+import modelo.Baralho;
+import modelo.Mao;
+import logica.Jogo;
+
 import java.awt.*;
 import java.awt.event.*;
-import javax.swing.*;
+import java.net.URL;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
+import javax.swing.*;
 
 public class TelaJogo extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel fundo;
 	private final JPanel painelBotoes = new JPanel();
-
-	/**
-	 * Launch the application.
-	 */
+	private Jogo game = new Jogo();
+	private JPanel painelJogo;
+	
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -30,9 +32,6 @@ public class TelaJogo extends JFrame {
 		});
 	}
 
-	/**
-	 * Create the frame.
-	 */
 	public TelaJogo() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(600, 600);
@@ -42,6 +41,8 @@ public class TelaJogo extends JFrame {
 		fundo.setBackground(new Color(53, 101, 77));
 		setContentPane(fundo);
 		
+
+		//botão de ficar
 		JButton botaoFicar = new JButton("Ficar");
 		botaoFicar.setFont(new Font("DejaVu Sans", Font.PLAIN, 10));
 		botaoFicar.setBounds(140, 12, 83, 23);
@@ -56,11 +57,14 @@ public class TelaJogo extends JFrame {
 		painelBotoes.setLayout(null);
 		painelBotoes.add(botaoFicar);
 		
+		//botão de puxar carta
 		JButton botaoPuxar = new JButton("Puxar");
 		botaoPuxar.setFont(new Font("DejaVu Sans", Font.PLAIN, 10));
 		botaoPuxar.setFocusable(false);
 		botaoPuxar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				game.jogadorComprar();
+				atualizarMesa();
 			}
 		});
 		botaoPuxar.setFocusable(false);
@@ -69,17 +73,66 @@ public class TelaJogo extends JFrame {
 		
 		fundo.add(painelBotoes);
 		
-		JPanel painelJogo = new JPanel();
+		painelJogo = new JPanel();
 		painelJogo.setBackground(new Color(53, 101, 77));
 		painelJogo.setBounds(10, 10, 566, 500);
 		painelJogo.setLayout(null);
 		
-		ImageIcon iconeCartaEscondida = new ImageIcon(getClass().getResource("/baralho_PT_110x154/Verso Vermelho.png"));
-		JLabel cartaEscondida= new JLabel(iconeCartaEscondida);
-		cartaEscondida.setBounds(0, 0, 110, 154);
-		painelJogo.add(cartaEscondida);
-		
-		
 		fundo.add(painelJogo);
+		
+		Carta cartaEscondida = game.iniciar();
+		atualizarMesa();
 	}
+	
+	private void atualizarMesa() {
+
+		painelJogo.removeAll();
+		
+		Carta[] deckC = game.getC().getBaralho();
+		Carta[] deckP = game.getP().getBaralho();
+		
+		//carta escondida
+		ImageIcon iconeCartaEscondida = new ImageIcon(getClass().getResource("/baralho_PT_110x154/Verso Vermelho.png"));
+		JLabel cartaEscondidaLabel= new JLabel(iconeCartaEscondida);
+		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
+		painelJogo.add(cartaEscondidaLabel);
+		
+		//dealer
+		for (int i = 1; i < deckC.length; i++) {
+			Carta c = deckC[i];
+			if (c != null) {
+				String caminho = c.getDiretorio();
+				URL url = getClass().getResource(caminho);
+				
+				ImageIcon ic = new ImageIcon(url);
+				JLabel carta= new JLabel(ic);
+				
+				carta.setBounds(120 + (120 * (i - 1)), 0, 110, 154);
+				painelJogo.add(carta);
+			}
+		}
+		
+		//jogador
+		for (int i = 0; i < deckP.length; i++) {
+			Carta c = deckP[i];
+			if (c != null) {
+				String caminho = c.getDiretorio();
+				URL url = getClass().getResource(caminho);
+				
+				if(url == null) {
+					System.out.println("NAO ENCONTROU: " + caminho);
+					}
+				
+				ImageIcon ic = new ImageIcon(url);
+				JLabel carta= new JLabel(ic);
+				
+				carta.setBounds(i * 120, 346, 110, 154);
+				painelJogo.add(carta);
+			}
+		}
+		
+		painelJogo.revalidate();
+		painelJogo.repaint();
+	}
+
 }
