@@ -78,7 +78,7 @@ public class TelaJogo extends JFrame {
 				game.jogadorComprar();
 				if (game.getP().totalDePontosAtual() > 21) {
 					botaoPuxar.setEnabled(false);
-					vencedor();
+					encerrarPartida();
 				}
 				atualizarMesa();
 			}
@@ -93,17 +93,13 @@ public class TelaJogo extends JFrame {
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				botaoPuxar.setEnabled(false);
-				botaoFicar.setEnabled(false);
-				botaoRevanche.setEnabled(true);
-				
 				while (game.getC().totalDePontosAtual() < 17) {
 					game.cpuComprar();
 				}
 				
 				atualizarMesa(true, game.getC().getBaralho()[0]);
 				
-				vencedor();
+				encerrarPartida();
 			}
 		});
 		painelBotoes.add(botaoFicar);
@@ -138,6 +134,13 @@ public class TelaJogo extends JFrame {
 		botaoFicar.setEnabled(true);
 		
 		atualizarMesa();
+	}
+	
+	private void encerrarPartida() {
+		vencedor();
+		botaoPuxar.setEnabled(false);
+		botaoFicar.setEnabled(false);
+		botaoRevanche.setEnabled(true);
 	}
 	
 	private void vencedor() {
