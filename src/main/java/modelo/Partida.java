@@ -1,5 +1,7 @@
 package modelo;
 
+import java.util.Objects;
+
 public class Partida {
 	
 	private int id;
@@ -88,7 +90,7 @@ public class Partida {
 	}
 
 	public Partida(int id, int usuarioId, String nomeUsuario, String dataHora, int valorAposta, int pontosJogador,
-			int pontosBnaca, Resultado resultado, int variacaoFichas) {
+			int pontosBanca, Resultado resultado, int variacaoFichas) {
 		super();
 		this.id = id;
 		this.usuarioId = usuarioId;
@@ -96,12 +98,27 @@ public class Partida {
 		this.dataHora = dataHora;
 		this.valorAposta = valorAposta;
 		this.pontosJogador = pontosJogador;
-		this.pontosBanca = pontosBnaca;
+		this.pontosBanca = pontosBanca;
 		this.resultado = resultado;
 		this.variacaoFichas = variacaoFichas;
 	}
-
 	
+	public int hashCode() {
+		return Objects.hash(id);
+	}
+
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null)
+			return false;
+		if (getClass() != o.getClass())
+			return false;
+		
+		Partida outro = (Partida) o;
+		return id == outro.getId();
+	}
+
 	public String toString() {
 		return String.format("[%s] %s | Aposta: %d | Jogador (%d pts) vs Banca (%d pts) | Res: %s (%+d)",
 				dataHora, nomeUsuario, valorAposta, pontosJogador, pontosBanca, resultado, variacaoFichas);

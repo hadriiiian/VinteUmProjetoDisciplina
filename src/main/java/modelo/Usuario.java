@@ -5,6 +5,7 @@ import java.util.Objects;
 public class Usuario {
 	private int id;
 	private String nome;
+	private String email;
 	private int vitorias;
 	private int derrotas;
 	private int empates;
@@ -34,6 +35,12 @@ public class Usuario {
 	}
 	public String getNome() {
 		return nome;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public void setEmail(String email) {
+		this.email = email;
 	}
 	public int getVitorias() {
 		return vitorias;
