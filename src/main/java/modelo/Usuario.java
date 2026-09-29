@@ -52,6 +52,35 @@ public class Usuario {
 		return senhaHash;
 	}
 	
+	public void adicionarFichas(int quantidade) {
+		if (quantidade > 0) {
+			this.fichas += quantidade;
+		}
+	}
+	
+	public boolean removerFichas(int quantidade) {
+		if (quantidade > 0 && temFichas(quantidade)) {
+			this.fichas -= quantidade;
+			return true;
+		}
+		return false;
+	}
+	
+	public boolean temFichas(int quantidade) {
+		return this.fichas >= quantidade;
+	}
+	
+	
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) { return true;}
+		if(o == null || getClass() != o.getClass()) {return false;}
+		
+		Usuario outroUsuario = (Usuario) o;
+		
+		return this.id == outroUsuario.getId();
+	}
+	
 	public void registrar(Resultado r) {
 		switch(r) {
 		case VITORIA -> vitorias++;
@@ -61,6 +90,6 @@ public class Usuario {
 	}
 	
 	public String toString() {
-		return String.format("%s [%dV; %dE, %dD", nome, vitorias, empates, derrotas);
+		return String.format("%s [%dV; %dE, %dD]", nome, vitorias, empates, derrotas);
 	}
 }
