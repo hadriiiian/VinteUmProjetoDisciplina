@@ -1,5 +1,7 @@
 package modelo;
 
+import java.util.Objects;
+
 public class Usuario {
 	private int id;
 	private String nome;
@@ -87,6 +89,10 @@ public class Usuario {
 		case EMPATE -> empates++;
 		case DERROTA -> derrotas++;
 		}
+	}
+	
+	public int hashCode() {
+		return Objects.hash(id);
 	}
 	
 	public String toString() {
