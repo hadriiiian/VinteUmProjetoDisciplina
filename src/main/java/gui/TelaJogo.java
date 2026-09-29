@@ -1,6 +1,7 @@
 package gui;
 
 import modelo.Carta;
+import dados.UsuarioDAO;
 import logica.Jogo;
 
 import java.awt.*;
@@ -144,10 +145,17 @@ public class TelaJogo extends JFrame {
 	}
 	
 	private void vencedor() {
-		if (game.getC().totalDePontosAtual() > game.getP().totalDePontosAtual() || game.getP().totalDePontosAtual() > 21) {
+		int p = game.getP().totalDePontosAtual();
+		int c = game.getC().totalDePontosAtual();
+				
+		if(p > 21)
 			resultado.setText("Você Perdeu!");
-		} else if (game.getC().totalDePontosAtual() < game.getP().totalDePontosAtual() || game.getC().totalDePontosAtual() > 21) {
+		else if(c > 21)
+			resultado.setText("Você Ganhou!!");
+		else if (p > c) {
 			resultado.setText("Você Ganhou!");
+		} else if (c > p) {
+			resultado.setText("Você Perdeu!");
 		} else {
 			resultado.setText("Empate!");
 		}
