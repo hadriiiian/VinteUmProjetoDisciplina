@@ -1,7 +1,6 @@
 package gui;
 
 import modelo.Carta;
-import dados.UsuarioDAO;
 import logica.Jogo;
 
 import java.awt.*;
@@ -10,7 +9,7 @@ import java.net.URL;
 
 import javax.swing.*;
 
-public class TelaJogo extends JFrame {
+public class TelaJogoSolo extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel fundo;
@@ -31,7 +30,7 @@ public class TelaJogo extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					TelaJogo frame = new TelaJogo();
+					TelaJogoSolo frame = new TelaJogoSolo();
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -40,21 +39,35 @@ public class TelaJogo extends JFrame {
 		});
 	}
 
-	public TelaJogo() {
-		setBackground(new Color(162, 206, 184));
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setSize(700, 600);
-		setLocationRelativeTo(null);
-		setResizable(false);
-		fundo = new JPanel();
-		fundo.setBackground(new Color(53, 101, 77));
-		setContentPane(fundo);
-		fundo.setLayout(null);
-		
-		painelBotoes.setBackground(new Color(94, 170, 132));
-		painelBotoes.setBounds(0, 520, 686, 43);
-		painelBotoes.setLayout(null);
-		
+	public TelaJogoSolo() {
+		desenhar();
+		fundo();
+		painelBotoes();
+		painelJogo();
+		game.iniciar();
+		atualizarMesa();
+	}	
+
+	//desenhar na tela
+	private void painelJogo() {
+		painelJogo = new JPanel();
+		painelJogo.setBackground(new Color(53, 101, 77));
+		painelJogo.setBounds(10, 10, 666, 500);
+		painelJogo.setLayout(null);
+		resultado();
+		fundo.add(painelJogo);
+	}
+
+	private void resultado() {
+		resultado = new JLabel("");
+		resultado.setForeground(new Color(212, 175, 55));
+		resultado.setFont(new Font("Times New Normal", Font.BOLD, 42));
+		resultado.setHorizontalAlignment(SwingConstants.CENTER);
+		resultado.setBounds(100, 218, 466, 60);
+	}
+
+	private void botoes() {
+
 		//botão de revanche
 		botaoRevanche = new JButton("Revanche");
 		botaoRevanche.setFont(new Font("Times New Normal", Font.PLAIN, 10));
@@ -104,25 +117,30 @@ public class TelaJogo extends JFrame {
 			}
 		});
 		painelBotoes.add(botaoFicar);
-		
+	}
+
+	private void painelBotoes() {
+		painelBotoes.setBackground(new Color(94, 170, 132));
+		painelBotoes.setBounds(0, 520, 686, 43);
+		painelBotoes.setLayout(null);
+		botoes();
 		fundo.add(painelBotoes);
-		
-		painelJogo = new JPanel();
-		painelJogo.setBackground(new Color(53, 101, 77));
-		painelJogo.setBounds(10, 10, 666, 500);
-		painelJogo.setLayout(null);
-		
-		resultado = new JLabel("");
-		resultado.setForeground(new Color(212, 175, 55));
-		resultado.setFont(new Font("Times New Normal", Font.BOLD, 42));
-		resultado.setHorizontalAlignment(SwingConstants.CENTER);
-		resultado.setBounds(100, 218, 466, 60);
-		
-		fundo.add(painelJogo);
-		
-		game.iniciar();
-		atualizarMesa();
-	}	
+	}
+
+	private void fundo() {
+		fundo = new JPanel();
+		fundo.setBackground(new Color(53, 101, 77));
+		setContentPane(fundo);
+		fundo.setLayout(null);		
+	}
+
+	private void desenhar() {
+		setBackground(new Color(162, 206, 184));
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setSize(700, 600);
+		setLocationRelativeTo(null);
+		setResizable(false);
+	}
 
 	//funcionalidades
 	private void novaPartida() {

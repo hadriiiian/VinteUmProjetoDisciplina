@@ -39,9 +39,6 @@ public class Usuario {
 	public String getEmail() {
 		return email;
 	}
-	public void setEmail(String email) {
-		this.email = email;
-	}
 	public int getVitorias() {
 		return vitorias;
 	}
@@ -59,6 +56,11 @@ public class Usuario {
 	}
 	public String getSenhaHash() {
 		return senhaHash;
+	}
+	
+	//setters
+	public void setEmail(String email) {
+		this.email = email;
 	}
 	
 	public void adicionarFichas(int quantidade) {

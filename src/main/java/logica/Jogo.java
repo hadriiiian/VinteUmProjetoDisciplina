@@ -43,4 +43,31 @@ public class Jogo {
 		Carta carta = b.puxarCarta();
 		c.addCartas(carta);
 	}
+
+	public boolean isEstourou() {
+		return (p.totalDePontosAtual() > 21);
+	}
+
+	public String resultado() {
+		int p = this.p.totalDePontosAtual();
+		int c = this.c.totalDePontosAtual();
+				
+		if(p > 21)
+			return "Você Perdeu!";
+		if(c > 21)
+			return "Você Ganhou!";
+		if (p > c) 
+			return "Você Ganhou!";
+		if (c > p) 
+			return "Você Perdeu!";
+		return "Empate!";
+	}
+
+	public void turnoCpu() {
+		while (c.totalDePontosAtual() < 17) {
+			cpuComprar();
+		}
+	}
+	
+	
 }
