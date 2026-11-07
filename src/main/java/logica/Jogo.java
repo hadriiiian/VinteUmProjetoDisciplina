@@ -32,7 +32,7 @@ public class Jogo {
 
 		c.addCartas(cartaEscondida);
 		c.addCartas(b.puxarCarta());
-		}
+	}
 	
 	public void jogadorComprar() {
 		Carta carta = b.puxarCarta();

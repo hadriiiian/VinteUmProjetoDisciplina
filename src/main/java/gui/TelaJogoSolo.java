@@ -29,11 +29,11 @@ public class TelaJogoSolo extends JFrame {
 	public TelaJogoSolo() {
 		desenhar();
 		fundo();
-		painelBotoes();
+		rodape();
 		painelJogo();
 		game.iniciar();
-		atualizarMesa(false);
-	}	
+		atualizarMesa();
+	}		
 
 	//desenhar na tela
 	private void resultado() {
@@ -91,7 +91,7 @@ public class TelaJogoSolo extends JFrame {
 		painelBotoes.add(botaoFicar);
 	}
 
-	private void painelBotoes() {
+	private void rodape() {
 		painelBotoes.setBackground(new Color(0x703A2E));
 		painelBotoes.setBounds(0, 520, 686, 43);
 		painelBotoes.setLayout(null);
@@ -112,7 +112,7 @@ public class TelaJogoSolo extends JFrame {
 		fundo = new JPanel();
 		fundo.setBackground(new Color(53, 101, 77));
 		setContentPane(fundo);
-		fundo.setLayout(null);		
+		fundo.setLayout(null);
 	}
 
 	private void desenhar() {
