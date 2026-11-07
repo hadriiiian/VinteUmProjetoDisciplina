@@ -25,19 +25,6 @@ public class TelaJogoSolo extends JFrame {
 	private Jogo game = new Jogo();
 	private JLabel resultado;
 	JLabel cartaEscondidaLabel;
-	
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					TelaJogoSolo frame = new TelaJogoSolo();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
 
 	public TelaJogoSolo() {
 		desenhar();
@@ -45,23 +32,14 @@ public class TelaJogoSolo extends JFrame {
 		painelBotoes();
 		painelJogo();
 		game.iniciar();
-		atualizarMesa();
+		atualizarMesa(false);
 	}	
 
 	//desenhar na tela
-	private void painelJogo() {
-		painelJogo = new JPanel();
-		painelJogo.setBackground(new Color(53, 101, 77));
-		painelJogo.setBounds(10, 10, 666, 500);
-		painelJogo.setLayout(null);
-		resultado();
-		fundo.add(painelJogo);
-	}
-
 	private void resultado() {
 		resultado = new JLabel("");
 		resultado.setForeground(new Color(212, 175, 55));
-		resultado.setFont(new Font("Times New Normal", Font.BOLD, 42));
+		resultado.setFont(new Font("Times New Roman", Font.BOLD, 42));
 		resultado.setHorizontalAlignment(SwingConstants.CENTER);
 		resultado.setBounds(100, 218, 466, 60);
 	}
@@ -70,7 +48,7 @@ public class TelaJogoSolo extends JFrame {
 
 		//botão de revanche
 		botaoRevanche = new JButton("Revanche");
-		botaoRevanche.setFont(new Font("Times New Normal", Font.PLAIN, 10));
+		botaoRevanche.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoRevanche.setEnabled(false);
 		botaoRevanche.setFocusable(false);
 		botaoRevanche.setBounds(301, 12, 83, 23);
@@ -83,18 +61,16 @@ public class TelaJogoSolo extends JFrame {
 		
 		//botão de puxar carta
 		botaoPuxar = new JButton("Puxar");
-		botaoPuxar.setFont(new Font("Times New Normal", Font.PLAIN, 10));
-		botaoPuxar.setFocusable(false);
+		botaoPuxar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoPuxar.setFocusable(false);
 		botaoPuxar.setBounds(493, 12, 83, 23);
 		botaoPuxar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				game.jogadorComprar();
-				if (game.getP().totalDePontosAtual() > 21) {
-					botaoPuxar.setEnabled(false);
+				if (game.isEstourou()) {
 					encerrarPartida();
 				}
-				atualizarMesa();
+				atualizarMesa(game.isEstourou());
 			}
 		});
 		painelBotoes.add(botaoPuxar);
@@ -102,17 +78,13 @@ public class TelaJogoSolo extends JFrame {
 
 		//botão de ficar
 		botaoFicar = new JButton("Ficar");
-		botaoFicar.setFont(new Font("Times New Normal", Font.PLAIN, 10));
+		botaoFicar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoFicar.setBounds(109, 12, 83, 23);
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				while (game.getC().totalDePontosAtual() < 17) {
-					game.cpuComprar();
-				}
-				
-				atualizarMesa(true, game.getC().getBaralho()[0]);
-				
+				game.turnoCpu();
+				atualizarMesa(true);
 				encerrarPartida();
 			}
 		});
@@ -120,13 +92,22 @@ public class TelaJogoSolo extends JFrame {
 	}
 
 	private void painelBotoes() {
-		painelBotoes.setBackground(new Color(94, 170, 132));
+		painelBotoes.setBackground(new Color(0x703A2E));
 		painelBotoes.setBounds(0, 520, 686, 43);
 		painelBotoes.setLayout(null);
 		botoes();
 		fundo.add(painelBotoes);
 	}
 
+	private void painelJogo() {
+		painelJogo = new JPanel();
+		painelJogo.setBackground(new Color(53, 101, 77));
+		painelJogo.setBounds(10, 10, 666, 500);
+		painelJogo.setLayout(null);
+		resultado();
+		fundo.add(painelJogo);
+	}
+	
 	private void fundo() {
 		fundo = new JPanel();
 		fundo.setBackground(new Color(53, 101, 77));
@@ -156,32 +137,13 @@ public class TelaJogoSolo extends JFrame {
 	}
 	
 	private void encerrarPartida() {
-		vencedor();
+		resultado.setText(game.resultado());
 		botaoPuxar.setEnabled(false);
 		botaoFicar.setEnabled(false);
 		botaoRevanche.setEnabled(true);
 	}
 	
-	private void vencedor() {
-		int p = game.getP().totalDePontosAtual();
-		int c = game.getC().totalDePontosAtual();
-				
-		if(p > 21)
-			resultado.setText("Você Perdeu!");
-		else if(c > 21)
-			resultado.setText("Você Ganhou!!");
-		else if (p > c) {
-			resultado.setText("Você Ganhou!");
-		} else if (c > p) {
-			resultado.setText("Você Perdeu!");
-		} else {
-			resultado.setText("Empate!");
-		}
-		resultado.repaint();
-	}
-	
-	private void atualizarMesa(boolean ficar, Carta escondida) {
-
+	private void atualizarMesa(boolean revelarCpu) {
 		painelJogo.removeAll();
 		painelJogo.add(resultado);
 		
@@ -189,16 +151,9 @@ public class TelaJogoSolo extends JFrame {
 		Carta[] deckP = game.getP().getBaralho();
 		
 		//carta escondida
-		ImageIcon iconeCartaEscondida;
-		if (ficar == true) {
-			String caminho = escondida.getDiretorio();
-			URL url = getClass().getResource(caminho);
-			
-			iconeCartaEscondida = new ImageIcon(url);
-		} else {
-			iconeCartaEscondida = new ImageIcon(getClass().getResource("/baralho_PT_110x154/Verso Vermelho.png"));
-		}
-		cartaEscondidaLabel = new JLabel(iconeCartaEscondida);
+		String way = revelarCpu && deckC[0] != null ? deckC[0].getDiretorio() : "/baralho_PT_110x154/Verso Vermelho.png";
+		
+		cartaEscondidaLabel = criarLabelCarta(way);
 		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
 		painelJogo.add(cartaEscondidaLabel);
 		
@@ -206,14 +161,9 @@ public class TelaJogoSolo extends JFrame {
 		for (int i = 1; i < deckC.length; i++) {
 			Carta c = deckC[i];
 			if (c != null) {
-				String caminho = c.getDiretorio();
-				URL url = getClass().getResource(caminho);
-				
-				ImageIcon ic = new ImageIcon(url);
-				JLabel carta= new JLabel(ic);
-				
-				carta.setBounds(120 + (120 * (i - 1)), 0, 110, 154);
-				painelJogo.add(carta);
+				JLabel carta = criarLabelCarta(c.getDiretorio());
+				carta.setBounds(120 * i, 0, 110, 154);
+	            painelJogo.add(carta);
 			}
 		}
 		
@@ -222,15 +172,7 @@ public class TelaJogoSolo extends JFrame {
 			Carta c = deckP[i];
 			if (c != null) {
 				String caminho = c.getDiretorio();
-				URL url = getClass().getResource(caminho);
-				
-				if(url == null) {
-					System.out.println("NAO ENCONTROU: " + caminho);
-					}
-				
-				ImageIcon ic = new ImageIcon(url);
-				JLabel carta= new JLabel(ic);
-				
+				JLabel carta = criarLabelCarta(caminho);
 				carta.setBounds(i * 120, 346, 110, 154);
 				painelJogo.add(carta);
 			}
@@ -238,60 +180,31 @@ public class TelaJogoSolo extends JFrame {
 		
 		painelJogo.revalidate();
 		painelJogo.repaint();
+	}
+	
+	private JLabel criarLabelCarta(String way) {
+		URL url = getClass().getResource(way);
+		if (url == null) {
+	        return new JLabel();
+		}
+		return new JLabel(new ImageIcon(url));
 	}
 
 	private void atualizarMesa() {
-
-		painelJogo.removeAll();
-		painelJogo.add(resultado);
-
-		
-		Carta[] deckC = game.getC().getBaralho();
-		Carta[] deckP = game.getP().getBaralho();
-		
-		//carta escondida
-		ImageIcon iconeCartaEscondida = new ImageIcon(getClass().getResource("/baralho_PT_110x154/Verso Vermelho.png"));
-		
-		cartaEscondidaLabel = new JLabel(iconeCartaEscondida);
-		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
-		painelJogo.add(cartaEscondidaLabel);
-		
-		//dealer
-		for (int i = 1; i < deckC.length; i++) {
-			Carta c = deckC[i];
-			if (c != null) {
-				String caminho = c.getDiretorio();
-				URL url = getClass().getResource(caminho);
-				
-				ImageIcon ic = new ImageIcon(url);
-				JLabel carta= new JLabel(ic);
-				
-				carta.setBounds(120 + (120 * (i - 1)), 0, 110, 154);
-				painelJogo.add(carta);
+		atualizarMesa(false);
+	}
+	
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					TelaJogoSolo frame = new TelaJogoSolo();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
 			}
-		}
-		
-		//jogador
-		for (int i = 0; i < deckP.length; i++) {
-			Carta c = deckP[i];
-			if (c != null) {
-				String caminho = c.getDiretorio();
-				URL url = getClass().getResource(caminho);
-				
-				if(url == null) {
-					System.out.println("NAO ENCONTROU: " + caminho);
-					}
-				
-				ImageIcon ic = new ImageIcon(url);
-				JLabel carta= new JLabel(ic);
-				
-				carta.setBounds(i * 120, 346, 110, 154);
-				painelJogo.add(carta);
-			}
-		}
-		
-		painelJogo.revalidate();
-		painelJogo.repaint();
+		});
 	}
 }
 
