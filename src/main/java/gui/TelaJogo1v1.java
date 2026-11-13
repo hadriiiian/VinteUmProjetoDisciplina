@@ -27,6 +27,7 @@ public class TelaJogo1v1 extends JFrame {
 	JLabel cartaEscondidaLabel;
 
 	public TelaJogo1v1() {
+		ToolTipManager.sharedInstance().setInitialDelay(200);
 		desenhar();
 		fundo();
 		rodape();
@@ -152,7 +153,7 @@ public class TelaJogo1v1 extends JFrame {
 		
 		//carta escondida
 		String way = revelarCpu && deckC[0] != null ? deckC[0].getDiretorio() : "/baralho_PT_110x154/Verso Vermelho.png";
-		
+
 		cartaEscondidaLabel = criarLabelCarta(way);
 		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
 		painelJogo.add(cartaEscondidaLabel);
@@ -172,9 +173,19 @@ public class TelaJogo1v1 extends JFrame {
 		for (int i = 0; i < deckP.length; i++) {
 			Carta c = deckP[i];
 			if (c != null) {
-				String caminho = c.getDiretorio();
+				//a primeira carta do jogador fica virada até o fim da rodada!
+				boolean virada = (i == 0 && !revelarCpu);
+
+				//usa o verso quando a carta está virada
+				String caminho = virada ? "/baralho_PT_110x154/Verso Vermelho.png" : c.getDiretorio();
 				JLabel carta = criarLabelCarta(caminho);
 				carta.setBounds(i * 120, 346, 110, 154);
+
+				//dica mostrando qual é a carta, só enquanto ela está ainda virada!!
+				if (virada) {
+					carta.setToolTipText("Sua carta: " + c + " (" + c.getValor() + " pontos)");
+				}
+
 				painelJogo.add(carta);
 			}
 		}
@@ -199,7 +210,7 @@ public class TelaJogo1v1 extends JFrame {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					TelaJogoSolo frame = new TelaJogoSolo();
+					TelaJogo1v1 frame = new TelaJogo1v1();
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
