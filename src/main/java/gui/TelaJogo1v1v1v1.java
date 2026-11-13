@@ -165,6 +165,11 @@ public class TelaJogo1v1v1v1 extends JFrame {
 				if (jogador == 0) {
 					carta = criarLabelCarta(way);
 					carta.setBounds(inicio + i * 120, 416, 110, 154);
+
+					//dica só na carta virada do jogador de baixo (os outros jogadores não têm)
+					if (i == 0 && !revelar) {
+						carta.setToolTipText("Sua carta virada: " + deck[0].toString());
+					}
 				} else if (jogador == 1) {
 					carta = criarLabelCartaDeitada(way, true);
 					carta.setBounds(28, inicioLateral + i * 120, 154, 110);
@@ -205,7 +210,7 @@ public class TelaJogo1v1v1v1 extends JFrame {
 		BufferedImage deitada = new BufferedImage(altura, largura, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g = deitada.createGraphics();
 
-		//move o ponto de origem e gira  (pra direita ou pra esquerda)
+		//move o ponto de origem e gira 90 graus (pra direita ou pra esquerda)
 		if (horario) {
 			g.translate(altura, 0);
 			g.rotate(Math.PI / 2);
