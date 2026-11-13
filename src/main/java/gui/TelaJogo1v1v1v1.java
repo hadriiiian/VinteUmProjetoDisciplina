@@ -236,3 +236,4 @@ public class TelaJogo1v1v1v1 extends JFrame {
 		frame.setVisible(true);
 	}
 }
+
