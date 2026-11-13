@@ -117,6 +117,7 @@ public class TelaJogoSolo extends JFrame {
 
 	private void desenhar() {
 		setBackground(new Color(162, 206, 184));
+		setTitle("Partida");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(700, 600);
 		setLocationRelativeTo(null);

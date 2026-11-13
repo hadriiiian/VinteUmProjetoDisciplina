@@ -22,7 +22,7 @@ public class TelaJogo1v1v1 extends JFrame {
 
 	//jogo
 	private JPanel painelJogo;
-	private Jogo game = new Jogo();
+//	private Jogo game = new Jogo();
 	private JLabel resultado;
 	JLabel cartaEscondidaLabel;
 
@@ -31,8 +31,8 @@ public class TelaJogo1v1v1 extends JFrame {
 		fundo();
 		rodape();
 		painelJogo();
-		game.iniciar();
-		atualizarMesa();
+//		game.iniciar();
+//		atualizarMesa();
 	}		
 
 	//desenhar na tela
@@ -53,9 +53,10 @@ public class TelaJogo1v1v1 extends JFrame {
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				game.turnoCpu();
-				atualizarMesa(true);
-				encerrarPartida();
+//				game.turnoCpu();
+//				atualizarMesa(true);
+//				encerrarPartida();
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
 		painelBotoes.add(botaoFicar);
@@ -63,12 +64,13 @@ public class TelaJogo1v1v1 extends JFrame {
 		//botão de revanche
 		botaoRevanche = new JButton("Revanche");
 		botaoRevanche.setFont(new Font("Times New Roman", Font.PLAIN, 16));
-		botaoRevanche.setEnabled(false);
+		botaoRevanche.setEnabled(true);
 		botaoRevanche.setFocusable(false);
 		botaoRevanche.setBounds(botaoFicar.getX() + 200, 12, 100, 37);
 		botaoRevanche.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				novaPartida();
+//				novaPartida();
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
 		painelBotoes.add(botaoRevanche);
@@ -80,11 +82,12 @@ public class TelaJogo1v1v1 extends JFrame {
 		botaoPuxar.setBounds(botaoRevanche.getX() + 200, 12, 100, 37);
 		botaoPuxar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				game.jogadorComprar();
-				if (game.isEstourou()) {
-					encerrarPartida();
-				}
-				atualizarMesa(game.isEstourou());
+//				game.jogadorComprar();
+//				if (game.isEstourou()) {
+//					encerrarPartida();
+//				}
+//				atualizarMesa(game.isEstourou());
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
 		painelBotoes.add(botaoPuxar);
@@ -94,7 +97,7 @@ public class TelaJogo1v1v1 extends JFrame {
 
 	private void rodape() {
 		painelBotoes.setBackground(new Color(0x703A2E));
-		painelBotoes.setBounds(0, 602, 900, 60);
+		painelBotoes.setBounds(0, 598, 900, 60);
 		painelBotoes.setLayout(null);
 		botoes();
 		fundo.add(painelBotoes);
@@ -126,82 +129,83 @@ public class TelaJogo1v1v1 extends JFrame {
 
 	private void desenhar() {
 		setBackground(new Color(162, 206, 184));
+		setTitle("Partida");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setSize(900, 700);
+		setSize(890, 690);
 		setLocationRelativeTo(null);
 		setResizable(false);
 	}
 
 	//funcionalidades
-	private void novaPartida() {
-		game = new Jogo();
-		game.iniciar();
-		resultado.setText("");
-		
-		botaoRevanche.setEnabled(false);
-		botaoPuxar.setEnabled(true);
-		botaoFicar.setEnabled(true);
-		
-		atualizarMesa();
-	}
-	
-	private void encerrarPartida() {
-		resultado.setText(game.resultado());
-		botaoPuxar.setEnabled(false);
-		botaoFicar.setEnabled(false);
-		botaoRevanche.setEnabled(true);
-	}
-	
-	private void atualizarMesa(boolean revelarCpu) {
-		painelJogo.removeAll();
-		painelJogo.add(resultado);
-		
-		Carta[] deckC = game.getC().getBaralho();
-		Carta[] deckP = game.getP().getBaralho();
-		
-		//carta escondida
-		String way = revelarCpu && deckC[0] != null ? deckC[0].getDiretorio() : "/baralho_PT_110x154/Verso Vermelho.png";
-		
-		cartaEscondidaLabel = criarLabelCarta(way);
-		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
-		painelJogo.add(cartaEscondidaLabel);
-		
-		//dealer
-		for (int i = 1; i < deckC.length; i++) {
-			Carta c = deckC[i];
-			if (c != null) {
-				JLabel carta = criarLabelCarta(c.getDiretorio());
-				carta.setBounds(120 * i, 0, 110, 154);
-	            painelJogo.add(carta);
-			}
-		}
-		
-		//jogador
-		for (int i = 0; i < deckP.length; i++) {
-			Carta c = deckP[i];
-			if (c != null) {
-				String caminho = c.getDiretorio();
-				JLabel carta = criarLabelCarta(caminho);
-				carta.setBounds(i * 120, 346, 110, 154);
-				painelJogo.add(carta);
-			}
-		}
-		
-		painelJogo.revalidate();
-		painelJogo.repaint();
-	}
-	
-	private JLabel criarLabelCarta(String way) {
-		URL url = getClass().getResource(way);
-		if (url == null) {
-	        return new JLabel();
-		}
-		return new JLabel(new ImageIcon(url));
-	}
-
-	private void atualizarMesa() {
-		atualizarMesa(false);
-	}
+//	private void novaPartida() {
+//		game = new Jogo();
+//		game.iniciar();
+//		resultado.setText("");
+//		
+//		botaoRevanche.setEnabled(false);
+//		botaoPuxar.setEnabled(true);
+//		botaoFicar.setEnabled(true);
+//		
+//		atualizarMesa();
+//	}
+//	
+//	private void encerrarPartida() {
+//		resultado.setText(game.resultado());
+//		botaoPuxar.setEnabled(false);
+//		botaoFicar.setEnabled(false);
+//		botaoRevanche.setEnabled(true);
+//	}
+//	
+//	private void atualizarMesa(boolean revelarCpu) {
+//		painelJogo.removeAll();
+//		painelJogo.add(resultado);
+//		
+//		Carta[] deckC = game.getC().getBaralho();
+//		Carta[] deckP = game.getP().getBaralho();
+//		
+//		//carta escondida
+//		String way = revelarCpu && deckC[0] != null ? deckC[0].getDiretorio() : "/baralho_PT_110x154/Verso Vermelho.png";
+//		
+//		cartaEscondidaLabel = criarLabelCarta(way);
+//		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
+//		painelJogo.add(cartaEscondidaLabel);
+//		
+//		//dealer
+//		for (int i = 1; i < deckC.length; i++) {
+//			Carta c = deckC[i];
+//			if (c != null) {
+//				JLabel carta = criarLabelCarta(c.getDiretorio());
+//				carta.setBounds(120 * i, 0, 110, 154);
+//	            painelJogo.add(carta);
+//			}
+//		}
+//		
+//		//jogador
+//		for (int i = 0; i < deckP.length; i++) {
+//			Carta c = deckP[i];
+//			if (c != null) {
+//				String caminho = c.getDiretorio();
+//				JLabel carta = criarLabelCarta(caminho);
+//				carta.setBounds(i * 120, 346, 110, 154);
+//				painelJogo.add(carta);
+//			}
+//		}
+//		
+//		painelJogo.revalidate();
+//		painelJogo.repaint();
+//	}
+//	
+//	private JLabel criarLabelCarta(String way) {
+//		URL url = getClass().getResource(way);
+//		if (url == null) {
+//	        return new JLabel();
+//		}
+//		return new JLabel(new ImageIcon(url));
+//	}
+//
+//	private void atualizarMesa() {
+//		atualizarMesa(false);
+//	}
 	
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
