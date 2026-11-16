@@ -1,7 +1,7 @@
 package gui;
 
 import modelo.Carta;
-import logica.Jogo;
+import logica.JogoMultiplayer;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -14,17 +14,14 @@ public class TelaJogo1v1 extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel fundo;
 	
-	//botões
 	private final JPanel painelBotoes = new JPanel();
 	private JButton botaoPuxar;
 	private JButton botaoFicar;
 	private JButton botaoRevanche;
 
-	//jogo
 	private JPanel painelJogo;
-	private Jogo game = new Jogo();
+	private JogoMultiplayer game = new JogoMultiplayer(2);
 	private JLabel resultado;
-	JLabel cartaEscondidaLabel;
 
 	public TelaJogo1v1() {
 		ToolTipManager.sharedInstance().setInitialDelay(200);
@@ -36,7 +33,6 @@ public class TelaJogo1v1 extends JFrame {
 		atualizarMesa();
 	}		
 
-	//desenhar na tela
 	private void resultado() {
 		resultado = new JLabel("");
 		resultado.setForeground(new Color(212, 175, 55));
@@ -46,47 +42,36 @@ public class TelaJogo1v1 extends JFrame {
 	}
 
 	private void botoes() {
-
-		//botão de revanche
 		botaoRevanche = new JButton("Revanche");
 		botaoRevanche.setFont(new Font("Times New Roman", Font.PLAIN, 10));
-		botaoRevanche.setEnabled(false);
+		botaoRevanche.setEnabled(true);
 		botaoRevanche.setFocusable(false);
 		botaoRevanche.setBounds(301, 12, 83, 23);
 		botaoRevanche.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				novaPartida();
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
 		painelBotoes.add(botaoRevanche);
 		
-		//botão de puxar carta
 		botaoPuxar = new JButton("Puxar");
 		botaoPuxar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoPuxar.setFocusable(false);
 		botaoPuxar.setBounds(493, 12, 83, 23);
 		botaoPuxar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				game.jogadorComprar();
-				if (game.isEstourou()) {
-					encerrarPartida();
-				}
-				atualizarMesa(game.isEstourou());
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
 		painelBotoes.add(botaoPuxar);
-		
 
-		//botão de ficar
 		botaoFicar = new JButton("Ficar");
 		botaoFicar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoFicar.setBounds(109, 12, 83, 23);
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				game.turnoCpu();
-				atualizarMesa(true);
-				encerrarPartida();
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
 		painelBotoes.add(botaoFicar);
@@ -118,72 +103,43 @@ public class TelaJogo1v1 extends JFrame {
 
 	private void desenhar() {
 		setBackground(new Color(162, 206, 184));
+		setTitle("Partida 1v1");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(700, 600);
 		setLocationRelativeTo(null);
 		setResizable(false);
 	}
 
-	//funcionalidades
-	private void novaPartida() {
-		game = new Jogo();
-		game.iniciar();
-		resultado.setText("");
-		
-		botaoRevanche.setEnabled(false);
-		botaoPuxar.setEnabled(true);
-		botaoFicar.setEnabled(true);
-		
-		atualizarMesa();
-	}
-	
-	private void encerrarPartida() {
-		resultado.setText(game.resultado());
-		botaoPuxar.setEnabled(false);
-		botaoFicar.setEnabled(false);
-		botaoRevanche.setEnabled(true);
-	}
-	
-	private void atualizarMesa(boolean revelarCpu) {
+	private void atualizarMesa() {
 		painelJogo.removeAll();
 		painelJogo.add(resultado);
 		
-		Carta[] deckC = game.getC().getBaralho();
-		Carta[] deckP = game.getP().getBaralho();
-		
-		//carta escondida
-		String way = revelarCpu && deckC[0] != null ? deckC[0].getDiretorio() : "/baralho_PT_110x154/Verso Vermelho.png";
-
-		cartaEscondidaLabel = criarLabelCarta(way);
-		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
-		painelJogo.add(cartaEscondidaLabel);
-		
-		
-		//dealer
-		for (int i = 1; i < deckC.length; i++) {
-			Carta c = deckC[i];
+		// adversario (jogador 1 no topo)
+		Carta[] deckAdv = game.getMao(1).getBaralho();
+		for (int i = 0; i < game.getMao(1).getQtdCartas(); i++) {
+			Carta c = deckAdv[i];
 			if (c != null) {
-				JLabel carta = criarLabelCarta(c.getDiretorio());
+				// primeira carta do adversario fica virada
+				String caminho = (i == 0) ? "/baralho_PT_110x154/Verso Vermelho.png" : c.getDiretorio();
+				JLabel carta = criarLabelCarta(caminho);
 				carta.setBounds(120 * i, 0, 110, 154);
-	            painelJogo.add(carta);
+				painelJogo.add(carta);
 			}
 		}
 		
-		//jogador
-		for (int i = 0; i < deckP.length; i++) {
+		// jogador local (jogador 0 embaixo)
+		Carta[] deckP = game.getMao(0).getBaralho();
+		for (int i = 0; i < game.getMao(0).getQtdCartas(); i++) {
 			Carta c = deckP[i];
 			if (c != null) {
-				//a primeira carta do jogador fica virada até o fim da rodada!
-				boolean virada = (i == 0 && !revelarCpu);
-
-				//usa o verso quando a carta está virada
+				// primeira carta do jogador fica virada com dica de mouse
+				boolean virada = (i == 0);
 				String caminho = virada ? "/baralho_PT_110x154/Verso Vermelho.png" : c.getDiretorio();
 				JLabel carta = criarLabelCarta(caminho);
 				carta.setBounds(i * 120, 346, 110, 154);
 
-				//dica mostrando qual é a carta, só enquanto ela está ainda virada!!
 				if (virada) {
-					carta.setToolTipText("Sua carta: " + c + " (" + c.getValor() + " pontos)");
+					carta.setToolTipText("Sua carta virada: " + c + " (" + c.getValor() + " pontos)");
 				}
 
 				painelJogo.add(carta);
@@ -197,15 +153,11 @@ public class TelaJogo1v1 extends JFrame {
 	private JLabel criarLabelCarta(String way) {
 		URL url = getClass().getResource(way);
 		if (url == null) {
-	        return new JLabel();
+			return new JLabel();
 		}
 		return new JLabel(new ImageIcon(url));
 	}
 
-	private void atualizarMesa() {
-		atualizarMesa(false);
-	}
-	
 	public static void main(String[] args) {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
@@ -219,5 +171,3 @@ public class TelaJogo1v1 extends JFrame {
 		});
 	}
 }
-
-

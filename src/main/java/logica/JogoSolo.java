@@ -4,12 +4,11 @@ import modelo.Mao;
 import modelo.Baralho;
 import modelo.Carta;
 
-public class Jogo {
+public class JogoSolo {
 	private Baralho b;
 	private Mao p;
 	private Mao c;
 	
-	//getters
 	public Mao getP() {
 		return p;
 	}
@@ -19,18 +18,16 @@ public class Jogo {
 	}
 
 	public void iniciar() {
-		//jogador
 		b = new Baralho();
 		p = new Mao();
 		c = new Mao();
 		
+		// duas cartas pro jogador
 		p.addCartas(b.puxarCarta());
 		p.addCartas(b.puxarCarta());
 		
-		//cpu
-		Carta cartaEscondida = b.puxarCarta();
-
-		c.addCartas(cartaEscondida);
+		// duas pro croupier (a primeira fica virada)
+		c.addCartas(b.puxarCarta());
 		c.addCartas(b.puxarCarta());
 	}
 	
@@ -45,29 +42,32 @@ public class Jogo {
 	}
 
 	public boolean isEstourou() {
-		return (p.totalDePontosAtual() > 21);
+		return p.totalDePontosAtual() > 21;
 	}
 
 	public String resultado() {
-		int p = this.p.totalDePontosAtual();
-		int c = this.c.totalDePontosAtual();
+		int pontosJogador = this.p.totalDePontosAtual();
+		int pontosCpu = this.c.totalDePontosAtual();
 				
-		if(p > 21)
+		if (pontosJogador > 21) {
 			return "Você Perdeu!";
-		if(c > 21)
+		}
+		if (pontosCpu > 21) {
 			return "Você Ganhou!";
-		if (p > c) 
+		}
+		if (pontosJogador > pontosCpu) {
 			return "Você Ganhou!";
-		if (c > p) 
+		}
+		if (pontosCpu > pontosJogador) {
 			return "Você Perdeu!";
+		}
 		return "Empate!";
 	}
 
 	public void turnoCpu() {
+		// croupier puxa ate bater no minimo 17
 		while (c.totalDePontosAtual() < 17) {
 			cpuComprar();
 		}
 	}
-	
-	
 }

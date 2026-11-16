@@ -1,7 +1,7 @@
 package gui;
 
 import modelo.Carta;
-import logica.Jogo;
+import logica.JogoSolo;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -14,15 +14,13 @@ public class TelaJogoSolo extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel fundo;
 	
-	//botões
 	private final JPanel painelBotoes = new JPanel();
 	private JButton botaoPuxar;
 	private JButton botaoFicar;
 	private JButton botaoRevanche;
 
-	//jogo
 	private JPanel painelJogo;
-	private Jogo game = new Jogo();
+	private JogoSolo game = new JogoSolo();
 	private JLabel resultado;
 	JLabel cartaEscondidaLabel;
 
@@ -35,7 +33,6 @@ public class TelaJogoSolo extends JFrame {
 		atualizarMesa();
 	}		
 
-	//desenhar na tela
 	private void resultado() {
 		resultado = new JLabel("");
 		resultado.setForeground(new Color(212, 175, 55));
@@ -45,8 +42,6 @@ public class TelaJogoSolo extends JFrame {
 	}
 
 	private void botoes() {
-
-		//botão de revanche
 		botaoRevanche = new JButton("Revanche");
 		botaoRevanche.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoRevanche.setEnabled(false);
@@ -59,7 +54,6 @@ public class TelaJogoSolo extends JFrame {
 		});
 		painelBotoes.add(botaoRevanche);
 		
-		//botão de puxar carta
 		botaoPuxar = new JButton("Puxar");
 		botaoPuxar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoPuxar.setFocusable(false);
@@ -74,9 +68,7 @@ public class TelaJogoSolo extends JFrame {
 			}
 		});
 		painelBotoes.add(botaoPuxar);
-		
 
-		//botão de ficar
 		botaoFicar = new JButton("Ficar");
 		botaoFicar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
 		botaoFicar.setBounds(109, 12, 83, 23);
@@ -124,9 +116,8 @@ public class TelaJogoSolo extends JFrame {
 		setResizable(false);
 	}
 
-	//funcionalidades
 	private void novaPartida() {
-		game = new Jogo();
+		game = new JogoSolo();
 		game.iniciar();
 		resultado.setText("");
 		
@@ -151,24 +142,24 @@ public class TelaJogoSolo extends JFrame {
 		Carta[] deckC = game.getC().getBaralho();
 		Carta[] deckP = game.getP().getBaralho();
 		
-		//carta escondida
+		// primeira carta do croupier comeca virada
 		String way = revelarCpu && deckC[0] != null ? deckC[0].getDiretorio() : "/baralho_PT_110x154/Verso Vermelho.png";
 		
 		cartaEscondidaLabel = criarLabelCarta(way);
 		cartaEscondidaLabel.setBounds(0, 0, 110, 154);
 		painelJogo.add(cartaEscondidaLabel);
 		
-		//dealer
+		// resto da mao do croupier
 		for (int i = 1; i < deckC.length; i++) {
 			Carta c = deckC[i];
 			if (c != null) {
 				JLabel carta = criarLabelCarta(c.getDiretorio());
 				carta.setBounds(120 * i, 0, 110, 154);
-	            painelJogo.add(carta);
+				painelJogo.add(carta);
 			}
 		}
 		
-		//jogador
+		// mao do jogador
 		for (int i = 0; i < deckP.length; i++) {
 			Carta c = deckP[i];
 			if (c != null) {
@@ -186,7 +177,7 @@ public class TelaJogoSolo extends JFrame {
 	private JLabel criarLabelCarta(String way) {
 		URL url = getClass().getResource(way);
 		if (url == null) {
-	        return new JLabel();
+			return new JLabel();
 		}
 		return new JLabel(new ImageIcon(url));
 	}
@@ -208,5 +199,3 @@ public class TelaJogoSolo extends JFrame {
 		});
 	}
 }
-
-
