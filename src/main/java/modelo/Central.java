@@ -36,6 +36,7 @@ public class Central {
 	}
 
 
+
 	public void adicionarUsuario(Usuario usuario) {
 		if (usuario != null && !usuarios.contains(usuario)) {
 			usuarios.add(usuario);
