@@ -95,7 +95,6 @@ public class Central {
 		}
 		return resultado;
 	}
-
 	
 	public void adicionarAviso(Aviso aviso) {
 		if (aviso != null && !avisos.contains(aviso)) {

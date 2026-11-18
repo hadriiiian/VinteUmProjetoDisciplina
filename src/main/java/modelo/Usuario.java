@@ -13,9 +13,13 @@ public class Usuario {
 	private String dataCadastro;
 	private String senhaHash;
 	
+	private boolean admin;
+	private boolean ativo;
+	
 	//construtor
 	public Usuario() {
-		
+		this.ativo = true;
+		this.admin = false;
 	}
 	public Usuario(int id, String nome, int vitorias, int derrotas, int empates, int fichas, String dataCadastro, String senhaHash) {
 		super();
@@ -57,10 +61,25 @@ public class Usuario {
 	public String getSenhaHash() {
 		return senhaHash;
 	}
+	public boolean isAdmin() {
+		return admin;
+	}
+	public boolean isAtivo() {
+		return ativo;
+	}
 	
 	//setters
 	public void setEmail(String email) {
 		this.email = email;
+	}
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+	public void setAdmin(boolean admin) {
+		this.admin = admin;
+	}
+	public void setAtivo(boolean ativo) {
+		this.ativo = ativo;
 	}
 	
 	public void adicionarFichas(int quantidade) {

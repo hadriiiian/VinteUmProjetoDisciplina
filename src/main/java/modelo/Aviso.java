@@ -15,7 +15,12 @@ public class Aviso {
 	public Aviso() {
 	}
 	
-	public Aviso(int id, String titulo, String mensagem, String dataEnvio, String dataVisto, String status,
+	public Aviso(int id, 
+			String titulo, 
+			String mensagem, 
+			String dataEnvio, 
+			String dataVisto, 
+			String status,
 			Integer idJogadorDestino) {
 		super();
 		this.id = id;
@@ -23,7 +28,7 @@ public class Aviso {
 		this.mensagem = mensagem;
 		this.dataEnvio = dataEnvio;
 		this.dataVisto = dataVisto;
-		this.status = "ENVIADO";
+		this.status = (status != null) ? status : "ENVIADO";
 		this.idJogadorDestino = idJogadorDestino;
 	}
 
