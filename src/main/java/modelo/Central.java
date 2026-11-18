@@ -7,7 +7,6 @@ public class Central {
 	private List<Partida> partidas = new ArrayList<>();
 	private List<Usuario> usuarios = new ArrayList<>();
 	private List<Aviso> avisos = new ArrayList<>();
-	private List<MesaConfig> mesas = new ArrayList<>();
 	
 	public Central() {
 	}
@@ -36,13 +35,6 @@ public class Central {
 		this.avisos = avisos;
 	}
 
-	public List<MesaConfig> getMesas() {
-		return mesas;
-	}
-
-	public void setMesas(List<MesaConfig> mesas) {
-		this.mesas = mesas;
-	}
 
 	public void adicionarUsuario(Usuario usuario) {
 		if (usuario != null && !usuarios.contains(usuario)) {
@@ -103,21 +95,7 @@ public class Central {
 		}
 		return resultado;
 	}
-	
-	public void adicionarMesa(MesaConfig mesa) {
-		if (mesa != null && !mesas.contains(mesa)) {
-			mesas.add(mesa);
-		}
-	}
-	
-	public MesaConfig buscarMesaId(int idMesa) {
-		for(MesaConfig m : mesas) {
-			if(m.getId() == idMesa) {
-				return m;
-			}
-		}
-		return null;
-	}
+
 	
 	public void adicionarAviso(Aviso aviso) {
 		if (aviso != null && !avisos.contains(aviso)) {
@@ -135,7 +113,7 @@ public class Central {
 	public List<Aviso> buscarAvisoPorJogador (int usuarioId) { 
 		List<Aviso> resultado = new ArrayList<>();
 		for (Aviso a : avisos) {
-			if (a.getIdJogadorDestino() == usuarioId || a.isParaTodos()) {
+			if (a.isParaTodos() || a.getIdJogadorDestino() == usuarioId) {
 				resultado.add(a);
 			}
 		}
