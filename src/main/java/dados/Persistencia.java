@@ -82,6 +82,9 @@ public class Persistencia{
 		if (central.getAvisos() == null) {
 			central.setAvisos(new java.util.ArrayList<>());
 		}
+		if (central.getPartidasMultiplayer() == null) {
+			central.setPartidasMultiplayer(new java.util.ArrayList<>());
+		}
 		return central;
 	}
 	

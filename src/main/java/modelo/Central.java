@@ -1,12 +1,16 @@
 package modelo;
 import java.util.List;
 import java.util.ArrayList;
+import modelo.Usuario;
+import java.util.Comparator;
+import java.util.stream.Collectors;
 
 public class Central {
 	
 	private List<Partida> partidas = new ArrayList<>();
 	private List<Usuario> usuarios = new ArrayList<>();
 	private List<Aviso> avisos = new ArrayList<>();
+	private List<PartidaMultiplayer> partidasMultiplayer = new ArrayList<>();
 	
 	public Central() {
 	}
@@ -34,9 +38,18 @@ public class Central {
 	public void setAvisos(List<Aviso> avisos) {
 		this.avisos = avisos;
 	}
+	public List<PartidaMultiplayer> getPartidasMultiplayer() {
+		return partidasMultiplayer;
+	}
+	public void setPartidasMultiplayer(List<PartidaMultiplayer> partidasMultiplayer) {
+		this.partidasMultiplayer = partidasMultiplayer;
+	}
 
-
-
+	public void adicionarPartidaMultiplayer(PartidaMultiplayer partida) {
+		if (partida != null && !partidasMultiplayer.contains(partida)) {
+			partidasMultiplayer.add(partida);
+		}
+	}
 	public void adicionarUsuario(Usuario usuario) {
 		if (usuario != null && !usuarios.contains(usuario)) {
 			usuarios.add(usuario);
@@ -74,7 +87,7 @@ public class Central {
 	//usado para cadastro de login do usuario
 	public Usuario buscarPorNome(String nome) {
 		for (Usuario u : usuarios) {
-			if (u.getNome().equalsIgnoreCase(nome)) {
+			if (u.getNome() != null && u.getNome().equalsIgnoreCase(nome)) {
 				return u;
 			}
 		}
@@ -138,6 +151,52 @@ public class Central {
 			}
 		}
 		return maxId + 1;
+	}
+	
+	public int getProximoIdPartidaMultiplayer() {
+		int maxId = 0;
+		for (PartidaMultiplayer p : partidasMultiplayer) {
+			if (p.getId() > maxId) {
+				maxId = p.getId();
+			}
+		}
+		return maxId + 1;
+	}
+	
+	public int calcularPontosCompetitivos(Usuario u) {
+		if(u == null) {
+			return 0;
+		}
+		return (u.getVitorias() * 3) + (u.getEmpates() * 1);
+	}
+	
+	public List<Usuario> getRankingCompetitivo() {
+		if (usuarios == null) {
+			return new ArrayList<>();
+		}
+		return usuarios.stream()
+				.sorted(Comparator.comparingInt((Usuario u) -> calcularPontosCompetitivos(u)).reversed())
+				.collect(Collectors.toList());
+			
+	}
+	
+	public int calcularPontosSolo(int usuarioId) {
+		if(partidas == null) {
+			return 0;
+		}
+		return partidas.stream()
+				.filter(p -> p.getUsuarioId() == usuarioId)
+				.mapToInt(Partida::getPontosJogador)
+				.sum();
+	}
+	
+	public List<Usuario> getRankingSolo() {
+		if(usuarios == null) {
+			return new ArrayList<>();
+		}
+		return usuarios.stream()
+				.sorted(Comparator.comparingInt((Usuario u) -> calcularPontosSolo(u.getId())).reversed())
+				.collect(Collectors.toList());
 	}
 	
 }

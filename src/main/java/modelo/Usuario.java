@@ -21,16 +21,21 @@ public class Usuario {
 		this.ativo = true;
 		this.admin = false;
 	}
-	public Usuario(int id, String nome, int vitorias, int derrotas, int empates, int fichas, String dataCadastro, String senhaHash) {
+	public Usuario(int id, String nome, String email, int vitorias, int derrotas, int empates, int fichas, String dataCadastro, String senhaHash) {
 		super();
 		this.id = id;
 		this.nome = nome;
+		this.email = email;
 		this.vitorias = vitorias;
 		this.derrotas = derrotas;
 		this.empates = empates;
 		this.fichas = fichas;
 		this.dataCadastro = dataCadastro;
 		this.senhaHash = senhaHash;
+		
+		
+		this.ativo = true;
+		this.admin = false;
 	}
 	
 	//getters
@@ -112,6 +117,9 @@ public class Usuario {
 	}
 	
 	public void registrar(Resultado r) {
+		if (r == null) {
+			return;
+		}
 		switch(r) {
 		case VITORIA -> vitorias++;
 		case EMPATE -> empates++;
