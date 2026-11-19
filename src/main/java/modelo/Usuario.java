@@ -21,6 +21,9 @@ public class Usuario {
 		this.ativo = true;
 		this.admin = false;
 	}
+	public Usuario(int id, String nome, int vitorias, int derrotas, int empates, int fichas, String dataCadastro, String senhaHash) {
+		this(id, nome, null, vitorias, derrotas, empates, fichas, dataCadastro, senhaHash);
+	}
 	public Usuario(int id, String nome, String email, int vitorias, int derrotas, int empates, int fichas, String dataCadastro, String senhaHash) {
 		super();
 		this.id = id;
@@ -85,6 +88,9 @@ public class Usuario {
 	}
 	public void setAtivo(boolean ativo) {
 		this.ativo = ativo;
+	}
+	public void setSenhaHash(String senhaHash) {
+		this.senhaHash = senhaHash;
 	}
 	
 	public void adicionarFichas(int quantidade) {
