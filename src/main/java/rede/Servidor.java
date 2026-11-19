@@ -12,27 +12,27 @@ import java.util.List;
 import modelo.Baralho;
 import modelo.Carta;
 import modelo.Mao;
-import modelo.MesaConfig;
 import modelo.Partida;
 import modelo.Resultado;
 import modelo.Usuario;
 
-public class ServidorTeste {
+public class Servidor {
+
+    public static final int PONTO_MINIMO_CROUPIER = 17;
+    public static final String NOME_MESA = "Mesa Oficial VinteUm";
 
     private final GerenciadorClientes gerenciador = new GerenciadorClientes();
-    private final MesaConfig mesa;
 
     private Baralho baralho;
     private Mao maoCroupier;
     private boolean rodadaEmAndamento = false;
     private int turnoJogadorIndex = 0;
 
-    public ServidorTeste() {
-    	this.mesa = new MesaConfig(1, "Mesa Oficial VinteUm", 10, 500, 1, 17, 1.0f);
+    public Servidor() {
     }
 
     public static void main(String[] args) {
-        new ServidorTeste().iniciar();
+        new Servidor().iniciar();
     }
 
     public boolean isRodadaEmAndamento() {
@@ -44,7 +44,7 @@ public class ServidorTeste {
             System.out.println("==================================================");
             System.out.printf(" Servidor VinteUm inicializado na porta %d%n", Protocolo.PORTA);
             System.out.printf(" Mesa: %s (Croupier para em %d pts)%n",
-                    mesa.getNome(), mesa.getPontoMinimoCroupier());
+                    NOME_MESA, PONTO_MINIMO_CROUPIER);
             System.out.printf(" Suporta: %d a %d jogadores simultaneos%n",
                     Protocolo.MINIMO, Protocolo.MAXIMO);
             System.out.println("==================================================");
@@ -230,7 +230,7 @@ public class ServidorTeste {
 
         gerenciador.broadcastTodos(Protocolo.INFO + "Croupier revela mao: " + maoCroupier.toString());
 
-        while (maoCroupier.totalDePontosAtual() < mesa.getPontoMinimoCroupier()) {
+        while (maoCroupier.totalDePontosAtual() < PONTO_MINIMO_CROUPIER) {
             Carta carta = baralho.puxarCarta();
             if (carta == null) break;
             maoCroupier.addCartas(carta);

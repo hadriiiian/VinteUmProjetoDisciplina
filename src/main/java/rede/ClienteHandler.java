@@ -18,7 +18,7 @@ public class ClienteHandler implements Runnable {
     private final BufferedReader entrada;
     private final PrintWriter saida;
     private final GerenciadorClientes gerenciador;
-    private final ServidorTeste servidor;
+    private final Servidor servidor;
 
     private Usuario usuario;
     private Mao mao;
@@ -26,7 +26,7 @@ public class ClienteHandler implements Runnable {
     private boolean finalizado;
 
     public ClienteHandler(Socket socket, GerenciadorClientes gerenciador,
-                          ServidorTeste servidor) throws IOException {
+                          Servidor servidor) throws IOException {
         this.socket = socket;
         this.gerenciador = gerenciador;
         this.servidor = servidor;
