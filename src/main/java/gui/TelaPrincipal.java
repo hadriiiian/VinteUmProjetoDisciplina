@@ -1,77 +1,131 @@
 package gui;
 
-import java.awt.EventQueue;
-
-import javax.swing.JFrame;
-import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
 import java.awt.Color;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
+import java.awt.FlowLayout;
 import java.awt.Font;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
+import java.awt.Image;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.net.URL;
 
-public class TelaPrincipal extends JFrame {
+import javax.swing.ImageIcon;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
+public abstract class TelaPrincipal extends JFrame {
 	private static final long serialVersionUID = 1L;
-	private JPanel contentPane;
+	
+	protected int wTitulo = 400;
+	protected int hTitulo = 75;
+	protected int wCartas = 120;
+	protected int hCartas = 120;
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					TelaPrincipal frame = new TelaPrincipal();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
-	 * Create the frame.
-	 */
+	protected JPanel pTexto;
+	protected JPanel pTitulo;
+	protected JLabel lblCartas;
+	protected JPanel pRodape;
+	
 	public TelaPrincipal() {
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 900, 700);
-		setLocationRelativeTo(null);
-		contentPane = new JPanel();
-		contentPane.setBackground(new Color(38, 49, 79));
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
+		this(150, 140, 700, 500);
+	}
+
+	public TelaPrincipal(int x, int y, int wJanela, int hJanela) {
+		desenhar(wJanela, hJanela);
+		cartas(x, y);
+		titulo(x, y);
+		rodape();
+		botoes();
+		labels();
+		setVisible(true);
+	}
+
+	protected abstract void labels();
+
+	protected abstract void botoes();
+
+	protected void cartas() {
+		cartas((getContentPane().getWidth() - wTitulo) / 2, 140);
+	}
+
+	protected void cartas(int x, int y) {
+		int yCartas = y - hCartas - 5;
+
+		// se o titulo tiver alto demais e a carta sair do limite de visao da tela nao desenha
+		if (yCartas < 0) {
+			return;
+		}
+
+		URL urlCartas = getClass().getResource("/icone_vinteum_transparente.png");
+		if (urlCartas != null) {
+			Image img = new ImageIcon(urlCartas).getImage().getScaledInstance(wCartas, hCartas, Image.SCALE_SMOOTH);
+			lblCartas = new JLabel(new ImageIcon(img));
+			lblCartas.setBounds(x + (wTitulo - wCartas) / 2, yCartas, wCartas, hCartas);
+			add(lblCartas);
+
+			addComponentListener(new ComponentAdapter() {
+				public void componentResized(ComponentEvent e) {
+					int novoX = (getContentPane().getWidth() - wTitulo) / 2;
+					lblCartas.setLocation(novoX + (wTitulo - wCartas) / 2, yCartas);
+				}
+			});
+		}
+	}
+
+	protected void titulo(int x, int y) {
+		pTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
+		pTitulo.setBounds(x, y, wTitulo, hTitulo);
+		pTitulo.setBackground(new Color(0xFFD54F));
+		pTitulo.setOpaque(true);
 		
-		JLabel lblNewLabel_2 = new JLabel("Black Jack");
-		lblNewLabel_2.setForeground(new Color(19, 26, 40));
-		lblNewLabel_2.setFont(new Font("Times New Normal", Font.PLAIN, 70));
-		lblNewLabel_2.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNewLabel_2.setBounds(283, 69, 320, 70);
-		contentPane.add(lblNewLabel_2);
+		Font fonte = new Font("Henny Penny", Font.BOLD, 46);
 		
-		JButton btnNewButton = new JButton("Jogar");
-		btnNewButton.setFont(new Font("Times New Normal", Font.PLAIN, 40));
-		btnNewButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
+		JLabel black = new JLabel("Black");
+		black.setFont(fonte);
+		black.setVerticalAlignment(JLabel.CENTER);
+		black.setForeground(new Color(0x33220D));
+		
+		JLabel jack = new JLabel("Jack");
+		jack.setFont(fonte);
+		jack.setForeground(new Color(0xB5133A));
+		pTitulo.add(black);
+		pTitulo.add(jack);
+		add(pTitulo);
+
+		addComponentListener(new ComponentAdapter() {
+			public void componentResized(ComponentEvent e) {
+				pTitulo.setLocation((getContentPane().getWidth() - wTitulo) / 2, y);
 			}
 		});
-		btnNewButton.setBounds(355, 205, 176, 74);
-		contentPane.add(btnNewButton);
-		
-		JButton btnNewButton_1_1 = new JButton("Entrar");
-		btnNewButton_1_1.setFont(new Font("Times New Normal", Font.PLAIN, 30));
-		btnNewButton_1_1.setBounds(380, 315, 127, 52);
-		contentPane.add(btnNewButton_1_1);
-		
-		JButton btnNewButton_1_1_1 = new JButton("Cadastrar");
-		btnNewButton_1_1_1.setFont(new Font("Times New Normal", Font.PLAIN, 30));
-		btnNewButton_1_1_1.setBounds(359, 403, 169, 52);
-		contentPane.add(btnNewButton_1_1_1);
-
 	}
+
+	protected void rodape() {
+		pRodape = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		pRodape.setOpaque(true);
+		pRodape.setBackground(new Color(0x502E1D));
+		pRodape.setBounds(0, 400, 700, 60);
+		add(pRodape);
+
+		addComponentListener(new ComponentAdapter() {
+			public void componentResized(ComponentEvent e) {
+				int w = getContentPane().getWidth();
+				int h = getContentPane().getHeight();
+				pRodape.setBounds(0, h - 60, w, 60);
+			}
+		});
+	}
+
+	protected void desenhar(int wJanela, int hJanela) {
+		setSize(wJanela, hJanela);
+		setLayout(null);
+		setLocationRelativeTo(null);
+		setDefaultCloseOperation(EXIT_ON_CLOSE);
+		setTitle("BlackJack");
+		URL url = getClass().getResource("/icone_vinteum_transparente.png");
+		if (url != null) {
+		    setIconImage(new ImageIcon(url).getImage());
+		}
+		getContentPane().setBackground(new Color(0x35644C));
+	}
+
 }
