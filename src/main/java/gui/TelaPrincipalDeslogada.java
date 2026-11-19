@@ -12,7 +12,7 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 	private static final long serialVersionUID = 1L;
 
 	public TelaPrincipalDeslogada() {
-		super(150, 140, 700, 390);
+		super(150, 140, 700, 390, null, false);
 	}
 	
 	protected void labels() {

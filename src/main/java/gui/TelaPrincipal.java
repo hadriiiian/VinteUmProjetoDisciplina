@@ -13,9 +13,13 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import modelo.Usuario;
+
 public abstract class TelaPrincipal extends JFrame {
 	private static final long serialVersionUID = 1L;
 	
+	protected int wJanela;
+	protected int hJanela;
 	protected int wTitulo = 400;
 	protected int hTitulo = 75;
 	protected int wCartas = 120;
@@ -26,12 +30,17 @@ public abstract class TelaPrincipal extends JFrame {
 	protected JLabel lblCartas;
 	protected JPanel pRodape;
 	
+	protected Usuario usuario;
+	protected boolean resizable;
+	
 	public TelaPrincipal() {
-		this(150, 140, 700, 500);
+		this(150, 140, 700, 500, null, false);
 	}
 
-	public TelaPrincipal(int x, int y, int wJanela, int hJanela) {
-		desenhar(wJanela, hJanela);
+	public TelaPrincipal(int x, int y, int wJanela, int hJanela, Usuario usuario, boolean resizable) {
+		this.usuario = usuario;
+		this.resizable = resizable;
+		desenhar(wJanela, hJanela, resizable);
 		cartas(x, y);
 		titulo(x, y);
 		rodape();
@@ -103,7 +112,7 @@ public abstract class TelaPrincipal extends JFrame {
 		pRodape = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		pRodape.setOpaque(true);
 		pRodape.setBackground(new Color(0x502E1D));
-		pRodape.setBounds(0, 400, 700, 60);
+		pRodape.setBounds(0, hJanela - 100, wJanela, 60);
 		add(pRodape);
 
 		addComponentListener(new ComponentAdapter() {
@@ -115,8 +124,11 @@ public abstract class TelaPrincipal extends JFrame {
 		});
 	}
 
-	protected void desenhar(int wJanela, int hJanela) {
+	protected void desenhar(int wJanela, int hJanela, boolean resizable) {
+		this.wJanela = wJanela;
+		this.hJanela = hJanela;
 		setSize(wJanela, hJanela);
+		setResizable(resizable);
 		setLayout(null);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
