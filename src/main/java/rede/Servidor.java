@@ -7,12 +7,16 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
+import dados.Persistencia;
 import modelo.Baralho;
 import modelo.Carta;
+import modelo.Central;
 import modelo.Mao;
 import modelo.Partida;
+import modelo.PartidaMultiplayer;
 import modelo.Resultado;
 import modelo.Usuario;
 
@@ -22,6 +26,8 @@ public class Servidor {
     public static final String NOME_MESA = "Mesa Oficial VinteUm";
 
     private final GerenciadorClientes gerenciador = new GerenciadorClientes();
+    private final Persistencia persistencia = new Persistencia();
+    private final Central central;
 
     private Baralho baralho;
     private Mao maoCroupier;
@@ -29,6 +35,16 @@ public class Servidor {
     private int turnoJogadorIndex = 0;
 
     public Servidor() {
+        Central c = persistencia.carregarCentral();
+        this.central = (c != null) ? c : new Central();
+    }
+
+    public Central getCentral() {
+        return central;
+    }
+
+    public synchronized void salvarDados() {
+        persistencia.salvarCentral(central);
     }
 
     public static void main(String[] args) {
@@ -255,6 +271,27 @@ public class Servidor {
         List<ClienteHandler> lista = gerenciador.getClientes();
         String dataHoraAtual = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
 
+        List<Usuario> jogadoresPartida = new ArrayList<>();
+        int maiorAposta = 0;
+
+        synchronized (lista) {
+            for (ClienteHandler c : lista) {
+                if (c.getUsuario() != null) {
+                    jogadoresPartida.add(c.getUsuario());
+                    if (c.getAposta() > maiorAposta) {
+                        maiorAposta = c.getAposta();
+                    }
+                }
+            }
+        }
+
+        PartidaMultiplayer partidaMulti = new PartidaMultiplayer(
+                central.getProximoIdPartidaMultiplayer(),
+                dataHoraAtual,
+                maiorAposta,
+                jogadoresPartida
+        );
+
         synchronized (lista) {
             for (ClienteHandler c : lista) {
                 Usuario u = c.getUsuario();
@@ -285,17 +322,20 @@ public class Servidor {
 
                 if (resultado == Resultado.VITORIA) {
                     u.adicionarFichas(aposta * 2);
+                    partidaMulti.adicionarVencedor(u.getId());
                 } else if (resultado == Resultado.EMPATE) {
                     u.adicionarFichas(aposta);
                 }
 
                 u.registrar(resultado);
+                partidaMulti.registrarPontuacao(u.getId(), pontosJogador);
 
                 Partida partida = new Partida(
-                        0, u.getId(), u.getNome(), dataHoraAtual,
+                        central.getProximoIdPartida(), u.getId(), u.getNome(), dataHoraAtual,
                         aposta, pontosJogador, pontosCroupier,
                         resultado, variacaoFichas
                 );
+                central.adicionarPartida(partida);
 
                 String sinal = variacaoFichas >= 0 ? "+" : "";
                 c.enviar(Protocolo.RESULTADO + resultado.name() + ":" + sinal + variacaoFichas);
@@ -308,6 +348,10 @@ public class Servidor {
                 c.resetarRodada();
             }
         }
+
+        central.adicionarPartidaMultiplayer(partidaMulti);
+        salvarDados();
+        System.out.println("[MULTIPLAYER] " + partidaMulti.toString());
 
         this.rodadaEmAndamento = false;
         this.turnoJogadorIndex = 0;

@@ -9,6 +9,7 @@ import java.net.Socket;
 import java.time.LocalDate;
 
 import modelo.Carta;
+import modelo.Central;
 import modelo.Mao;
 import modelo.Usuario;
 
@@ -126,12 +127,20 @@ public class ClienteHandler implements Runnable {
             return;
         }
 
-        this.usuario = new Usuario(
-                gerenciador.getQuantidade(),
-                nome, 0, 0, 0, 1000,
-                LocalDate.now().toString(),
-                ""
-        );
+        Central central = servidor.getCentral();
+        Usuario existente = (central != null) ? central.buscarPorNome(nome) : null;
+
+        if (existente != null) {
+            this.usuario = existente;
+        } else {
+            String email = nome.toLowerCase() + "@email.com";
+            int novoId = (central != null) ? central.getProximoIdUsuario() : gerenciador.getQuantidade();
+            this.usuario = new Usuario(novoId, nome, email, 0, 0, 0, 1000, LocalDate.now().toString(), "");
+            if (central != null) {
+                central.adicionarUsuario(this.usuario);
+                servidor.salvarDados();
+            }
+        }
 
         gerenciador.broadcastTodos(Protocolo.INFO + nome + " sentou na mesa! ("
                 + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO + ")");
@@ -167,6 +176,7 @@ public class ClienteHandler implements Runnable {
 
             this.aposta = valor;
             usuario.removerFichas(valor);
+            servidor.salvarDados();
 
             enviar(Protocolo.INFO + "Aposta confirmada: " + valor + " fichas. Saldo restante: " + usuario.getFichas());
             gerenciador.broadcast(Protocolo.INFO + usuario.getNome() + " apostou " + valor + " fichas.", this);
