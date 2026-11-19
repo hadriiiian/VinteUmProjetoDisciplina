@@ -130,11 +130,4 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 			}
 		});
 	}
-
-	public static void main(String[] args) {
-		Usuario u = new Usuario();
-		u.setNome("hádrian");
-		u.adicionarFichas(50);
-		new TelaPrincipalLogada(u);
-	}
 }
