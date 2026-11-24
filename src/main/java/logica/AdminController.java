@@ -1,6 +1,7 @@
 package logica;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import modelo.Central;
 import dados.Persistencia;
@@ -22,38 +23,31 @@ public class AdminController {
 	
 	public boolean alterarStatusAtivo (int idUsuario, boolean novoStatus) {
 		Central central = persistencia.carregarCentral();
-		boolean modificado = false;
 		List<Usuario>  usuarios = central.getUsuarios();
 		
 		for(Usuario usuario : usuarios) {
 			if(usuario.getId() == idUsuario) {
 				usuario.setAtivo(novoStatus);
-				modificado = true;
-				break;
-			}
+				return persistencia.salvarCentral(central);			}
 		}
-		if(modificado) {
-			persistencia.salvarCentral(central);
-		}
-		return false;
+		
+		throw new NoSuchElementException("Usuário com  ID " 
+				+ idUsuario + " não encontrado");
 	}
 	
 	public boolean alterarStatusAdmin(int idUsuario, boolean novoStatusAdmin) {
 		Central central = persistencia.carregarCentral();
 		List<Usuario> usuarios = central.getUsuarios();
-		boolean modificado = false;
+		
 		
 		for (Usuario usuario : usuarios) {
 			if(usuario.getId() == idUsuario) {
 				usuario.setAdmin(novoStatusAdmin);
-				modificado = true;
-				break;
+				return persistencia.salvarCentral(central);
 			}
 		}
-		if(modificado) {
-		persistencia.salvarCentral(central);
-	}
-		return false;
+		throw new NoSuchElementException("Usuário com  ID " 
+				+ idUsuario + " não encontrado");
 	}
 	
 
