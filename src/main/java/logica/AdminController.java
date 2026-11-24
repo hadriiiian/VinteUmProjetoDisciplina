@@ -16,6 +16,26 @@ public class AdminController {
 		this.persistencia = new Persistencia();
 	}
 	
+	public String textoDoRanking() {
+	    Central central = persistencia.carregarCentral();
+	    List<Usuario> ranking = central.getRankingCompetitivo();
+
+	    if (ranking.isEmpty()) {
+	        return "Nenhum jogador cadastrado.";
+	    }
+
+	    String texto = "";
+	    int posicao = 1;
+
+	    for (Usuario u : ranking) {
+	        texto += String.format("%dº  %s  -  %d pts  (%dV %dE %dD)  -  %d fichas\n",
+	                posicao, u.getNome(), central.calcularPontosCompetitivos(u),
+	                u.getVitorias(), u.getEmpates(), u.getDerrotas(), u.getFichas());
+	        posicao++;
+	    }
+	    return texto;
+	}
+	
 	public List<Usuario> listarUsuarios() {
 		Central central = persistencia.carregarCentral();
 		return central.getUsuarios();

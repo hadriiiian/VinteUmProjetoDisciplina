@@ -153,6 +153,16 @@ public class Central {
 		return maxId + 1;
 	}
 	
+	public int getProximoIdAviso() {
+	    int maxId = 0;
+	    for (Aviso a : avisos) {
+	        if (a.getId() > maxId) {
+	            maxId = a.getId();
+	        }
+	    }
+	    return maxId + 1;
+	}
+	
 	public int getProximoIdPartidaMultiplayer() {
 		int maxId = 0;
 		for (PartidaMultiplayer p : partidasMultiplayer) {
@@ -175,8 +185,18 @@ public class Central {
 			return new ArrayList<>();
 		}
 		return usuarios.stream()
-				.sorted(Comparator.comparingInt((Usuario u) -> calcularPontosCompetitivos(u)).reversed())
-				.collect(Collectors.toList());
+				.sorted((a, b) -> {
+		            int pontosA = calcularPontosCompetitivos(a);
+		            int pontosB = calcularPontosCompetitivos(b);
+		            if (pontosA != pontosB) {
+		                return Integer.compare(pontosB, pontosA);
+		            }
+		            if (a.getVitorias() != b.getVitorias()) {
+		                return Integer.compare(b.getVitorias(), a.getVitorias());
+		            }
+		            return Integer.compare(b.getFichas(), a.getFichas());
+		        })
+		        .collect(Collectors.toList());
 			
 	}
 	
