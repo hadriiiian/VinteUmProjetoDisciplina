@@ -25,6 +25,10 @@ public class TelaJogoSolo extends JFrame {
 	JLabel cartaEscondidaLabel;
 
 	private int dificuldade;
+	public static final int FACIL = 0;
+	public static final int MEDIO = 1;
+	public static final int DIFICIL = 2;
+
 	
 	public TelaJogoSolo(int dificuldade) {
 		this.dificuldade = dificuldade;
@@ -84,11 +88,11 @@ public class TelaJogoSolo extends JFrame {
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (dificuldade == 0)
+				if (dificuldade == FACIL)
 					game.turnoCpuFacil();					
-				else if (dificuldade == 1)
+				else if (dificuldade == MEDIO)
 					game.turnoCpuMedio();					
-				else if (dificuldade == 2)
+				else if (dificuldade == DIFICIL)
 					game.turnoCpuDificil();					
 				atualizarMesa(true);
 				encerrarPartida();
