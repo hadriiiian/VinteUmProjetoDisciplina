@@ -11,8 +11,8 @@ import java.net.URL;
 import javax.swing.*;
 
 public class TelaJogo1v1v1v1 extends JFrame {
-
 	private static final long serialVersionUID = 1L;
+	
 	private JPanel fundo;
 
 	private final JPanel painelBotoes = new JPanel();
@@ -32,6 +32,7 @@ public class TelaJogo1v1v1v1 extends JFrame {
 		imagemFundo();
 		game.iniciar();
 		atualizarMesa();
+		setVisible(true);
 	}
 
 	private void desenhar() {
@@ -220,7 +221,6 @@ public class TelaJogo1v1v1v1 extends JFrame {
 	}
 
 	public static void main(String[] args) {
-		TelaJogo1v1v1v1 frame = new TelaJogo1v1v1v1();
-		frame.setVisible(true);
+		new TelaJogo1v1v1v1();
 	}
 }

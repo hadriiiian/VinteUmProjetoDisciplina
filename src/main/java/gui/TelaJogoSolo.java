@@ -100,7 +100,7 @@ public class TelaJogoSolo extends JFrame {
 	private void rodape() {
 		painelBotoes.setBackground(new Color(0x703A2E));
 		painelBotoes.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 5));
-		painelBotoes.setBounds(0, 520, 686, 43);
+		painelBotoes.setBounds(0, 520, 700, 43);
 		botoes();
 		fundo.add(painelBotoes);
 	}

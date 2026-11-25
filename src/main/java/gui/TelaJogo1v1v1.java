@@ -34,6 +34,7 @@ public class TelaJogo1v1v1 extends JFrame {
 		painelJogo();
 		game.iniciar();
 		desenharCartas();
+		setVisible(true);
 	}	
 
 	private void resultado() {
@@ -87,7 +88,7 @@ public class TelaJogo1v1v1 extends JFrame {
 
 	private void rodape() {
 		painelBotoes.setBackground(new Color(0x703A2E));
-		painelBotoes.setBounds(0, 602, 900, 60);
+		painelBotoes.setBounds(0, 602, 890, 60);
 		painelBotoes.setLayout(new FlowLayout(FlowLayout.CENTER, 50, 5));
 		botoes();
 		fundo.add(painelBotoes);
@@ -203,15 +204,6 @@ public class TelaJogo1v1v1 extends JFrame {
 	}
 
 	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					TelaJogo1v1v1 frame = new TelaJogo1v1v1();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
+		new TelaJogo1v1v1();
 	}
 }
