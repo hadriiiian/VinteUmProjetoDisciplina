@@ -3,7 +3,6 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
@@ -22,7 +21,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 	private static final long serialVersionUID = 1L;
 
 	public TelaPrincipalLogada(Usuario usuario) {
-		super(150, 140, 700, 600, usuario, false);
+		super(150, 140, 700, 560, usuario, false, true);
 	}
 
 	@Override
@@ -42,6 +41,17 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 				pTexto.setBounds(0, 225, getContentPane().getWidth(), 40);
 			}
 		});
+		
+		JPanel pUsuario = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
+		pUsuario.setOpaque(false);
+		
+		String nomeUser = (usuario != null && usuario.getNome() != null && !usuario.getNome().isEmpty()) 
+				? usuario.getNome() : "Fulano";
+		JLabel lblUsuario = new JLabel("" + nomeUser);
+		lblUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
+		lblUsuario.setForeground(new Color(0xFFD54F));
+		pUsuario.add(lblUsuario);
+		pRodape.add(pUsuario, BorderLayout.WEST);
 	}
 
 	@Override
@@ -53,6 +63,12 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		jogar.setFocusPainted(false);
 		jogar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		jogar.setBounds((wJanela - 250) / 2, 275, 250, 55);
+		jogar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+				new TelaModosDeJogo(usuario);
+			}
+		});
 		add(jogar);
 
 		JButton buscar = new JButton("Buscar jogadores");
@@ -62,6 +78,11 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		buscar.setFocusPainted(false);
 		buscar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		buscar.setBounds((wJanela - 230) / 2, 345, 230, 44);
+		buscar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+			}
+		});
 		add(buscar);
 
 		JButton ranking = new JButton("Ranking");
@@ -71,38 +92,15 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		ranking.setFocusPainted(false);
 		ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		ranking.setBounds((wJanela - 230) / 2, 402, 230, 44);
-		add(ranking);
-
-		jogar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
-			}
-		});
-
-		buscar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
-			}
-		});
-
 		ranking.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
+		add(ranking);
 
 		pRodape.removeAll();
 		pRodape.setLayout(new BorderLayout());
-
-		JPanel pUsuario = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
-		pUsuario.setOpaque(false);
-		String nomeUser = (usuario != null && usuario.getNome() != null && !usuario.getNome().isEmpty()) 
-				? usuario.getNome() : "Fulano";
-		JLabel lblUsuario = new JLabel("" + nomeUser);
-		lblUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		lblUsuario.setForeground(new Color(0xFFD54F));
-		pUsuario.add(lblUsuario);
-		pRodape.add(pUsuario, BorderLayout.WEST);
 
 		JPanel pSaldo = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 10));
 		pSaldo.setOpaque(false);
@@ -130,4 +128,5 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 			}
 		});
 	}
+	
 }

@@ -12,7 +12,7 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 	private static final long serialVersionUID = 1L;
 
 	public TelaPrincipalDeslogada() {
-		super(150, 140, 700, 390, null, false);
+		super(150, 140, 700, 390, null, false, true);
 	}
 	
 	protected void labels() {
@@ -32,6 +32,7 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 		cadastrar.setPreferredSize(new Dimension(120, 50));
 		cadastrar.setBackground(new Color(0xFFD54F));
 		cadastrar.setOpaque(true);
+		cadastrar.addActionListener(new CadastrarListener());
 		pRodape.add(cadastrar);
 		
 		JButton login = new JButton("Login");
@@ -40,6 +41,7 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 		login.setPreferredSize(new Dimension(110, 50));
 		login.setBackground(new Color(0xFFD54F));
 		login.setOpaque(true);
+		login.addActionListener(new LoginListener());
 		pRodape.add(login);
 	}
 }

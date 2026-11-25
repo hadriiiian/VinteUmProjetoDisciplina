@@ -34,19 +34,19 @@ public abstract class TelaPrincipal extends JFrame {
 	protected boolean resizable;
 	
 	public TelaPrincipal() {
-		this(150, 140, 700, 500, null, false);
+		this(150, 140, 700, 500, null, false, true);
 	}
 
-	public TelaPrincipal(int x, int y, int wJanela, int hJanela, Usuario usuario, boolean resizable) {
+	public TelaPrincipal(int xTitulo, int yTitulo, int wJanela, int hJanela, Usuario usuario, boolean resizable, boolean visible) {
 		this.usuario = usuario;
 		this.resizable = resizable;
 		desenhar(wJanela, hJanela, resizable);
-		cartas(x, y);
-		titulo(x, y);
+		cartas(xTitulo, yTitulo);
+		titulo(xTitulo, yTitulo);
 		rodape();
 		botoes();
 		labels();
-		setVisible(true);
+		setVisible(visible);
 	}
 
 	protected abstract void labels();
@@ -57,8 +57,8 @@ public abstract class TelaPrincipal extends JFrame {
 		cartas((getContentPane().getWidth() - wTitulo) / 2, 140);
 	}
 
-	protected void cartas(int x, int y) {
-		int yCartas = y - hCartas - 5;
+	protected void cartas(int xTitulo, int yTitulo) {
+		int yCartas = yTitulo - hCartas - 5;
 
 		// se o titulo tiver alto demais e a carta sair do limite de visao da tela nao desenha
 		if (yCartas < 0) {
@@ -69,7 +69,7 @@ public abstract class TelaPrincipal extends JFrame {
 		if (urlCartas != null) {
 			Image img = new ImageIcon(urlCartas).getImage().getScaledInstance(wCartas, hCartas, Image.SCALE_SMOOTH);
 			lblCartas = new JLabel(new ImageIcon(img));
-			lblCartas.setBounds(x + (wTitulo - wCartas) / 2, yCartas, wCartas, hCartas);
+			lblCartas.setBounds(xTitulo + (wTitulo - wCartas) / 2, yCartas, wCartas, hCartas);
 			add(lblCartas);
 
 			addComponentListener(new ComponentAdapter() {
@@ -81,9 +81,9 @@ public abstract class TelaPrincipal extends JFrame {
 		}
 	}
 
-	protected void titulo(int x, int y) {
+	protected void titulo(int xTitulo, int yTitulo) {
 		pTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
-		pTitulo.setBounds(x, y, wTitulo, hTitulo);
+		pTitulo.setBounds(xTitulo, yTitulo, wTitulo, hTitulo);
 		pTitulo.setBackground(new Color(0xFFD54F));
 		pTitulo.setOpaque(true);
 		
@@ -103,7 +103,7 @@ public abstract class TelaPrincipal extends JFrame {
 
 		addComponentListener(new ComponentAdapter() {
 			public void componentResized(ComponentEvent e) {
-				pTitulo.setLocation((getContentPane().getWidth() - wTitulo) / 2, y);
+				pTitulo.setLocation((getContentPane().getWidth() - wTitulo) / 2, yTitulo);
 			}
 		});
 	}
