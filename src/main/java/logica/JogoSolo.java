@@ -64,9 +64,23 @@ public class JogoSolo {
 		return "Empate!";
 	}
 
-	public void turnoCpu() {
+	public void turnoCpuFacil() {
+		// croupier puxa ate bater no minimo 15
+		while (c.totalDePontosAtual() < 15) {
+			cpuComprar();
+		}
+	}
+	
+	public void turnoCpuMedio() {
 		// croupier puxa ate bater no minimo 17
 		while (c.totalDePontosAtual() < 17) {
+			cpuComprar();
+		}
+	}
+	
+	public void turnoCpuDificil() {
+		// croupier puxa ate bater no minimo 15
+		while (c.totalDePontosAtual() < 18) {
 			cpuComprar();
 		}
 	}

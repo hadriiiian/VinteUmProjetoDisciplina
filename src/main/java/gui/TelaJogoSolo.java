@@ -24,7 +24,10 @@ public class TelaJogoSolo extends JFrame {
 	private JLabel resultado;
 	JLabel cartaEscondidaLabel;
 
-	public TelaJogoSolo() {
+	private int dificuldade;
+	
+	public TelaJogoSolo(int dificuldade) {
+		this.dificuldade = dificuldade;
 		desenhar();
 		fundo();
 		rodape();
@@ -75,7 +78,12 @@ public class TelaJogoSolo extends JFrame {
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				game.turnoCpu();
+				if (dificuldade == 0)
+					game.turnoCpuFacil();					
+				else if (dificuldade == 1)
+					game.turnoCpuMedio();					
+				else if (dificuldade == 2)
+					game.turnoCpuDificil();					
 				atualizarMesa(true);
 				encerrarPartida();
 			}
@@ -184,18 +192,5 @@ public class TelaJogoSolo extends JFrame {
 
 	private void atualizarMesa() {
 		atualizarMesa(false);
-	}
-	
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					TelaJogoSolo frame = new TelaJogoSolo();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
 	}
 }
