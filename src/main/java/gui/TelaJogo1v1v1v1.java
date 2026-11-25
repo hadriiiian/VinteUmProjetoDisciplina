@@ -38,7 +38,7 @@ public class TelaJogo1v1v1v1 extends JFrame {
 		setBackground(new Color(162, 206, 184));
 		setTitle("Partida 4 Jogadores");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setSize(897, 690);
+		setSize(897, 678);
 		setLocationRelativeTo(null);
 		setResizable(false);
 	}
@@ -46,15 +46,43 @@ public class TelaJogo1v1v1v1 extends JFrame {
 	private void resultado() {
 		resultado = new JLabel("");
 		resultado.setForeground(new Color(212, 175, 55));
-		resultado.setFont(new Font("Times New Roman", Font.BOLD, 42));
+		resultado.setFont(new Font("Henny Penny", Font.BOLD, 42));
 		resultado.setHorizontalAlignment(SwingConstants.CENTER);
 		resultado.setBounds(0, 364, 737, 50);
 	}
 
 	private void botoes() {
+		int tamanhoFonte = 16;
+		
+		botaoPuxar = new JButton("Puxar");
+		botaoPuxar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoPuxar.setBackground(new Color(0xFFD54F));
+		botaoPuxar.setForeground(new Color(0x33220D));
+		botaoPuxar.setFocusable(false);
+		botaoPuxar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+			}
+		});
+		painelBotoes.add(botaoPuxar);
+
+		botaoRevanche = new JButton("Revanche");
+		botaoRevanche.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoRevanche.setBackground(new Color(0xFFD54F));
+		botaoRevanche.setForeground(new Color(0x33220D));
+		botaoRevanche.setEnabled(true);
+		botaoRevanche.setFocusable(false);
+		botaoRevanche.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+			}
+		});
+		painelBotoes.add(botaoRevanche);
+		
 		botaoFicar = new JButton("Ficar");
-		botaoFicar.setFont(new Font("Times New Roman", Font.PLAIN, 16));
-		botaoFicar.setBounds(190, 12, 100, 37);
+		botaoFicar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoFicar.setBackground(new Color(0xFFD54F));
+		botaoFicar.setForeground(new Color(0x33220D));
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -62,35 +90,12 @@ public class TelaJogo1v1v1v1 extends JFrame {
 			}
 		});
 		painelBotoes.add(botaoFicar);
-
-		botaoRevanche = new JButton("Revanche");
-		botaoRevanche.setFont(new Font("Times New Roman", Font.PLAIN, 16));
-		botaoRevanche.setEnabled(true);
-		botaoRevanche.setFocusable(false);
-		botaoRevanche.setBounds(botaoFicar.getX() + 200, 12, 100, 37);
-		botaoRevanche.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
-			}
-		});
-		painelBotoes.add(botaoRevanche);
-
-		botaoPuxar = new JButton("Puxar");
-		botaoPuxar.setFont(new Font("Times New Roman", Font.PLAIN, 16));
-		botaoPuxar.setFocusable(false);
-		botaoPuxar.setBounds(botaoRevanche.getX() + 200, 12, 100, 37);
-		botaoPuxar.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
-			}
-		});
-		painelBotoes.add(botaoPuxar);
 	}
 
 	private void rodape() {
 		painelBotoes.setBackground(new Color(0x703A2E));
 		painelBotoes.setBounds(0, 590, 897, 100);
-		painelBotoes.setLayout(null);
+		painelBotoes.setLayout(new FlowLayout(FlowLayout.CENTER, 50, 5));
 		botoes();
 		fundo.add(painelBotoes);
 	}

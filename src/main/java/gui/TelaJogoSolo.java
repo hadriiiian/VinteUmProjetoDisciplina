@@ -34,33 +34,25 @@ public class TelaJogoSolo extends JFrame {
 		painelJogo();
 		game.iniciar();
 		atualizarMesa();
+		setVisible(true);
 	}		
 
 	private void resultado() {
 		resultado = new JLabel("");
 		resultado.setForeground(new Color(212, 175, 55));
-		resultado.setFont(new Font("Times New Roman", Font.BOLD, 42));
+		resultado.setFont(new Font("Henny Penny", Font.BOLD, 42));
 		resultado.setHorizontalAlignment(SwingConstants.CENTER);
 		resultado.setBounds(100, 218, 466, 60);
 	}
 
 	private void botoes() {
-		botaoRevanche = new JButton("Revanche");
-		botaoRevanche.setFont(new Font("Times New Roman", Font.PLAIN, 10));
-		botaoRevanche.setEnabled(false);
-		botaoRevanche.setFocusable(false);
-		botaoRevanche.setBounds(301, 12, 83, 23);
-		botaoRevanche.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				novaPartida();
-			}
-		});
-		painelBotoes.add(botaoRevanche);
+		int tamanhoFonte = 14;
 		
 		botaoPuxar = new JButton("Puxar");
-		botaoPuxar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
+		botaoPuxar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoPuxar.setBackground(new Color(0xFFD54F));
+		botaoPuxar.setForeground(new Color(0x33220D));
 		botaoPuxar.setFocusable(false);
-		botaoPuxar.setBounds(493, 12, 83, 23);
 		botaoPuxar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				game.jogadorComprar();
@@ -71,10 +63,24 @@ public class TelaJogoSolo extends JFrame {
 			}
 		});
 		painelBotoes.add(botaoPuxar);
+		
+		botaoRevanche = new JButton("Revanche");
+		botaoRevanche.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoRevanche.setBackground(new Color(0xFFD54F));
+		botaoRevanche.setForeground(new Color(0x33220D));
+		botaoRevanche.setEnabled(false);
+		botaoRevanche.setFocusable(false);
+		botaoRevanche.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				novaPartida();
+			}
+		});
+		painelBotoes.add(botaoRevanche);
 
 		botaoFicar = new JButton("Ficar");
-		botaoFicar.setFont(new Font("Times New Roman", Font.PLAIN, 10));
-		botaoFicar.setBounds(109, 12, 83, 23);
+		botaoFicar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoFicar.setBackground(new Color(0xFFD54F));
+		botaoFicar.setForeground(new Color(0x33220D));
 		botaoFicar.setFocusable(false);
 		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -93,8 +99,8 @@ public class TelaJogoSolo extends JFrame {
 
 	private void rodape() {
 		painelBotoes.setBackground(new Color(0x703A2E));
+		painelBotoes.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 5));
 		painelBotoes.setBounds(0, 520, 686, 43);
-		painelBotoes.setLayout(null);
 		botoes();
 		fundo.add(painelBotoes);
 	}
@@ -192,5 +198,9 @@ public class TelaJogoSolo extends JFrame {
 
 	private void atualizarMesa() {
 		atualizarMesa(false);
+	}
+	
+	public static void main(String[] args) {
+		new TelaJogoSolo(1);
 	}
 }

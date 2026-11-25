@@ -39,28 +39,32 @@ public class TelaJogo1v1v1 extends JFrame {
 	private void resultado() {
 		resultado = new JLabel("");
 		resultado.setForeground(new Color(212, 175, 55));
-		resultado.setFont(new Font("Times New Roman", Font.BOLD, 42));
+		resultado.setFont(new Font("Henny Penny", Font.BOLD, 42));
 		resultado.setHorizontalAlignment(SwingConstants.CENTER);
 		resultado.setBounds(100, 218, 466, 60);
 	}
 
 	private void botoes() {
-		botaoFicar = new JButton("Ficar");
-		botaoFicar.setFont(new Font("Times New Roman", Font.PLAIN, 16));
-		botaoFicar.setBounds(190, 12, 100, 37);
-		botaoFicar.setFocusable(false);
-		botaoFicar.addActionListener(new ActionListener() {
+		int tamanhoFonte = 16;
+		
+		botaoPuxar = new JButton("Puxar");
+		botaoPuxar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoPuxar.setBackground(new Color(0xFFD54F));
+		botaoPuxar.setForeground(new Color(0x33220D));
+		botaoPuxar.setFocusable(false);
+		botaoPuxar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
-		painelBotoes.add(botaoFicar);
-		
+		painelBotoes.add(botaoPuxar);
+
 		botaoRevanche = new JButton("Revanche");
-		botaoRevanche.setFont(new Font("Times New Roman", Font.PLAIN, 16));
+		botaoRevanche.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoRevanche.setBackground(new Color(0xFFD54F));
+		botaoRevanche.setForeground(new Color(0x33220D));
 		botaoRevanche.setEnabled(true);
 		botaoRevanche.setFocusable(false);
-		botaoRevanche.setBounds(botaoFicar.getX() + 200, 12, 100, 37);
 		botaoRevanche.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
@@ -68,22 +72,23 @@ public class TelaJogo1v1v1 extends JFrame {
 		});
 		painelBotoes.add(botaoRevanche);
 		
-		botaoPuxar = new JButton("Puxar");
-		botaoPuxar.setFont(new Font("Times New Roman", Font.PLAIN, 16));
-		botaoPuxar.setFocusable(false);
-		botaoPuxar.setBounds(botaoRevanche.getX() + 200, 12, 100, 37);
-		botaoPuxar.addActionListener(new ActionListener() {
+		botaoFicar = new JButton("Ficar");
+		botaoFicar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		botaoFicar.setBackground(new Color(0xFFD54F));
+		botaoFicar.setForeground(new Color(0x33220D));
+		botaoFicar.setFocusable(false);
+		botaoFicar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 			}
 		});
-		painelBotoes.add(botaoPuxar);
+		painelBotoes.add(botaoFicar);
 	}
 
 	private void rodape() {
 		painelBotoes.setBackground(new Color(0x703A2E));
-		painelBotoes.setBounds(0, 598, 900, 60);
-		painelBotoes.setLayout(null);
+		painelBotoes.setBounds(0, 602, 900, 60);
+		painelBotoes.setLayout(new FlowLayout(FlowLayout.CENTER, 50, 5));
 		botoes();
 		fundo.add(painelBotoes);
 	}
@@ -155,7 +160,7 @@ public class TelaJogo1v1v1 extends JFrame {
 		virada.setBounds(322, 425, 110, 154);
 
 		Carta minhaCarta = game.getMao(0).getCarta(0);
-		virada.setToolTipText("Sua carta virada: " + minhaCarta + " (" + minhaCarta.getValor() + " pontos)");
+		virada.setToolTipText(minhaCarta + " (" + minhaCarta.getValor() + " pontos)");
 		painelJogo.add(virada);
 
 		JLabel aberta = criarLabelCarta(game.getMao(0).getCarta(1).getDiretorio());
