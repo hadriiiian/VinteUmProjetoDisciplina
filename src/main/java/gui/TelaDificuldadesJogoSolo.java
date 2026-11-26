@@ -42,18 +42,6 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 				pTexto.setBounds(0, 225, getContentPane().getWidth(), 40);
 			}
 		});
-		
-		JPanel pUsuario = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
-		pUsuario.setOpaque(false);
-		
-		String nomeUser = (usuario != null && usuario.getNome() != null && !usuario.getNome().isEmpty()) 
-				? usuario.getNome() : "Fulano";
-		JLabel lblUsuario = new JLabel("" + nomeUser);
-		lblUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		lblUsuario.setForeground(new Color(0xFFD54F));
-		lblUsuario.setVerticalAlignment(SwingConstants.BOTTOM);
-		pUsuario.add(lblUsuario);
-		pRodape.add(pUsuario, BorderLayout.WEST);
 	}
 
 	@Override
@@ -129,6 +117,17 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		pSaldo.add(saldo);
 		pRodape.add(pSaldo, BorderLayout.EAST);
 
+		JPanel pUsuario = new JPanel(new FlowLayout(FlowLayout.LEFT, 20, 10));
+		pUsuario.setOpaque(false);
+		
+		String nomeUser = (usuario != null && usuario.getNome() != null && !usuario.getNome().isEmpty()) 
+				? usuario.getNome() : "Fulano";
+		JButton botaoUsuario = new JButton("" + nomeUser);
+		botaoUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
+		botaoUsuario.setForeground(new Color(0xFFD54F));
+		botaoUsuario.setBackground(new Color(0x502E1D));
+		pUsuario.add(botaoUsuario);
+		pRodape.add(pUsuario, BorderLayout.WEST);
 	}
 	
 	public static void main(String[] args) {
