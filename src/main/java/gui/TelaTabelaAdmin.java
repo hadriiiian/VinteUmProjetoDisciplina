@@ -40,30 +40,34 @@ public abstract class TelaTabelaAdmin extends JFrame {
 	}
 
 	//construtor
-	public TelaTabelaAdmin(AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo) {
-		desenhar();
+	public TelaTabelaAdmin(int wJanela, int hJanela, AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo, boolean botoesRodapeEsquerda) {
+		desenhar(wJanela, hJanela);
 		this.controller = controller;
-		rodape();
+		rodape(botoesRodapeEsquerda);
 		tabela();
 		assistentes(bExiste, cExiste, cEmbaixo);
 	}
 	
 	public TelaTabelaAdmin() {
-		this(new AdminController(), true, true, true);
+		this(750, 400, new AdminController(), true, true, true, false);
 	}
 
 	protected abstract void tabela();
 
-	private void desenhar() {
+	private void desenhar(int wJanela, int hJanela) {
 		setTitle("Painel do Administrador");
-		setSize(750, 400);
+		setResizable(false);
+		setSize(wJanela, hJanela);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLocationRelativeTo(null);
 		setLayout(new BorderLayout());
 	}
 	
-	private void rodape() {
-		painelBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT));
+	private void rodape(boolean botoesRodapeEsquerda) {
+		if (botoesRodapeEsquerda)
+			painelBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT));
+		else 
+			painelBotoes = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		painelBotoes.setBackground(new Color(0x703A2E));
 		add(painelBotoes, BorderLayout.SOUTH);
 	}

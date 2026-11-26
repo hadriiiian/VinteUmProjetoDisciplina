@@ -24,24 +24,28 @@ import modelo.Aviso;
 public class AdminController {
 
 	private Persistencia persistencia;
-	private Central central;
-	private List<Usuario> ranking;
-	private DefaultTableModel m;
+	private Central centralSolo;
+	private List<Usuario> rankingSolo;
+	private DefaultTableModel mSolo;
+	
+	private Central centralMultiplayer;
+	private List<Usuario> rankingMultiplayer;
+	private DefaultTableModel mMultiplayer;
 	
 	public AdminController() {
 		this.persistencia = new Persistencia();
 	}
 	
 	public Object[] tabelaRankingSolo() {
-	    m = new DefaultTableModel();
+	    mSolo = new DefaultTableModel();
 	    String[] colunas = {"Classificação", "Nome", "Pontos Solo", "Vitórias", "Empates", "Derrotas", "Fichas"};
-	    m = new DefaultTableModel(colunas, 0) {
+	    mSolo = new DefaultTableModel(colunas, 0) {
 			public boolean isCellEditable (int linha, int coluna) {
 				return false;
 			}
 		};
 		
-	    JTable t = new JTable(m);
+	    JTable t = new JTable(mSolo);
 	    t.setBackground(new Color(0xF6174D)); // fundo das celulas
 		t.setGridColor(new Color(0xF6174D)); // cor das linhas do grid
 		t.setSelectionBackground(new Color(0xf83a66)); // cor da selecao
@@ -71,44 +75,44 @@ public class AdminController {
 		
 		carregarTabelaSolo();
 		
-		Object[] c = {m, t, s};
+		Object[] c = {mSolo, t, s};
 		
 		return c;
 	}
 	
 	public void carregarTabelaSolo() {
-		central = persistencia.carregarCentral();
-		ranking = central.getRankingCompetitivo();
-		if (m == null) {
+		centralSolo = persistencia.carregarCentral();
+		rankingSolo = centralSolo.getRankingSolo();
+		if (mSolo == null) {
 			return;
 		}
-		m.setRowCount(0);
+		mSolo.setRowCount(0);
 		int posicao = 1;          
-		for (Usuario u : ranking) {
+		for (Usuario u : rankingSolo) {
 			Object[] linha = {
 					posicao + "º lugar",
 					u.getNome(),
-					central.calcularPontosCompetitivos(u),
+					centralSolo.calcularPontosSolo(u.getId()),
 					u.getVitorias(),
 					u.getEmpates(),
 					u.getDerrotas(),
 					u.getFichas()
 					};
-			m.addRow(linha);
+			mSolo.addRow(linha);
 			posicao++;
 		}
 	}
 	
 	public Object[] tabelaRankingMultiplayer() {
-	    m = new DefaultTableModel();
-	    String[] colunas = {"Classificação", "Nome", "Pontos Solo", "Vitórias", "Empates", "Derrotas", "Fichas"};
-	    m = new DefaultTableModel(colunas, 0) {
+		mMultiplayer = new DefaultTableModel();
+	    String[] colunas = {"Classificação", "Nome", "Pontos Multiplayer", "Vitórias", "Empates", "Derrotas", "Fichas"};
+	    mMultiplayer = new DefaultTableModel(colunas, 0) {
 			public boolean isCellEditable (int linha, int coluna) {
 				return false;
 			}
 		};
 		
-	    JTable t = new JTable(m);
+	    JTable t = new JTable(mMultiplayer);
 	    t.setBackground(new Color(0xF6174D)); // fundo das celulas
 		t.setGridColor(new Color(0xF6174D)); // cor das linhas do grid
 		t.setSelectionBackground(new Color(0xf83a66)); // cor da selecao
@@ -136,11 +140,34 @@ public class AdminController {
 		canto.setBackground(new Color(0xF6174D));
 		s.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 		
-		carregarTabelaSolo();
+		carregarTabelaMultiplayer();
 		
-		Object[] c = {m, t, s};
+		Object[] c = {mMultiplayer, t, s};
 		
 		return c;
+	}
+	
+	public void carregarTabelaMultiplayer() {
+		centralMultiplayer = persistencia.carregarCentral();
+		rankingMultiplayer = centralMultiplayer.getRankingCompetitivo();
+		if (mMultiplayer == null) {
+			return;
+		}
+		mMultiplayer.setRowCount(0);
+		int posicao = 1;          
+		for (Usuario u : rankingMultiplayer) {
+			Object[] linha = {
+					posicao + "º lugar",
+					u.getNome(),
+					centralMultiplayer.calcularPontosCompetitivos(u),
+					u.getVitorias(),
+					u.getEmpates(),
+					u.getDerrotas(),
+					u.getFichas()
+					};
+			mMultiplayer.addRow(linha);
+			posicao++;
+		}
 	}
 	
 	public List<Usuario> listarUsuarios() {
@@ -155,7 +182,8 @@ public class AdminController {
 		for(Usuario usuario : usuarios) {
 			if(usuario.getId() == idUsuario) {
 				usuario.setAtivo(novoStatus);
-				return persistencia.salvarCentral(central);			}
+				return persistencia.salvarCentral(central);			
+			}
 		}
 		
 		throw new NoSuchElementException("Usuário com  ID " 

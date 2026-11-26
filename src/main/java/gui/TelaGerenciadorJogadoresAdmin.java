@@ -29,14 +29,14 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	
 	private JPanel pDadosModificados;
 	private JPanel pBotoesDados;
-	private JTextField txtId;
-	private JTextField txtNome;
-	private JTextField txtEmail;
-	private JTextField txtNovaSenha;
-	private JLabel lblSituacaoValor;
+	private JTextField tfId;
+	private JTextField tfNome;
+	private JTextField tfEmail;
+	private JTextField tfSenha;
+	private JLabel lblSituacao;
 	
 	public TelaGerenciadorJogadoresAdmin () {
-		super(new AdminController(), true, true, true);
+		super(750, 400, new AdminController(), true, true, true, true);
 		dados();
 	}
 	
@@ -70,21 +70,16 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 		pFormulario.add(lblTituloForm, gbc);
 		gbc.gridwidth = 1;
 
-		txtId = criarCampo(false);
-		txtId.setBackground(new Color(0xD7CCC8));
-		txtNome = criarCampo(true);
-		txtEmail = criarCampo(true);
-		txtNovaSenha = criarCampo(true);
+		tfId = criarCampo(true);
+//		tfId.setBackground(new Color(0xD7CCC8));
+		tfNome = criarCampo(true);
+		tfEmail = criarCampo(true);
+		tfSenha = criarCampo(true);
 
-		lblSituacaoValor = new JLabel("-");
-		lblSituacaoValor.setFont(new Font("Henny Penny", Font.PLAIN, 13));
-		lblSituacaoValor.setForeground(new Color(0xFFD54F));
-
-		adicionarLinhaFormulario(pFormulario, gbc, 1, "ID:", txtId);
-		adicionarLinhaFormulario(pFormulario, gbc, 2, "Nome:", txtNome);
-		adicionarLinhaFormulario(pFormulario, gbc, 3, "E-mail:", txtEmail);
-		adicionarLinhaFormulario(pFormulario, gbc, 4, "Nova Senha:", txtNovaSenha);
-		adicionarLinhaFormulario(pFormulario, gbc, 5, "Situação:", lblSituacaoValor);
+		adicionarLinhaFormulario(pFormulario, gbc, 1, "ID:", tfId);
+		adicionarLinhaFormulario(pFormulario, gbc, 2, "Nome:", tfNome);
+		adicionarLinhaFormulario(pFormulario, gbc, 3, "E-mail:", tfEmail);
+		adicionarLinhaFormulario(pFormulario, gbc, 4, "Nova Senha:", tfSenha);
 
 		// empurra os campos pro topo do painel marrom claro
 		gbc.gridx = 0;
