@@ -23,22 +23,10 @@ import javax.swing.SwingWorker;
 import logica.AuthException;
 import logica.AuthService;
 
-/**
- * Base das telas de autenticação (Login, Cadastro, Verificação, Esqueci a senha e Nova senha).
- * Usa as mesmas cores e fontes das telas principais (TelaPrincipal): fundo verde, título dourado,
- * rodapé marrom com os botões e a fonte "Henny Penny". Não usa imagens.
- *
- * Cada tela filha monta o que é dela nos métodos rotulos(), campos(), botoes() e eventos(),
- * chamados pelo construtor.
- *
- * Navegação: o login fica escondido enquanto outra tela está aberta. Quem termina o fluxo chama
- * voltarAoLogin(); quem só avança para a próxima tela chama dispose() (sem reexibir o login).
- */
 public abstract class TelaBase extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
-	// paleta igual à da TelaPrincipal
 	protected static final Color VERDE = new Color(0x35644C);
 	protected static final Color DOURADO = new Color(0xFFD54F);
 	protected static final Color VERMELHO = new Color(0xB5133A);
@@ -66,8 +54,6 @@ public abstract class TelaBase extends JFrame {
 		rodape();
 		fechamento();
 	}
-
-	// ------------------------------------------------------------ estrutura da janela
 
 	protected void desenhar() {
 		setTitle("BlackJack");
@@ -102,10 +88,9 @@ public abstract class TelaBase extends JFrame {
 		add(pRodape);
 	}
 
-	/** Fechar pelo X de uma tela filha também devolve o usuário ao login. */
+	// fechar pelo x de uma tela filha também devolve o usuário ao login.
 	protected void fechamento() {
 		addWindowListener(new WindowAdapter() {
-			@Override
 			public void windowClosing(WindowEvent e) {
 				aoFecharJanela();
 			}
@@ -118,9 +103,7 @@ public abstract class TelaBase extends JFrame {
 		}
 	}
 
-	// ---- fábricas de componentes
-
-	/** Texto de aviso centralizado, em dourado. */
+	// texto de aviso centralizado em dourado
 	protected JLabel aviso(String texto, int y) {
 		JLabel l = new JLabel(texto, SwingConstants.CENTER);
 		l.setFont(new Font(FONTE, Font.PLAIN, 14));
@@ -139,7 +122,7 @@ public abstract class TelaBase extends JFrame {
 		return l;
 	}
 
-	/** Campo de texto em y (a posição do campo, não a do rótulo). */
+	// campo de texto em y (a posição do campo nao a do rotulo
 	protected JTextField campoTexto(int y) {
 		JTextField c = new JTextField();
 		c.setFont(new Font(FONTE, Font.PLAIN, 16));
@@ -156,7 +139,7 @@ public abstract class TelaBase extends JFrame {
 		return c;
 	}
 
-	/** Botão do rodapé, no mesmo estilo dos botões da TelaPrincipal (dourado; o principal com letra vermelha). */
+	// botao do rodape
 	protected JButton botaoRodape(String texto, int larguraBotao, boolean principal) {
 		JButton b = new JButton(texto);
 		b.setFont(new Font(FONTE, Font.PLAIN, 18));
@@ -170,9 +153,7 @@ public abstract class TelaBase extends JFrame {
 		return b;
 	}
 
-	// --- navegação e mensagens
-
-	/** Fecha esta tela e mostra o login (opcionalmente já com o usuário preenchido). */
+	//fecha essa tela e mostra o login (opcionalmente jas com o usuario preenchido)
 	protected void voltarAoLogin(String usuarioParaPreencher) {
 		dispose();
 		login.reexibir(usuarioParaPreencher);
@@ -190,12 +171,10 @@ public abstract class TelaBase extends JFrame {
 	protected <T> void emSegundoPlano(Callable<T> tarefa, Consumer<T> sucesso) {
 		if (botaoPrincipal != null) botaoPrincipal.setEnabled(false);
 		new SwingWorker<T, Void>() {
-			@Override
 			protected T doInBackground() throws Exception {
 				return tarefa.call();
 			}
 
-			@Override
 			protected void done() {
 				if (botaoPrincipal != null) botaoPrincipal.setEnabled(true);
 				try {

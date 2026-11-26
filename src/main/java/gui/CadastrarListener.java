@@ -16,7 +16,6 @@ public class CadastrarListener implements ActionListener {
 		this.origem = origem;
 	}
 
-	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (origem != null) {
 			origem.setVisible(false);
