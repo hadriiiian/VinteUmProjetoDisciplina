@@ -4,6 +4,8 @@ import java.awt.Color;
 import java.awt.Font;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
@@ -16,6 +18,7 @@ import javax.swing.table.TableCellRenderer;
 import modelo.Central;
 import dados.Persistencia;
 import modelo.Usuario;
+import modelo.Aviso;
 
 
 public class AdminController {
@@ -174,5 +177,30 @@ public class AdminController {
 				+ idUsuario + " não encontrado");
 	}
 	
+	public boolean enviarAviso(String titulo, String mensagem, Integer idDestino) {
+		if (titulo == null || titulo.isBlank() || 
+			mensagem == null || mensagem.isBlank()) {
+			throw new IllegalArgumentException("Titulo e mensagem são obrigatórios");
+		}
+		
+		Central central = persistencia.carregarCentral();
+		
+		if(idDestino != null && central.buscarPorId(idDestino) == null) {
+			throw new NoSuchElementException("Usuário com ID " + idDestino + " não encontrado");
+		}
+		
+		String dataEnvio = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+		Aviso aviso = new Aviso(central.getProximoIdAviso(), 
+				titulo.trim(), 
+				mensagem.trim(), 
+				dataEnvio, 
+				null, 
+				"ENVIADO", 
+				idDestino);
+		
+		central.adicionarAviso(aviso);
+		return persistencia.salvarCentral(central);
+				
+	}
 
 }
