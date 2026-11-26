@@ -64,7 +64,16 @@ public class Persistencia{
 			if (central == null) {
 				return new Central();
 			}
-			return corrigirListasNulas(central);
+			
+			central = corrigirListasNulas(central);
+			
+			central.getUsuarios().removeIf(u -> u == null);
+		    central.getPartidas().removeIf(p -> p == null);
+		    central.getAvisos().removeIf(a -> a == null);
+		    central.getPartidasMultiplayer().removeIf(p -> p == null);
+		    
+		    return central;
+		    
 		} catch (IOException | JsonParseException e) {
 			System.err.println("Erro ao carregar " + caminho + ": " + e.getMessage());
 			return new Central();

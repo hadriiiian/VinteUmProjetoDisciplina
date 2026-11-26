@@ -9,6 +9,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
@@ -214,6 +215,86 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	
 	protected void botoes() {
 		int tamanhoFonte = 14;
+		
+		JButton btnAviso = new JButton("Aviso");
+		btnAviso.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
+		btnAviso.setBackground(new Color(0xFFD54F));
+		btnAviso.setForeground(new Color(0x33220D));
+		btnAviso.addActionListener(e -> {
+			String titulo = JOptionPane.showInputDialog(
+					this,
+					"Titulo do aviso:",
+					"Enviar Aviso",
+					JOptionPane.PLAIN_MESSAGE
+					);
+			
+			if (titulo == null) {
+				return;
+			}
+			
+			String mensagem = JOptionPane.showInputDialog(
+					this,
+					"Mensagem do aviso:",
+					"Enviar Aviso",
+					JOptionPane.PLAIN_MESSAGE
+			);
+			
+			if (mensagem == null) {
+				return;
+			}
+			
+			int linha = tabela.getSelectedRow();
+			Integer idDestino = null;
+			
+			if (linha != -1) {
+				int idSelecionado = (int) modeloTabela.getValueAt(linha,  0);
+				String nomeSelecionado = String.valueOf(modeloTabela.getValueAt(linha,  1));
+				int escolha = JOptionPane.showConfirmDialog(
+						this,
+						"Enviar apenas para " + nomeSelecionado + " (ID " + idSelecionado 
+						+ ")?\n" + "Escolha 'Não' para enviar para todos os jogadores.",
+						"Destinatario do Aviso",
+						JOptionPane.YES_NO_CANCEL_OPTION
+						);
+				
+				if (escolha == JOptionPane.CANCEL_OPTION || escolha == JOptionPane.CLOSED_OPTION) {
+					return;
+				}
+				
+				if (escolha == JOptionPane.YES_OPTION) {
+					idDestino = idSelecionado;
+				}
+				
+			}
+			
+			try {
+				boolean salvou = getController().enviarAviso(titulo, mensagem, idDestino);
+				if (salvou) {
+					JOptionPane.showMessageDialog(
+							this,
+							"Aviso enviado e salvo!",
+							"Sucesso",
+							JOptionPane.INFORMATION_MESSAGE
+							);
+				} else {
+					JOptionPane.showMessageDialog(
+					this,
+					"Não foi possível salvar o aviso",
+					"Erro",
+					JOptionPane.ERROR_MESSAGE
+					);
+				}
+			} catch (IllegalArgumentException | NoSuchElementException ex) {
+				JOptionPane.showMessageDialog(
+						this,
+						ex.getMessage(),
+						"Atenção",
+						JOptionPane.WARNING_MESSAGE
+						);
+			}
+			
+		});
+		getPainelBotoes().add(btnAviso);
 		
 		JButton btnAdmin = new JButton("Promover Admin");
 		btnAdmin.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));

@@ -77,7 +77,7 @@ public class Central {
 	//usado para as estatisticas (partida, aviso, fichas) do jogador
 	public Usuario buscarPorId(int id) {
 		for(Usuario u : usuarios) {
-			if (u.getId() == id) {
+			if (u != null && u.getId() == id) {
 				return u;
 			}
 		} 
@@ -103,7 +103,7 @@ public class Central {
 	public List<Partida> buscarPartidaPorJogador (int usuarioId) {
 		List<Partida> resultado = new ArrayList<>();
 		for(Partida p : partidas) {
-			if (p.getUsuarioId() == usuarioId) {
+			if (p != null && p.getUsuarioId() == usuarioId) {
 				resultado.add(p);
 			}
 		}
@@ -126,17 +126,20 @@ public class Central {
 	public List<Aviso> buscarAvisoPorJogador (int usuarioId) { 
 		List<Aviso> resultado = new ArrayList<>();
 		for (Aviso a : avisos) {
-			if (a.isParaTodos() || a.getIdJogadorDestino() == usuarioId) {
+			if (a != null && (a.isParaTodos() 
+				|| (a.getIdJogadorDestino() != null 
+				&& a.getIdJogadorDestino() == usuarioId))) {
+				
 				resultado.add(a);
 			}
 		}
 		return resultado;
-	}
+	} 
 	
 	public int getProximoIdUsuario() {
 		int maxId = 0;
 		for (Usuario u : usuarios) {
-			if (u.getId() > maxId) {
+			if (u != null && u.getId() > maxId) {
 				maxId = u.getId();
 			}
 		}
@@ -146,7 +149,7 @@ public class Central {
 	public int getProximoIdPartida() {
 		int maxId = 0;
 		for (Partida p : partidas) {
-			if (p.getId() > maxId) {
+			if (p != null && p.getId() > maxId) {
 				maxId = p.getId();
 			}
 		}
@@ -156,7 +159,7 @@ public class Central {
 	public int getProximoIdAviso() {
 	    int maxId = 0;
 	    for (Aviso a : avisos) {
-	        if (a.getId() > maxId) {
+	        if (a != null && a.getId() > maxId) {
 	            maxId = a.getId();
 	        }
 	    }
@@ -166,7 +169,7 @@ public class Central {
 	public int getProximoIdPartidaMultiplayer() {
 		int maxId = 0;
 		for (PartidaMultiplayer p : partidasMultiplayer) {
-			if (p.getId() > maxId) {
+			if (p != null && p.getId() > maxId) {
 				maxId = p.getId();
 			}
 		}
@@ -185,6 +188,7 @@ public class Central {
 			return new ArrayList<>();
 		}
 		return usuarios.stream()
+				.filter(u -> u != null)
 				.sorted((a, b) -> {
 		            int pontosA = calcularPontosCompetitivos(a);
 		            int pontosB = calcularPontosCompetitivos(b);
@@ -205,7 +209,8 @@ public class Central {
 			return 0;
 		}
 		return partidas.stream()
-				.filter(p -> p.getUsuarioId() == usuarioId)
+				.filter(p -> p != null && p.getUsuarioId() == usuarioId)
+				.filter(p -> p.getResultado() != Resultado.DERROTA)
 				.mapToInt(Partida::getPontosJogador)
 				.sum();
 	}
@@ -215,8 +220,39 @@ public class Central {
 			return new ArrayList<>();
 		}
 		return usuarios.stream()
+				.filter(u -> u != null)
 				.sorted(Comparator.comparingInt((Usuario u) -> calcularPontosSolo(u.getId())).reversed())
 				.collect(Collectors.toList());
+	}
+	
+	public int contarVitoriasSolo(int usuarioId) {
+	    if (partidas == null) {
+	        return 0;
+	    }
+	    return (int) partidas.stream()
+	            .filter(p -> p != null && p.getUsuarioId() == usuarioId)
+	            .filter(p -> p.getResultado() == Resultado.VITORIA)
+	            .count();
+	}
+
+	public int contarEmpatesSolo(int usuarioId) {
+	    if (partidas == null) {
+	        return 0;
+	    }
+	    return (int) partidas.stream()
+	            .filter(p -> p != null && p.getUsuarioId() == usuarioId)
+	            .filter(p -> p.getResultado() == Resultado.EMPATE)
+	            .count();
+	}
+
+	public int contarDerrotasSolo(int usuarioId) {
+	    if (partidas == null) {
+	        return 0;
+	    }
+	    return (int) partidas.stream()
+	            .filter(p -> p != null && p.getUsuarioId() == usuarioId)
+	            .filter(p -> p.getResultado() == Resultado.DERROTA)
+	            .count();
 	}
 	
 }

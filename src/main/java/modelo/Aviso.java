@@ -22,7 +22,6 @@ public class Aviso {
 			String dataVisto, 
 			String status,
 			Integer idJogadorDestino) {
-		super();
 		this.id = id;
 		this.titulo = titulo;
 		this.mensagem = mensagem;
