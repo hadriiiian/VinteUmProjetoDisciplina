@@ -2,39 +2,143 @@ package gui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.event.ActionListener;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.util.List;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 import javax.swing.*;
-import javax.swing.JTable;
-import javax.swing.JFrame;
-import javax.swing.JScrollPane;
-import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 
 import logica.AdminController;
 import modelo.Usuario;
 
-public class AdminFrame extends JFrame{
+public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	private static final long serialVersionUID = 1L;
 	
-	private AdminController controller;
 	private JTable tabela;
 	private JLabel lblStatus;
 	private DefaultTableModel modeloTabela;
-	private JPanel pTabela;
 	
-	public AdminFrame () {
-		desenhar();
-		this.controller = new AdminController();
-		tabela();
-		assistentes();
-		coresJOptionPane();
+	private JPanel pDadosModificados;
+	private JPanel pBotoesDados;
+	private JTextField txtId;
+	private JTextField txtNome;
+	private JTextField txtEmail;
+	private JTextField txtNovaSenha;
+	private JLabel lblSituacaoValor;
+	
+	public TelaGerenciadorJogadoresAdmin () {
+		super(new AdminController(), true, true, true);
+		dados();
 	}
+	
+	private void dados() {
+		JPanel pEsquerda = new JPanel(new BorderLayout());
+		pEsquerda.add(pTabela, BorderLayout.CENTER);
+		pEsquerda.add(getPainelBotoes(), BorderLayout.SOUTH);
+		add(pEsquerda, BorderLayout.CENTER);
+
+		pDadosModificados = new JPanel(new BorderLayout());
+		pDadosModificados.setOpaque(true);
+		pDadosModificados.setBackground(new Color(0x703A2E));
+		pDadosModificados.setPreferredSize(new Dimension(250, 0));
+
+		JPanel pFormulario = new JPanel(new GridBagLayout());
+		pFormulario.setOpaque(false);
+		pFormulario.setBorder(BorderFactory.createEmptyBorder(14, 14, 10, 14));
+
+		GridBagConstraints gbc = new GridBagConstraints();
+		gbc.insets = new Insets(6, 4, 6, 4);
+		gbc.anchor = GridBagConstraints.WEST;
+		gbc.fill = GridBagConstraints.HORIZONTAL;
+
+		JLabel lblTituloForm = new JLabel("Edição do Perfil", SwingConstants.CENTER);
+		lblTituloForm.setFont(new Font("Henny Penny", Font.PLAIN, 16));
+		lblTituloForm.setForeground(new Color(0xFFD54F));
+		gbc.gridx = 0;
+		gbc.gridy = 0;
+		gbc.gridwidth = 2;
+		gbc.weightx = 1.0;
+		pFormulario.add(lblTituloForm, gbc);
+		gbc.gridwidth = 1;
+
+		txtId = criarCampo(false);
+		txtId.setBackground(new Color(0xD7CCC8));
+		txtNome = criarCampo(true);
+		txtEmail = criarCampo(true);
+		txtNovaSenha = criarCampo(true);
+
+		lblSituacaoValor = new JLabel("-");
+		lblSituacaoValor.setFont(new Font("Henny Penny", Font.PLAIN, 13));
+		lblSituacaoValor.setForeground(new Color(0xFFD54F));
+
+		adicionarLinhaFormulario(pFormulario, gbc, 1, "ID:", txtId);
+		adicionarLinhaFormulario(pFormulario, gbc, 2, "Nome:", txtNome);
+		adicionarLinhaFormulario(pFormulario, gbc, 3, "E-mail:", txtEmail);
+		adicionarLinhaFormulario(pFormulario, gbc, 4, "Nova Senha:", txtNovaSenha);
+		adicionarLinhaFormulario(pFormulario, gbc, 5, "Situação:", lblSituacaoValor);
+
+		// empurra os campos pro topo do painel marrom claro
+		gbc.gridx = 0;
+		gbc.gridy = 6;
+		gbc.gridwidth = 2;
+		gbc.weighty = 1.0;
+		gbc.fill = GridBagConstraints.BOTH;
+		JPanel espacador = new JPanel();
+		espacador.setOpaque(false);
+		pFormulario.add(espacador, gbc);
+
+		pBotoesDados = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		pBotoesDados.setOpaque(true);
+		pBotoesDados.setBackground(new Color(0x4A231A));
+
+		JButton btnSalvar = new JButton("Salvar Alterações");
+		btnSalvar.setFont(new Font("Henny Penny", Font.PLAIN, 14));
+		btnSalvar.setBackground(new Color(0xFFD54F));
+		btnSalvar.setForeground(new Color(0x33220D));
+		btnSalvar.addActionListener(e -> {
+			
+		});
+		pBotoesDados.add(btnSalvar);
+
+		pDadosModificados.add(pFormulario, BorderLayout.CENTER);
+		pDadosModificados.add(pBotoesDados, BorderLayout.SOUTH);
+		add(pDadosModificados, BorderLayout.EAST);
+	}
+
+	private JTextField criarCampo(boolean editavel) {
+		JTextField campo = new JTextField();
+		campo.setFont(new Font("SansSerif", Font.PLAIN, 12));
+		campo.setEditable(editavel);
+		campo.setPreferredSize(new Dimension(120, 24));
+		return campo;
+	}
+
+	private void adicionarLinhaFormulario(JPanel painel, GridBagConstraints gbc, int linha, String rotulo, JComponent campo) {
+		JLabel lbl = new JLabel(rotulo);
+		lbl.setFont(new Font("Henny Penny", Font.PLAIN, 13));
+		lbl.setForeground(new Color(0xFFD54F));
+
+		gbc.gridy = linha;
+		gbc.gridx = 0;
+		gbc.weightx = 0.0;
+		gbc.weighty = 0.0;
+		gbc.fill = GridBagConstraints.NONE;
+		painel.add(lbl, gbc);
+
+		gbc.gridx = 1;
+		gbc.weightx = 1.0;
+		gbc.fill = GridBagConstraints.HORIZONTAL;
+		painel.add(campo, gbc);
+	}
+
 	private void coresJOptionPane() {
 		// fundo do joptionpane 
 		UIManager.put("OptionPane.background", new Color(0xF6174D));
@@ -49,25 +153,13 @@ public class AdminFrame extends JFrame{
 		UIManager.put("Button.focus", new Color(0, 0, 0, 0));
 	}
 	
-	private void assistentes() {
-		JLabel a = new JLabel("abc");
-		a.setForeground(new Color(0x35644C));
-		pTabela.add(a, BorderLayout.WEST);
-		JLabel b = new JLabel("abc");
-		b.setForeground(new Color(0x35644C));
-		pTabela.add(b, BorderLayout.EAST);
-		JLabel c = new JLabel("c");
-		c.setForeground(new Color(0x35644C));
-		pTabela.add(c, BorderLayout.SOUTH);
-	}
-	
-	private void tabela() {
+	protected void tabela() {
 		pTabela = new JPanel();
 		pTabela.setLayout(new BorderLayout());
 		pTabela.setBackground(new Color(0x35644C));
 		add(pTabela, BorderLayout.CENTER);
 		
-		String[] colunas = {"ID", "Nome", "E-mail", "Vitorias", "É Admin?", "Tá Ativo?"};
+		String[] colunas = {"ID", "Nome", "E-mail", "É Admin?", "Tá Ativo?"};
 		
 		modeloTabela = new DefaultTableModel(colunas, 0) {
 			public boolean isCellEditable (int linha, int coluna) {
@@ -107,6 +199,7 @@ public class AdminFrame extends JFrame{
 		label();
 		
 		botoes();
+		coresJOptionPane();
 		carregarTabela();
 		
 	}
@@ -114,16 +207,16 @@ public class AdminFrame extends JFrame{
 	private void label() {
 		lblStatus = new JLabel("Aguardando atualização...");
 		lblStatus.setFont(new Font("Henny Penny", Font.PLAIN, 14));
+		lblStatus.setForeground(new Color(0x122119));
 		lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
 		pTabela.add(lblStatus, BorderLayout.NORTH);
 	}
 	
-	private void botoes() {
-		JPanel painelBotoes = new JPanel();
-		painelBotoes.setBackground(new Color(0x703A2E));
+	protected void botoes() {
+		int tamanhoFonte = 14;
 		
-		JButton btnAdmin = new JButton("Alternar Admin");
-		btnAdmin.setFont(new Font("Henny Penny", Font.PLAIN, 12));
+		JButton btnAdmin = new JButton("Promover Admin");
+		btnAdmin.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
 		btnAdmin.setBackground(new Color(0xFFD54F));
 		btnAdmin.setForeground(new Color(0x33220D));
 		btnAdmin.addActionListener(e -> {
@@ -133,22 +226,21 @@ public class AdminFrame extends JFrame{
 				return;
 			}
 			int id = (int) modeloTabela.getValueAt(linha, 0);
-			boolean adminAtual = (boolean) modeloTabela.getValueAt(linha, 4);
+			boolean adminAtual = "Sim".equals(modeloTabela.getValueAt(linha, 3));
 			try {
-				
-				boolean ok = controller.alterarStatusAdmin(id, !adminAtual);
+				boolean ok = getController().alterarStatusAdmin(id, !adminAtual);
 				if (!ok) {
 					JOptionPane.showMessageDialog(this,  "Não foi possivel salvar a alteração");
 				}
 				carregarTabela();
 			} catch (Exception ex) {
-				JOptionPane.showMessageDialog(this, "Selecione um usuario da tabela.");
+				JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
 			}
 		});
-		painelBotoes.add(btnAdmin);
+		getPainelBotoes().add(btnAdmin);
 		
 		JButton btnAtivo = new JButton("Ativar/Desativar");
-		btnAtivo.setFont(new Font("Henny Penny", Font.PLAIN, 12));
+		btnAtivo.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
 		btnAtivo.setBackground(new Color(0xFFD54F));
 		btnAtivo.setForeground(new Color(0x33220D));
 		btnAtivo.addActionListener(e -> {
@@ -160,11 +252,11 @@ public class AdminFrame extends JFrame{
 				}
 				
 				int id = (int) modeloTabela.getValueAt(linha, 0);
-				boolean statusAtual = (boolean) modeloTabela.getValueAt(linha, 5);
+				boolean statusAtual = "Ativo".equals(modeloTabela.getValueAt(linha, 4));
 				
 			try {
 				
-				boolean ok = controller.alterarStatusAtivo(id, !statusAtual);
+				boolean ok = getController().alterarStatusAtivo(id, !statusAtual);
 				if(!ok) {
 					JOptionPane.showMessageDialog(this, "Não foi possível salvar a alteração.");
 				}
@@ -174,10 +266,10 @@ public class AdminFrame extends JFrame{
 			}
 		
 		});
-		painelBotoes.add(btnAtivo);
+		getPainelBotoes().add(btnAtivo);
 		
 		JButton btnAtualizar = new JButton("Atualizar");
-		btnAtualizar.setFont(new Font("Henny Penny", Font.PLAIN, 12));
+		btnAtualizar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
 		btnAtualizar.setBackground(new Color(0xFFD54F));
 		btnAtualizar.setForeground(new Color(0x33220D));
 		btnAtualizar.addActionListener(e -> {
@@ -191,27 +283,14 @@ public class AdminFrame extends JFrame{
 			timer.setRepeats(false);
 			timer.start();
 		});
-		painelBotoes.add(btnAtualizar);
-
-		JButton btnRanking = new JButton("Ranking");
-		btnRanking.setFont(new Font("Henny Penny", Font.PLAIN, 12));
-		btnRanking.setBackground(new Color(0xFFD54F));
-		btnRanking.setForeground(new Color(0x33220D));
-		btnRanking.addActionListener(e -> {
-			JOptionPane.showMessageDialog(this, controller.textoDoRanking(),
-					"Ranking de Jogadores", JOptionPane.INFORMATION_MESSAGE);
-		});
-		
-		painelBotoes.add(btnRanking);
-		
-		add(painelBotoes, BorderLayout.SOUTH);
+		getPainelBotoes().add(btnAtualizar);
 	}
 
 	private void carregarTabela() {
 		modeloTabela.setRowCount(0);
 		
 		try {
-			List<Usuario> usuarios = controller.listarUsuarios();
+			List<Usuario> usuarios = getController().listarUsuarios();
 
 			for (Usuario usuario : usuarios) {
 				String hora = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss"));
@@ -220,9 +299,8 @@ public class AdminFrame extends JFrame{
 					usuario.getId(),
 					usuario.getNome(),
 					usuario.getEmail() != null ? usuario.getEmail() : "Sem E-mail",
-					usuario.getVitorias(),
-					usuario.isAdmin(),
-					usuario.isAtivo()
+					usuario.isAdmin() ? "Sim" : "Não",
+					usuario.isAtivo() ? "Ativo" : "Inativo"
 				};
 				modeloTabela.addRow(linha);
 			}
@@ -231,17 +309,9 @@ public class AdminFrame extends JFrame{
 		}
 	}
 	
-	private void desenhar() {
-		setTitle("Painel do Administrador");
-		setSize(750, 400);
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setLocationRelativeTo(null);
-		setLayout(new BorderLayout());
-	}
-	
 	public static void main(String[] args) {
 		SwingUtilities.invokeLater(() -> {
-			AdminFrame admin = new AdminFrame();
+			TelaGerenciadorJogadoresAdmin admin = new TelaGerenciadorJogadoresAdmin();
 			admin.setVisible(true);
 		});
 	

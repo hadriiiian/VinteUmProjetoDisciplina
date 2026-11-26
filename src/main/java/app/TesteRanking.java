@@ -22,6 +22,6 @@ public class TesteRanking {
         System.out.println("Salvou no central.json? " + salvou);
 
         AdminController controller = new AdminController();
-        System.out.println(controller.textoDoRanking());
+        System.out.println(controller.tabelaRankingSolo());
     }
 }
