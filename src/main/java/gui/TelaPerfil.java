@@ -1,5 +1,7 @@
 package gui;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -17,6 +19,8 @@ public class TelaPerfil extends TelaBase {
 	private static final long serialVersionUID = 1L;
 
 	private final Usuario usuario;
+	
+	private JPanel painelMesaFundo;
 
 	private JLabel nome;
 	private JLabel desde;
@@ -31,73 +35,119 @@ public class TelaPerfil extends TelaBase {
 	private JButton botaoHistorico;
 	private JButton botaoVoltarHome;
 	
+	private int moverComponentesY = 0;
+	private int moverComponentesX = 0;
+	
 	public TelaPerfil(Usuario usuario) {
 		this(AuthService.padrao(), usuario);
 	}
 
 	public TelaPerfil(AuthService auth, Usuario usuario) {
-		super(auth, null, "Perfil", 520, 560);
+		super(auth, null, "", 520, 560, false, false, new BorderLayout());
 		this.usuario = usuario;
-
+		mesa();
 		rotulos();
 		botoes();
 		eventos();
 		atualizarDados();
+		setTitle(String.format("Perfil (%s)", usuario.getNome()));
+	}
+
+	private void mesa() {
+		int espacoVerde = 20;
+		
+		JLabel a = new JLabel("a");
+		a.setBackground(VERDE);
+		a.setForeground(VERDE);
+		a.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
+		add(a, BorderLayout.NORTH);
+		
+		JLabel b = new JLabel("b");
+		b.setBackground(VERDE);
+		b.setForeground(VERDE);
+		b.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
+		add(b, BorderLayout.SOUTH);
+		
+		JLabel c = new JLabel("c");
+		c.setBackground(VERDE);
+		c.setForeground(VERDE);
+		c.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
+		add(c, BorderLayout.EAST);
+		
+		JLabel d = new JLabel("d");
+		d.setBackground(VERDE);
+		d.setForeground(VERDE);
+		d.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
+		add(d, BorderLayout.WEST);
+		
+		painelMesaFundo = new JPanel(null);
+		painelMesaFundo.setBackground(VERMELHO_CLARO);
+		
+		bordaMesa(painelMesaFundo);
 	}
 
 	private void rotulos() {
-		nome = aviso("", 95);
-		nome.setFont(new Font(FONTE, Font.BOLD, 24));
-		nome.setBounds(20, 95, largura - 40, 30);
+		nome = criarRotuloMesa("", 46, 34, 24, Font.BOLD);
+		desde = criarRotuloMesa("", 86, 22, 14, Font.PLAIN);
+		fichas = criarRotuloMesa("", 118, 26, 18, Font.BOLD);
 
-		desde = aviso("", 128);
-		fichas = aviso("", 156);
-		fichas.setFont(new Font(FONTE, Font.BOLD, 18));
+		vitorias = criarCaixaEstatistica("Vitórias", 32, 164);
+		empates = criarCaixaEstatistica("Empates", 170, 164);
+		derrotas = criarCaixaEstatistica("Derrotas", 308, 164);
+	}
 
-		vitorias = criarCaixaEstatistica("Vitórias", 45, 195);
-		empates = criarCaixaEstatistica("Empates", 195, 195);
-		derrotas = criarCaixaEstatistica("Derrotas", 345, 195);
+	private JLabel criarRotuloMesa(String texto, int y, int h, int tamanhoFonte, int estilo) {
+		JLabel l = new JLabel(texto, SwingConstants.CENTER);
+		l.setFont(new Font(FONTE, estilo, tamanhoFonte));
+		l.setForeground(DOURADO);
+		l.setBounds(20 + moverComponentesX, y + moverComponentesY, 420, h);
+		painelMesaFundo.add(l);
+		return l;
 	}
 
 	private JLabel criarCaixaEstatistica(String tituloCaixa, int x, int y) {
 		JPanel caixa = new JPanel(null);
-		caixa.setBounds(x, y, 130, 85);
-		caixa.setBackground(MARROM_ESCURO);
-		add(caixa);
+		caixa.setBounds(x + moverComponentesX, y + moverComponentesY, 120, 85);
+		caixa.setBackground(BORDO);
+		painelMesaFundo.add(caixa);
 
 		JLabel lblValor = new JLabel("0", SwingConstants.CENTER);
 		lblValor.setFont(new Font(FONTE, Font.BOLD, 28));
-		lblValor.setForeground(DOURADO);
-		lblValor.setBounds(0, 10, 130, 36);
+		if (tituloCaixa.equals("Vitórias"))
+			lblValor.setForeground(VERDE_CLARO);
+		else if (tituloCaixa.equals("Empates"))
+			lblValor.setForeground(CREME);
+		else if (tituloCaixa.equals("Derrotas"))
+			lblValor.setForeground(DOURADO_CLARO);
+		lblValor.setBounds(0, 10, 120, 36);
 		caixa.add(lblValor);
 
 		JLabel lblTitulo = new JLabel(tituloCaixa, SwingConstants.CENTER);
 		lblTitulo.setFont(new Font(FONTE, Font.PLAIN, 15));
-		lblTitulo.setForeground(DOURADO);
-		lblTitulo.setBounds(0, 50, 130, 24);
+		lblTitulo.setForeground(CREME);
+		lblTitulo.setBounds(0, 50, 120, 24);
 		caixa.add(lblTitulo);
 
 		return lblValor;
 	}
 
 	private void botoes() {
-		botaoEditarPerfil = criarBotaoCentro("Editar perfil", 60, 305, 185);
-		botaoAlterarSenha = criarBotaoCentro("Alterar senha", 275, 305, 185);
-		botaoConquistas = criarBotaoCentro("Conquistas", 60, 365, 185);
-		botaoHistorico = criarBotaoCentro("Histórico", 275, 365, 185);
-
-		botaoVoltarHome = botaoRodape("Voltar à Home", 190, true);
+		botaoEditarPerfil = criarBotaoCentro("Editar perfil", 40, 274, 180);
+		botaoAlterarSenha = criarBotaoCentro("Alterar senha", 240, 274, 180);
+		botaoConquistas = criarBotaoCentro("Conquistas", 40, 334, 180);
+		botaoHistorico = criarBotaoCentro("Histórico", 240, 334, 180);
+		botaoVoltarHome = criarBotaoCentro("Voltar à Home", 140, 410, 180);
 		botaoPrincipal = botaoVoltarHome;
 	}
 
 	private JButton criarBotaoCentro(String texto, int x, int y, int w) {
 		JButton b = new JButton(texto);
 		b.setFont(new Font(FONTE, Font.PLAIN, 18));
-		b.setBounds(x, y, w, 44);
+		b.setBounds(x + moverComponentesX, y + moverComponentesY, w, 44);
 		b.setBackground(DOURADO);
 		b.setForeground(MARROM_ESCURO);
 		b.setOpaque(true);
-		add(b);
+		painelMesaFundo.add(b);
 		return b;
 	}
 
@@ -156,5 +206,10 @@ public class TelaPerfil extends TelaBase {
 
 	protected void aoFecharJanela() {
 		new TelaPrincipalLogada(usuario);
+	}
+	
+	public static void main(String[] args) {
+		Usuario u = new Usuario(1, "João Silva", "joao.silva@email.com", 12, 8, 5, 250, "15/03/2025", "hash_senha_teste");
+		new TelaPerfil(u).setVisible(true);
 	}
 }

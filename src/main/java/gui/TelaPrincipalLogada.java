@@ -56,7 +56,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		jogar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();
-				new TelaModosDeJogo(usuario);
+				new TelaModosDeJogo(usuario).setVisible(true);
 			}
 		});
 		add(jogar);
@@ -84,7 +84,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		ranking.setBounds((wJanela - 230) / 2, 402, 230, 44);
 		ranking.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				new TelaRank(false).setVisible(true);
 			}
 		});
 		add(ranking);
@@ -118,6 +118,12 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		botaoUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
 		botaoUsuario.setForeground(new Color(0xFFD54F));
 		botaoUsuario.setBackground(new Color(0x502E1D));
+		botaoUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+				new TelaPerfil(usuario).setVisible(true);
+			}
+		});
 		pUsuario.add(botaoUsuario);
 		pRodape.add(pUsuario, BorderLayout.WEST);
 		
@@ -131,6 +137,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		});
 	}
 	public static void main(String[] args) {
+		Usuario u = new Usuario(1, "João Silva", "joao.silva@email.com", 12, 8, 5, 250, "15/03/2025", "hash_senha_teste");
 		new TelaPrincipalLogada(null);
 	}
 	

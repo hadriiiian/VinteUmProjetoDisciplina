@@ -15,7 +15,7 @@ import javax.swing.table.DefaultTableModel;
 
 import logica.AdminController;
 
-public class TelaRankAdmin extends TelaTabelaAdmin{
+public class TelaRank extends TelaTabelaAdmin{
 	private static final long serialVersionUID = 1L;
 	
 	
@@ -29,9 +29,12 @@ public class TelaRankAdmin extends TelaTabelaAdmin{
 	
 	private JLabel lblStatus;
 	
-	public TelaRankAdmin () {
+	public TelaRank (boolean admin) {
 		super(1000, 450, new AdminController(), true, true, false, false);
-		setTitle("Painel do Administrador - Ranking");
+		if (admin)
+			setTitle("Painel Admnistrativo - Ranking");
+		else
+			setTitle("Ranking");
 	}
 	
 	private void coresJOptionPane() {
@@ -63,29 +66,29 @@ public class TelaRankAdmin extends TelaTabelaAdmin{
 	    abas.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 	    abas.addTab("Rank Solo", tabelaSolo());
 	    abas.addTab("Rank Multiplayer", tabelaMultiplayer());
+	    //pintar as abas pra nao ficar feio
 	    abas.setUI(new BasicTabbedPaneUI() {
-	        @Override
 	        protected void installDefaults() {
 	            super.installDefaults();
 	            contentBorderInsets = new Insets(2, 2, 2, 2);
 	        }
-	        @Override
+	        
 	        protected void paintContentBorder(Graphics g, int tabPlacement, int selectedIndex) {
 	            g.setColor(borda);
 	            int y = calculateTabAreaHeight(tabPlacement, runCount, maxTabHeight);
 	            g.drawRect(0, y, tabPane.getWidth() - 1, tabPane.getHeight() - y - 1);
 	        }
-	        @Override
+	        
 	        protected void paintTabBackground(Graphics g, int tabPlacement, int tabIndex, int x, int y, int w, int h, boolean isSelected) {
 	            g.setColor(isSelected ? abaSel : new Color(0xdd083d));
 	            g.fillRect(x, y, w, h);
 	        }
-	        @Override
+	        
 	        protected void paintTabBorder(Graphics g, int tabPlacement, int tabIndex, int x, int y, int w, int h, boolean isSelected) {
 	            g.setColor(borda);
 	            g.drawRect(x, y, w - 1, h - 1);
 	        }
-	        @Override
+	        
 	        protected void paintFocusIndicator(Graphics g, int tabPlacement, Rectangle[] rects, int tabIndex, Rectangle iconRect, Rectangle textRect, boolean isSelected) {}
 	    });
 	    pTabela.add(abas, BorderLayout.CENTER);
@@ -164,13 +167,5 @@ public class TelaRankAdmin extends TelaTabelaAdmin{
 		});
 		getPainelBotoes().add(btnAtualizar);
 	}
-	
-	public static void main(String[] args) {
-		SwingUtilities.invokeLater(() -> {
-			TelaRankAdmin admin = new TelaRankAdmin();
-			admin.setVisible(true);
-		});
-	
-}
 
 }

@@ -198,7 +198,7 @@ public class TelaPainelAdmin extends JFrame {
 		botaoRank.setForeground(new Color(0x33220D));
 		botaoRank.addActionListener(new ActionListener() {
 		public void actionPerformed(ActionEvent e) {
-			new TelaRankAdmin().setVisible(true);;
+			new TelaRank(true).setVisible(true);;
 		}
 		});
 //		botaoRank

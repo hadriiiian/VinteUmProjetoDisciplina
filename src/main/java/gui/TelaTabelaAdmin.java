@@ -3,7 +3,9 @@ package gui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
+import java.net.URL;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -59,6 +61,10 @@ public abstract class TelaTabelaAdmin extends JFrame {
 		setSize(wJanela, hJanela);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLocationRelativeTo(null);
+		URL url = getClass().getResource("/icone_vinteum_transparente.png");
+		if (url != null) {
+		    setIconImage(new ImageIcon(url).getImage());
+		}
 		setLayout(new BorderLayout());
 	}
 	
