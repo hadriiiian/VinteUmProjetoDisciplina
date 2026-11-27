@@ -10,8 +10,6 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 import javax.swing.*;
-import javax.swing.border.Border;
-import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.basic.BasicTabbedPaneUI;
 import javax.swing.table.DefaultTableModel;
 
@@ -33,6 +31,7 @@ public class TelaRankAdmin extends TelaTabelaAdmin{
 	
 	public TelaRankAdmin () {
 		super(1000, 450, new AdminController(), true, true, false, false);
+		setTitle("Painel do Administrador - Ranking");
 	}
 	
 	private void coresJOptionPane() {

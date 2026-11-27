@@ -55,7 +55,6 @@ public abstract class TelaTabelaAdmin extends JFrame {
 	protected abstract void tabela();
 
 	private void desenhar(int wJanela, int hJanela) {
-		setTitle("Painel do Administrador");
 		setResizable(false);
 		setSize(wJanela, hJanela);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);

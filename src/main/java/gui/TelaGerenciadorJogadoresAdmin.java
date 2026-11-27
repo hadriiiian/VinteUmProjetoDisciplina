@@ -33,11 +33,11 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	private JTextField tfNome;
 	private JTextField tfEmail;
 	private JTextField tfSenha;
-	private JLabel lblSituacao;
 	
 	public TelaGerenciadorJogadoresAdmin () {
 		super(750, 400, new AdminController(), true, true, true, true);
 		dados();
+		setTitle("Painel do Administrador - Gerenciar Jogadores");
 	}
 	
 	private void dados() {
