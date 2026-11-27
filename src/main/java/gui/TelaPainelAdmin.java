@@ -223,7 +223,7 @@ public class TelaPainelAdmin extends JFrame {
 		botaoAvisos.setForeground(new Color(0x33220D));
 		botaoAvisos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				new TelaAvisosAdmin().setVisible(true);
 			}
 		});
 //		botaoAvisos
