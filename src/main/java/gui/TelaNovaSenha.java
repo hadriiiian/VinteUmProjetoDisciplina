@@ -3,9 +3,9 @@ package gui;
 import javax.swing.JButton;
 import javax.swing.JPasswordField;
 
+import logica.AuthException;
 import logica.AuthService;
 
-/** Último passo da recuperação: o código já foi conferido na TelaVerificacao e vem junto para cá. */
 public class TelaNovaSenha extends TelaBase {
 
 	private static final long serialVersionUID = 1L;
@@ -58,12 +58,12 @@ public class TelaNovaSenha extends TelaBase {
 			erro("As senhas não conferem.");
 			return;
 		}
-		emSegundoPlano(() -> {
+		try {
 			auth.redefinirSenha(email, codigo, senha);
-			return null;
-		}, v -> {
-			info("Senha alterada! Já pode entrar.");
-			voltarAoLogin(email); // volta ao login já com o e-mail preenchido
-		});
+			info("Senha alterada!");
+			voltarAoLogin(email);
+		} catch (AuthException e) {
+			erro(e.getMessage());
+		}
 	}
 }

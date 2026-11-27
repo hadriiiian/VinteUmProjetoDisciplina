@@ -6,9 +6,6 @@ import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutionException;
-import java.util.function.Consumer;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -18,9 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.SwingWorker;
 
-import logica.AuthException;
 import logica.AuthService;
 
 public abstract class TelaBase extends JFrame {
@@ -39,8 +34,8 @@ public abstract class TelaBase extends JFrame {
 	protected final int largura;
 	protected final int altura;
 
-	protected JPanel pTitulo;
-	protected JPanel pRodape;
+	protected JPanel painelTitulo;
+	protected JPanel painelRodape;
 	protected JButton botaoPrincipal; // desabilitado enquanto uma tarefa em segundo plano roda
 
 	protected TelaBase(AuthService auth, TelaLogin login, String titulo, int largura, int altura) {
@@ -57,7 +52,7 @@ public abstract class TelaBase extends JFrame {
 
 	protected void desenhar() {
 		setTitle("BlackJack");
-		setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+		setDefaultCloseOperation(DISPOSE_ON_CLOSE); // aq fecha apenas a janela, não matando o programa.
 		setResizable(false);
 		getContentPane().setPreferredSize(new Dimension(largura, altura));
 		getContentPane().setBackground(VERDE);
@@ -67,25 +62,25 @@ public abstract class TelaBase extends JFrame {
 	}
 
 	protected void titulo(String texto) {
-		pTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
-		pTitulo.setBounds((largura - 380) / 2, 20, 380, 60);
-		pTitulo.setBackground(DOURADO);
-		pTitulo.setOpaque(true);
+		painelTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
+		painelTitulo.setBounds((largura - 380) / 2, 20, 380, 60);
+		painelTitulo.setBackground(DOURADO);
+		painelTitulo.setOpaque(true);
 
 		JLabel lblTitulo = new JLabel(texto);
 		lblTitulo.setFont(new Font(FONTE, Font.BOLD, 34));
 		lblTitulo.setForeground(MARROM_ESCURO);
 		lblTitulo.setVerticalAlignment(JLabel.CENTER);
-		pTitulo.add(lblTitulo);
-		add(pTitulo);
+		painelTitulo.add(lblTitulo);
+		add(painelTitulo);
 	}
 
 	protected void rodape() {
-		pRodape = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
-		pRodape.setOpaque(true);
-		pRodape.setBackground(MARROM_RODAPE);
-		pRodape.setBounds(0, altura - 60, largura, 60);
-		add(pRodape);
+		painelRodape = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
+		painelRodape.setOpaque(true);
+		painelRodape.setBackground(MARROM_RODAPE);
+		painelRodape.setBounds(0, altura - 60, largura, 60);
+		add(painelRodape);
 	}
 
 	// fechar pelo x de uma tela filha também devolve o usuário ao login.
@@ -149,7 +144,7 @@ public abstract class TelaBase extends JFrame {
 			b.setForeground(VERMELHO);
 		}
 		b.setOpaque(true);
-		pRodape.add(b);
+		painelRodape.add(b);
 		return b;
 	}
 
@@ -160,32 +155,10 @@ public abstract class TelaBase extends JFrame {
 	}
 
 	protected void erro(String msg) {
-		JOptionPane.showMessageDialog(this, msg, "Atenção", JOptionPane.WARNING_MESSAGE);
+		JOptionPane.showMessageDialog(this, msg, "Atenção", JOptionPane.WARNING_MESSAGE); // centralizada em cima da janela atual.
 	}
 
 	protected void info(String msg) {
 		JOptionPane.showMessageDialog(this, msg);
-	}
-
-	
-	protected <T> void emSegundoPlano(Callable<T> tarefa, Consumer<T> sucesso) {
-		if (botaoPrincipal != null) botaoPrincipal.setEnabled(false);
-		new SwingWorker<T, Void>() {
-			protected T doInBackground() throws Exception {
-				return tarefa.call();
-			}
-
-			protected void done() {
-				if (botaoPrincipal != null) botaoPrincipal.setEnabled(true);
-				try {
-					sucesso.accept(get());
-				} catch (ExecutionException e) {
-					Throwable causa = e.getCause();
-					erro(causa instanceof AuthException ? causa.getMessage() : "Erro inesperado: " + causa);
-				} catch (InterruptedException e) {
-					Thread.currentThread().interrupt();
-				}
-			}
-		}.execute();
 	}
 }

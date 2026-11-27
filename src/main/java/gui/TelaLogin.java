@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
+import logica.AuthException;
 import logica.AuthService;
 import logica.Sessao;
 import modelo.Usuario;
@@ -101,10 +102,13 @@ public class TelaLogin extends TelaBase {
 	private void entrar() {
 		String usuario = txtUsuario.getText();
 		String senha = new String(txtSenha.getPassword());
-		emSegundoPlano(() -> auth.login(usuario, senha), u -> {
+		try {
+			Usuario u = auth.login(usuario, senha);
 			dispose();
 			aoEntrar.accept(u);
-		});
+		} catch (AuthException e) {
+			erro(e.getMessage());
+		}
 	}
 
 	public void abrirCadastro() {
@@ -126,7 +130,6 @@ public class TelaLogin extends TelaBase {
 		setVisible(true);
 	}
 
-	@Override
 	protected void aoFecharJanela() {
 		if (origem != null) {
 			origem.setVisible(true);

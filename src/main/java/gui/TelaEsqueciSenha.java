@@ -3,6 +3,7 @@ package gui;
 import javax.swing.JButton;
 import javax.swing.JTextField;
 
+import logica.AuthException;
 import logica.AuthService;
 
 public class TelaEsqueciSenha extends TelaBase {
@@ -46,12 +47,12 @@ public class TelaEsqueciSenha extends TelaBase {
 
 	private void enviarCodigo() {
 		String email = txtEmail.getText();
-		emSegundoPlano(() -> {
-			auth.solicitarRecuperacao(email); // não revela se o e-mail existe
-			return null;
-		}, v -> {
+		try {
+			auth.solicitarRecuperacao(email);
 			dispose();
 			new TelaVerificacao(auth, login, email, TelaVerificacao.Modo.RECUPERACAO).setVisible(true);
-		});
+		} catch (AuthException e) {
+			erro(e.getMessage());
+		}
 	}
 }

@@ -6,7 +6,9 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
+import logica.AuthException;
 import logica.AuthService;
+import modelo.Usuario;
 
 public class TelaVerificacao extends TelaBase {
 
@@ -63,21 +65,19 @@ public class TelaVerificacao extends TelaBase {
 
 	private void confirmar() {
 		String codigo = txtCodigo.getText();
-
-		if (modo == Modo.CADASTRO) {
-			emSegundoPlano(() -> auth.confirmarCadastro(email, codigo), u -> {
+		try {
+			if (modo == Modo.CADASTRO) {
+				Usuario u = auth.confirmarCadastro(email, codigo);
 				info("Conta criada com sucesso!" + (u.isAdmin()
-						? "\nComo você é o primeiro usuário do sistema, sua conta é de ADMINISTRADOR." : ""));
+						? "\nComo você é o primeiro usuário do sistema, sua conta é de Admin." : ""));
 				voltarAoLogin(u.getNome());
-			});
-		} else {
-			emSegundoPlano(() -> {
+			} else {
 				auth.verificarCodigoRecuperacao(email, codigo);
-				return null;
-			}, v -> {
 				dispose();
 				new TelaNovaSenha(auth, login, email, codigo).setVisible(true);
-			});
+			}
+		} catch (AuthException e) {
+			erro(e.getMessage());
 		}
 	}
 }

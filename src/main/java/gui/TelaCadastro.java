@@ -4,6 +4,7 @@ import javax.swing.JButton;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
+import logica.AuthException;
 import logica.AuthService;
 
 public class TelaCadastro extends TelaBase {
@@ -64,12 +65,12 @@ public class TelaCadastro extends TelaBase {
 			erro("As senhas não conferem.");
 			return;
 		}
-		emSegundoPlano(() -> {
-			auth.iniciarCadastro(nome, email, senha); // valida tudo e envia o código por e-mail
-			return null;
-		}, v -> {
+		try {
+			auth.iniciarCadastro(nome, email, senha);
 			dispose();
 			new TelaVerificacao(auth, login, email, TelaVerificacao.Modo.CADASTRO).setVisible(true);
-		});
+		} catch (AuthException e) {
+			erro(e.getMessage());
+		}
 	}
 }
