@@ -93,9 +93,9 @@ public class AdminController {
 					posicao + "º lugar",
 					u.getNome(),
 					centralSolo.calcularPontosSolo(u.getId()),
-					u.getVitorias(),
-					u.getEmpates(),
-					u.getDerrotas(),
+					centralSolo.contarVitoriasSolo(u.getId()),
+					centralSolo.contarEmpatesSolo(u.getId()),
+					centralSolo.contarDerrotasSolo(u.getId()),
 					u.getFichas()
 					};
 			mSolo.addRow(linha);

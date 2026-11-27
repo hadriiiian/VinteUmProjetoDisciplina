@@ -208,11 +208,7 @@ public class Central {
 		if(partidas == null) {
 			return 0;
 		}
-		return partidas.stream()
-				.filter(p -> p != null && p.getUsuarioId() == usuarioId)
-				.filter(p -> p.getResultado() != Resultado.DERROTA)
-				.mapToInt(Partida::getPontosJogador)
-				.sum();
+		 return (contarVitoriasSolo(usuarioId) * 3) + contarEmpatesSolo(usuarioId);
 	}
 	
 	public List<Usuario> getRankingSolo() {
@@ -220,9 +216,21 @@ public class Central {
 			return new ArrayList<>();
 		}
 		return usuarios.stream()
-				.filter(u -> u != null)
-				.sorted(Comparator.comparingInt((Usuario u) -> calcularPontosSolo(u.getId())).reversed())
-				.collect(Collectors.toList());
+	            .filter(u -> u != null)
+	            .sorted((a, b) -> {
+	                int pontosA = calcularPontosSolo(a.getId());
+	                int pontosB = calcularPontosSolo(b.getId());
+	                if (pontosA != pontosB) {
+	                    return Integer.compare(pontosB, pontosA);
+	                }
+	                int vitA = contarVitoriasSolo(a.getId());
+	                int vitB = contarVitoriasSolo(b.getId());
+	                if (vitA != vitB) {
+	                    return Integer.compare(vitB, vitA);
+	                }
+	                return Integer.compare(b.getFichas(), a.getFichas());
+	            })
+	            .collect(Collectors.toList());
 	}
 	
 	public int contarVitoriasSolo(int usuarioId) {
