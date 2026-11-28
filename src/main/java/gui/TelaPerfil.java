@@ -30,6 +30,7 @@ public class TelaPerfil extends TelaMesa {
 	private JButton botaoConquistas;
 	private JButton botaoHistorico;
 	private JButton botaoVoltarHome;
+	private JButton botaoAvisos;
 	
 	private int moverComponentesY = 0;
 	private int moverComponentesX = 0;
@@ -89,11 +90,12 @@ public class TelaPerfil extends TelaMesa {
 	}
 
 	private void botoes() {
-		botaoEditarPerfil = botaoMesa("Editar perfil", 40 + moverComponentesX, 274 + moverComponentesY, 180);
-		botaoAlterarSenha = botaoMesa("Alterar senha", 240 + moverComponentesX, 274 + moverComponentesY, 180);
-		botaoConquistas = botaoMesa("Conquistas", 40 + moverComponentesX, 334 + moverComponentesY, 180);
-		botaoHistorico = botaoMesa("Histórico", 240 + moverComponentesX, 334 + moverComponentesY, 180);
-		botaoVoltarHome = botaoMesa("Voltar à Home", 140 + moverComponentesX, 410 + moverComponentesY, 180);
+		botaoEditarPerfil = botaoMesa("Editar perfil", 40 + moverComponentesX, 264 + moverComponentesY, 180);
+		botaoAlterarSenha = botaoMesa("Alterar senha", 240 + moverComponentesX, 264 + moverComponentesY, 180);
+		botaoConquistas = botaoMesa("Conquistas", 40 + moverComponentesX, 318 + moverComponentesY, 180);
+		botaoHistorico = botaoMesa("Histórico", 240 + moverComponentesX, 318 + moverComponentesY, 180);
+		botaoAvisos = botaoMesa("Avisos", 140 + moverComponentesX, 372 + moverComponentesY, 180);
+		botaoVoltarHome = botaoMesa("Voltar à Home", 140 + moverComponentesX, 428 + moverComponentesY, 180);
 		botaoPrincipal = botaoVoltarHome;
 	}
 
@@ -120,7 +122,7 @@ public class TelaPerfil extends TelaMesa {
 		
 		botaoHistorico.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				info("Tela de Histórico em breve!");
+				new TelaHistoricoUsuario(usuario).setVisible(true);
 			}
 		});
 		
@@ -128,6 +130,13 @@ public class TelaPerfil extends TelaMesa {
 			public void actionPerformed(ActionEvent e) {
 				voltarHome();
 			}
+		});
+			
+		botaoAvisos.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				new TelaAvisosUsuario(usuario).setVisible(true);
+				}
+			
 		});
 	}
 

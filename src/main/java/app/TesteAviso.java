@@ -15,7 +15,7 @@ public class TesteAviso {
 		        System.out.println("Para todos: " + controller.enviarAviso("Manutenção", "O sistema para às 22h", null));
 
 		        // aviso individual (jogador de id 3)
-		        System.out.println("Individual: " + controller.enviarAviso("Parabéns", "Você subiu no ranking", 3));
+		        System.out.println("Individual: " + controller.enviarAviso("Parabéns", "Você subiu no ranking", 1));
 
 		        // jogador que não existe: tem que dar erro
 		        try {

@@ -218,7 +218,7 @@ public class TelaPainelAdmin extends JFrame {
 		botaoHistorico.setForeground(Cores.MARROM_ESCURO);
 		botaoHistorico.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				new TelaHistoricoPartidasAdmin().setVisible(true);
 			}
 		});
 //		botaoHistorico
