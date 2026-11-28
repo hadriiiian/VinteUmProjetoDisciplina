@@ -138,7 +138,7 @@ public class TelaJogoSolo extends TelaJogoSimples {
 				resEnum,
 				variacaoFichas
 		);
-
+		
 		central.adicionarPartida(partida);
 		if (persistencia.salvarCentral(central)) {
 			this.usuarioLogado = jogador;
