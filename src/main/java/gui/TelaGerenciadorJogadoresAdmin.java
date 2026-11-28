@@ -151,7 +151,7 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	protected void tabela() {
 		pTabela = new JPanel();
 		pTabela.setLayout(new BorderLayout());
-		pTabela.setBackground(Cores.VERDE);
+		pTabela.setBackground(Cores.VERDE_ESCURO);
 		add(pTabela, BorderLayout.CENTER);
 		
 		String[] colunas = {"ID", "Nome", "E-mail", "É Admin?", "Tá Ativo?"};
@@ -202,7 +202,7 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	private void label() {
 		lblStatus = new JLabel("Aguardando atualização...");
 		lblStatus.setFont(new Font("Henny Penny", Font.PLAIN, 14));
-		lblStatus.setForeground(Cores.VERDE_TEXTO_STATUS);
+		lblStatus.setForeground(Cores.VERDE_CLARO);
 		lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
 		pTabela.add(lblStatus, BorderLayout.NORTH);
 	}

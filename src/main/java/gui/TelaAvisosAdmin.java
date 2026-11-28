@@ -72,7 +72,7 @@ public class TelaAvisosAdmin extends JFrame{
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(new BorderLayout(10, 10));
-		getContentPane().setBackground(Cores.VERDE);
+		getContentPane().setBackground(Cores.VERDE_ESCURO);
 		((JComponent) getContentPane()).setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
 		montarLayout();

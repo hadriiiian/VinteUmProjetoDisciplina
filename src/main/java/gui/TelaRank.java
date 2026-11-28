@@ -29,7 +29,7 @@ public class TelaRank extends TelaTabelaAdmin{
 	private JLabel lblStatus;
 	
 	public TelaRank (boolean admin) {
-		super(1000, 450, new AdminController(), true, true, false, false);
+		super(1000, 450, new AdminController(), true, true, false, false, admin ? Cores.VERDE_ESCURO : Cores.VERDE);
 		if (admin)
 			setTitle("Painel Admnistrativo - Ranking");
 		else
@@ -52,7 +52,7 @@ public class TelaRank extends TelaTabelaAdmin{
 	
 	protected void tabela() {
 		pTabela = new JPanel(new BorderLayout());
-	    pTabela.setBackground(Cores.VERDE);
+		pTabela.setBackground(corFundo);
 	    add(pTabela, BorderLayout.CENTER);
 	    
 	    label();
@@ -100,7 +100,7 @@ public class TelaRank extends TelaTabelaAdmin{
 
 		pTabelaSolo = new JPanel();
 		pTabelaSolo.setLayout(new BorderLayout());
-		pTabelaSolo.setBackground(Cores.VERDE);
+		pTabelaSolo.setBackground(corFundo);
 		
 		pTabelaSolo.add(scrollPaneSolo, BorderLayout.CENTER);
 		carregarTabelaSolo();
@@ -120,7 +120,7 @@ public class TelaRank extends TelaTabelaAdmin{
 
 		pTabelaMultiplayer = new JPanel();
 		pTabelaMultiplayer.setLayout(new BorderLayout());
-		pTabelaMultiplayer.setBackground(Cores.VERDE);
+		pTabelaMultiplayer.setBackground(corFundo);
 		
 		pTabelaMultiplayer.add(scrollPaneMultiplayer, BorderLayout.CENTER);
 		carregarTabelaMultiplayer();
@@ -137,7 +137,7 @@ public class TelaRank extends TelaTabelaAdmin{
 	private void label() {
 		lblStatus = new JLabel("Aguardando atualização...");
 		lblStatus.setFont(new Font("Henny Penny", Font.PLAIN, 14));
-		lblStatus.setForeground(Cores.VERDE_TEXTO_STATUS);
+		lblStatus.setForeground(corFundo.equals(Cores.VERDE_ESCURO) ? Cores.VERDE_CLARO : Cores.VERDE_TEXTO_STATUS);
 		lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
 		pTabela.add(lblStatus, BorderLayout.SOUTH);
 	}
@@ -163,5 +163,8 @@ public class TelaRank extends TelaTabelaAdmin{
 		});
 		getPainelBotoes().add(btnAtualizar);
 	}
-
+	
+	public static void main(String[] args) {
+		new TelaRank(true).setVisible(true);;
+	}
 }

@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.FlowLayout;
 import java.net.URL;
 
@@ -16,6 +17,7 @@ public abstract class TelaTabelaAdmin extends JFrame {
 	
 	private JPanel painelBotoes;
 	protected JPanel pTabela;
+	protected final Color corFundo;
 	private AdminController controller;
 	
 	//getters
@@ -42,6 +44,11 @@ public abstract class TelaTabelaAdmin extends JFrame {
 
 	//construtor
 	public TelaTabelaAdmin(int wJanela, int hJanela, AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo, boolean botoesRodapeEsquerda) {
+		this(wJanela, hJanela, controller, bExiste, cExiste, cEmbaixo, botoesRodapeEsquerda, Cores.VERDE_ESCURO);
+	}
+
+	public TelaTabelaAdmin(int wJanela, int hJanela, AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo, boolean botoesRodapeEsquerda, Color corFundo) {
+		this.corFundo = corFundo != null ? corFundo : Cores.VERDE_ESCURO;
 		desenhar(wJanela, hJanela);
 		this.controller = controller;
 		rodape(botoesRodapeEsquerda);
@@ -78,18 +85,18 @@ public abstract class TelaTabelaAdmin extends JFrame {
 	
 	private void assistentes(boolean bExiste, boolean cExiste, boolean cEmbaixo) {
 		JLabel a = new JLabel("abc");
-		a.setForeground(Cores.VERDE);
+		a.setForeground(corFundo);
 		pTabela.add(a, BorderLayout.WEST);
 		
 		if (bExiste) {
 			JLabel b = new JLabel("abc");
-			b.setForeground(Cores.VERDE);
+			b.setForeground(corFundo);
 			pTabela.add(b, BorderLayout.EAST);
 		}
 		
 		if (cExiste) {
 			JLabel c = new JLabel("c");
-			c.setForeground(Cores.VERDE);
+			c.setForeground(corFundo);
 			if (cEmbaixo)
 				pTabela.add(c, BorderLayout.SOUTH);
 			else
