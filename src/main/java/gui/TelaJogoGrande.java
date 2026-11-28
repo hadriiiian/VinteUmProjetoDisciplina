@@ -37,6 +37,10 @@ public abstract class TelaJogoGrande extends JFrame {
 		setSize(largura, altura);
 		setLocationRelativeTo(null);
 		setResizable(false);
+		URL url = getClass().getResource("/icone_vinteum_transparente.png");
+		if (url != null) {
+			setIconImage(new ImageIcon(url).getImage());
+		}
 	}
 
 	private void fundo() {

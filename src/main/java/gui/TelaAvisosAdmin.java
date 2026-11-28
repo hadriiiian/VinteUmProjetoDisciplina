@@ -7,10 +7,12 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.net.URL;
 import java.util.List;
 import java.util.NoSuchElementException;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
@@ -68,6 +70,10 @@ public class TelaAvisosAdmin extends JFrame{
 		this.persistencia = new Persistencia();
 
 		setTitle("Painel do Administrador - Avisos");
+		URL url = getClass().getResource("/icone_vinteum_transparente.png");
+		if (url != null) {
+			setIconImage(new ImageIcon(url).getImage());
+		}
 		setSize(820, 560);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
