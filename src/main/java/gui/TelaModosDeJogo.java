@@ -62,7 +62,8 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		singleplayer.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		singleplayer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				dispose();
+				new TelaDificuldadesJogoSolo(usuario);
 			}
 		});
 		pBotoes.add(singleplayer);
@@ -94,7 +95,7 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		saldo.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		saldo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				new TelaSaldo(usuario, saldo).setVisible(true);
 			}
 		});
 		pSaldo.add(saldo);
@@ -117,6 +118,14 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		});
 		pUsuario.add(botaoUsuario);
 		pRodape.add(pUsuario, BorderLayout.WEST);
+
+		JButton voltar = botaoVoltar();
+		voltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+				new TelaPrincipalLogada(usuario).setVisible(true);
+			}
+		});
 	}
 	
 }

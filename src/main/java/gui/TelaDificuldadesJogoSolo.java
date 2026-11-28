@@ -110,7 +110,7 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		saldo.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		saldo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				new TelaSaldo(usuario, saldo).setVisible(true);
 			}
 		});
 		pSaldo.add(saldo);
@@ -133,6 +133,14 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		});
 		pUsuario.add(botaoUsuario);
 		pRodape.add(pUsuario, BorderLayout.WEST);
+
+		JButton voltar = botaoVoltar();
+		voltar.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+				new TelaModosDeJogo(usuario).setVisible(true);
+			}
+		});
 	}
 	
 	public static void main(String[] args) {

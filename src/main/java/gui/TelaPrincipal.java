@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.Cursor;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
@@ -8,6 +9,7 @@ import java.awt.event.ComponentEvent;
 import java.net.URL;
 
 import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -137,6 +139,18 @@ public abstract class TelaPrincipal extends JFrame {
 		    setIconImage(new ImageIcon(url).getImage());
 		}
 		getContentPane().setBackground(Cores.VERDE);
+	}
+
+	protected JButton botaoVoltar() {
+		JButton voltar = new JButton("Voltar");
+		voltar.setFont(new Font("Henny Penny", Font.PLAIN, 16));
+		voltar.setForeground(Cores.MARROM_ESCURO);
+		voltar.setBackground(Cores.DOURADO);
+		voltar.setFocusPainted(false);
+		voltar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		voltar.setBounds(20, 20, 96, 36);
+		add(voltar);
+		return voltar;
 	}
 
 }
