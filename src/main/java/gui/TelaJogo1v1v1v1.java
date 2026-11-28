@@ -1,10 +1,22 @@
 package gui;
 
-import modelo.Carta;
-import logica.JogoMultiplayer;
+import java.awt.Color;
+import java.awt.Rectangle;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
-import java.awt.*;
-import javax.swing.*;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
+import dados.Persistencia;
+import logica.JogoMultiplayer;
+import modelo.Carta;
+import modelo.Central;
+import modelo.PartidaMultiplayer;
+import modelo.Resultado;
+import modelo.Usuario;
 
 public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 
@@ -12,12 +24,24 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 
 	private JogoMultiplayer game = new JogoMultiplayer(4);
 
+	private Persistencia persistencia = new Persistencia();
+	private List<Usuario> jogadoresSala;
+	private int valorAposta;
+
 	public TelaJogo1v1v1v1() {
-		// titulo, largura, altura, painelW, painelH, painelX, painelY, rodapeY, rodapeH
+		this(null, 0);
+	}
+
+	public TelaJogo1v1v1v1(List<Usuario> jogadoresSala, int valorAposta) {
 		super("Partida 4 Jogadores", 897, 678, 737, 590, 72, 0, 590, 100);
+		this.jogadoresSala = jogadoresSala;
+		this.valorAposta = Math.max(0, valorAposta);
 		adicionarImagemFundo("/tela1v1v1v1.png", 13, -59, 855, 708, true);
 		game.iniciar();
 		atualizarMesa(false);
+		if (game.isFim()) {
+			encerrarPartidaMultiplayer();
+		}
 		setVisible(true);
 	}
 
@@ -30,8 +54,6 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 	protected Rectangle boundsResultado() {
 		return new Rectangle(0, 364, 737, 50);
 	}
-
-	// --- hooks ---
 
 	@Override
 	protected void aoClicarPuxar() {
@@ -48,16 +70,79 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 		JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
 	}
 
-	// --- renderização ---
+	private void encerrarPartidaMultiplayer() {
+		if (!botaoPuxar.isEnabled() && !botaoFicar.isEnabled()) {
+			return;
+		}
+
+		botaoPuxar.setEnabled(false);
+		botaoFicar.setEnabled(false);
+		botaoRevanche.setEnabled(true);
+
+		resultado.setText(game.resultado(0));
+
+		if (jogadoresSala == null || jogadoresSala.isEmpty()) {
+			return;
+		}
+
+		Central central = persistencia.carregarCentral();
+		List<Usuario> participantesAtualizados = new ArrayList<>();
+
+		for (Usuario u : jogadoresSala) {
+			Usuario atualizado = central.buscarPorId(u.getId());
+			if (atualizado == null) {
+				atualizado = u;
+				central.adicionarUsuario(atualizado);
+			}
+			participantesAtualizados.add(atualizado);
+		}
+
+		String dataHora = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+		int apostaEfetiva = Math.max(0, valorAposta);
+
+		PartidaMultiplayer partida = new PartidaMultiplayer(
+				central.getProximoIdPartidaMultiplayer(),
+				dataHora,
+				apostaEfetiva,
+				participantesAtualizados
+		);
+
+		int qtd = Math.min(game.getQtdJogadores(), participantesAtualizados.size());
+
+		for (int i = 0; i < qtd; i++) {
+			Usuario jogador = participantesAtualizados.get(i);
+			int pontos = game.getMao(i).totalDePontosAtual();
+			String resTexto = game.resultado(i);
+
+			partida.registrarPontuacao(jogador.getId(), pontos);
+
+			if (resTexto.equalsIgnoreCase("Você Ganhou!")) {
+				jogador.registrar(Resultado.VITORIA);
+				jogador.adicionarFichas(apostaEfetiva);
+				partida.adicionarVencedor(jogador.getId());
+			} else if (resTexto.equalsIgnoreCase("Empate")) {
+				jogador.registrar(Resultado.EMPATE);
+			} else {
+				jogador.registrar(Resultado.DERROTA);
+				int perdaReal = Math.min(apostaEfetiva, Math.max(0, jogador.getFichas()));
+				if (perdaReal > 0) {
+					jogador.removerFichas(perdaReal);
+				}
+			}
+		}
+
+		central.adicionarPartidaMultiplayer(partida);
+		persistencia.salvarCentral(central);
+
+		this.jogadoresSala = participantesAtualizados;
+	}
 
 	private void atualizarMesa(boolean revelar) {
 		painelJogo.removeAll();
 		painelJogo.add(resultado);
 
-		// monte de cartas no centro da mesa
 		desenharMonte(313, 205);
 
-		// 0: embaixo, 1: esquerda, 2: em cima, 3: direita
 		for (int jogador = 0; jogador < game.getQtdJogadores(); jogador++) {
 			Carta[] deck = game.getMao(jogador).getBaralho();
 			int qtd = game.getMao(jogador).getQtdCartas();

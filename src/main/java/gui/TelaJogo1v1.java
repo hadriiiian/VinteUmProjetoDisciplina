@@ -1,9 +1,19 @@
 package gui;
 
-import modelo.Carta;
-import logica.JogoMultiplayer;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.*;
+
+import dados.Persistencia;
+import logica.JogoMultiplayer;
+import modelo.Carta;
+import modelo.Central;
+import modelo.PartidaMultiplayer;
+import modelo.Resultado;
+import modelo.Usuario;
 
 public class TelaJogo1v1 extends TelaJogoSimples {
 
@@ -11,38 +21,135 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 
 	private JogoMultiplayer game = new JogoMultiplayer(2);
 
+	private Persistencia persistencia = new Persistencia();
+	private List<Usuario> jogadoresSala;
+	private int valorAposta;
+
 	public TelaJogo1v1() {
+		this(null, 0);
+	}
+
+	public TelaJogo1v1(List<Usuario> jogadoresSala, int valorAposta) {
 		super("Partida 1v1");
+		this.jogadoresSala = jogadoresSala;
+		this.valorAposta = Math.max(0, valorAposta);
 		ToolTipManager.sharedInstance().setInitialDelay(200);
 		game.iniciar();
 		atualizarMesa();
+		if (game.isFim()) {
+			encerrarPartidaMultiplayer();
+		}
 		setVisible(true);
 	}
 
-	// --- hooks ---
-
 	@Override
 	protected void aoClicarPuxar() {
-		JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+		if (!game.isFim() && game.getVez() == 0) {
+			game.compra(0);
+			atualizarMesa();
+			if (game.isFim()) {
+				encerrarPartidaMultiplayer();
+			}
+		}
 	}
 
 	@Override
 	protected void aoClicarFicar() {
-		JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+		if (!game.isFim() && game.getVez() == 0) {
+			game.ficar(0);
+			atualizarMesa();
+			if (game.isFim()) {
+				encerrarPartidaMultiplayer();
+			}
+		}
 	}
 
 	@Override
 	protected void aoClicarRevanche() {
-		JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+		novaPartida();
 	}
 
-	// --- renderização ---
+	private void novaPartida() {
+		game = new JogoMultiplayer(2);
+		game.iniciar();
+		resultado.setText("");
+		desbloquearBotoes();
+		atualizarMesa();
+		if (game.isFim()) {
+			encerrarPartidaMultiplayer();
+		}
+	}
+
+	private void encerrarPartidaMultiplayer() {
+		if (!botaoPuxar.isEnabled() && !botaoFicar.isEnabled()) {
+			return;
+		}
+
+		bloquearBotoes();
+		botaoRevanche.setEnabled(true);
+
+		resultado.setText(game.resultado(0));
+
+		if (jogadoresSala == null || jogadoresSala.isEmpty()) {
+			return;
+		}
+
+		Central central = persistencia.carregarCentral();
+		List<Usuario> participantesAtualizados = new ArrayList<>();
+
+		for (Usuario u : jogadoresSala) {
+			Usuario atualizado = central.buscarPorId(u.getId());
+			if (atualizado == null) {
+				atualizado = u;
+				central.adicionarUsuario(atualizado);
+			}
+			participantesAtualizados.add(atualizado);
+		}
+
+		String dataHora = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+		int apostaEfetiva = Math.max(0, valorAposta);
+
+		PartidaMultiplayer partida = new PartidaMultiplayer(
+				central.getProximoIdPartidaMultiplayer(),
+				dataHora,
+				apostaEfetiva,
+				participantesAtualizados
+		);
+
+		int qtd = Math.min(game.getQtdJogadores(), participantesAtualizados.size());
+
+		for (int i = 0; i < qtd; i++) {
+			Usuario jogador = participantesAtualizados.get(i);
+			int pontos = game.getMao(i).totalDePontosAtual();
+			String resTexto = game.resultado(i);
+
+			partida.registrarPontuacao(jogador.getId(), pontos);
+
+			if (resTexto.equalsIgnoreCase("Você Ganhou!")) {
+				jogador.registrar(Resultado.VITORIA);
+				jogador.adicionarFichas(apostaEfetiva);
+				partida.adicionarVencedor(jogador.getId());
+			} else if (resTexto.equalsIgnoreCase("Empate")) {
+				jogador.registrar(Resultado.EMPATE);
+			} else {
+				jogador.registrar(Resultado.DERROTA);
+				int perdaReal = Math.min(apostaEfetiva, Math.max(0, jogador.getFichas()));
+				if (perdaReal > 0) {
+					jogador.removerFichas(perdaReal);
+				}
+			}
+		}
+
+		central.adicionarPartidaMultiplayer(partida);
+		persistencia.salvarCentral(central);
+
+		this.jogadoresSala = participantesAtualizados;
+	}
 
 	private void atualizarMesa() {
 		painelJogo.removeAll();
 		painelJogo.add(resultado);
 
-		// adversário (jogador 1 no topo)
 		Carta[] deckAdv = game.getMao(1).getBaralho();
 		for (int i = 0; i < game.getMao(1).getQtdCartas(); i++) {
 			Carta c = deckAdv[i];
@@ -54,7 +161,6 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 			}
 		}
 
-		// jogador local (jogador 0 embaixo)
 		Carta[] deckP = game.getMao(0).getBaralho();
 		for (int i = 0; i < game.getMao(0).getQtdCartas(); i++) {
 			Carta c = deckP[i];

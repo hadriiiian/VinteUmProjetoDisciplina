@@ -43,8 +43,15 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		});
 	}
 
+	
+	
 	@Override
 	protected void botoes() {
+		int saldoAtual = usuario != null ? Math.max(0, usuario.getFichas()) : 0;
+		int apostaFacil = (int) Math.round(saldoAtual * 0.10);
+		int apostaMedio = (int) Math.round(saldoAtual * 0.25);
+		int apostaDificil = (int) Math.round(saldoAtual * 0.50);
+		
 		JPanel pBotoes = new JPanel();
 		pBotoes.setBounds(235, 265, 185, 190);
 		pBotoes.setOpaque(true);
@@ -63,7 +70,7 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		facil.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();
-				new TelaJogoSolo(TelaJogoSolo.FACIL);
+				new TelaJogoSolo(TelaJogoSolo.FACIL, usuario, apostaFacil);
 			}
 		});
 		pBotoes.add(facil);
@@ -77,7 +84,7 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		medio.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();
-				new TelaJogoSolo(TelaJogoSolo.MEDIO);
+				new TelaJogoSolo(TelaJogoSolo.MEDIO, usuario, apostaMedio);
 			}
 		});
 		pBotoes.add(medio);
@@ -91,7 +98,7 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		dificil.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();
-				new TelaJogoSolo(TelaJogoSolo.DIFICIL);
+				new TelaJogoSolo(TelaJogoSolo.DIFICIL, usuario, apostaDificil);
 			}
 		});
 		pBotoes.add(dificil);

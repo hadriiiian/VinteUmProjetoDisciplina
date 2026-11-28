@@ -13,6 +13,7 @@ public class TesteRankingMultiplayer {
 
         int aposta = 50;
 
+        
         Usuario ana = new Usuario(1, "Ana", 0, 0, 0, 200, "26/11/2026", "hash1");
         Usuario bruno = new Usuario(2, "Bruno", 0, 0, 0, 350, "26/11/2026", "hash2");
         Usuario carla = new Usuario(3, "Carla", 0, 0, 0, 100, "26/11/2026", "hash3");
