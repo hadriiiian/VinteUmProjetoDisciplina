@@ -102,7 +102,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		saldo.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		saldo.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				new TelaSaldo(usuario, saldo).setVisible(true);
 			}
 		});
 		pSaldo.add(saldo);
@@ -137,7 +137,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 	}
 	public static void main(String[] args) {
 		Usuario u = new Usuario(1, "João Silva", "joao.silva@email.com", 12, 8, 5, 250, "15/03/2025", "hash_senha_teste");
-		new TelaPrincipalLogada(null);
+		new TelaPrincipalLogada(u);
 	}
 	
 }
