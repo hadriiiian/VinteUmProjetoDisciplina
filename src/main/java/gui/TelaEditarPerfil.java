@@ -1,10 +1,14 @@
 package gui;
 
+import java.awt.BorderLayout;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
 import logica.AuthException;
 import logica.AuthService;
@@ -17,16 +21,19 @@ public class TelaEditarPerfil extends TelaBase {
 	private final TelaPerfil telaPerfil;
 	private final Usuario usuario;
 
+	private JPanel painelMesaFundo;
+	
 	private JTextField txtNome;
 	private JButton botaoSalvar;
-	private JButton botaoAlterarFoto;
 	private JButton botaoVoltar;
 
 	public TelaEditarPerfil(AuthService auth, TelaPerfil telaPerfil, Usuario usuario) {
-		super(auth, null, "Editar perfil", 520, 420);
+		super(auth, null, "", 520, 420, false, false, new BorderLayout());
 		this.telaPerfil = telaPerfil;
 		this.usuario = usuario;
+		setTitle("Editar perfil");
 
+		painelMesaFundo = criarPainelMesa(20);
 		rotulos();
 		campos();
 		botoes();
@@ -37,26 +44,30 @@ public class TelaEditarPerfil extends TelaBase {
 		String data = (usuario != null && usuario.getDataCadastro() != null) ? usuario.getDataCadastro() : "não informada";
 		int fichas = usuario != null ? usuario.getFichas() : 0;
 
-		aviso("Jogador desde " + data + "  |  " + fichas + " fichas:", 95);
+		criarRotuloMesa(painelMesaFundo, "Editar perfil", 20, 26, 420, 34, 24, Font.BOLD, SwingConstants.CENTER);
+		criarRotuloMesa(painelMesaFundo, "Jogador desde " + data + "  |  " + fichas + " fichas",
+				20, 68, 420, 22, 14, Font.PLAIN, SwingConstants.CENTER);
 		if (usuario != null) {
-			aviso("Vitórias: " + usuario.getVitorias()
-					+ "  Empates: " + usuario.getEmpates()
-					+ "  Derrotas: " + usuario.getDerrotas(), 122);
+			criarRotuloMesa(painelMesaFundo,
+					"Vitórias: " + usuario.getVitorias() + "  Empates: " + usuario.getEmpates() + "  Derrotas: " + usuario.getDerrotas(),
+					20, 94, 420, 22, 14, Font.PLAIN, SwingConstants.CENTER);
 		}
-		rotulo("Nome de usuário", 165);
+		criarRotuloMesa(painelMesaFundo, "Nome de usuário", 40, 142, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
 	}
 
 	private void campos() {
-		txtNome = campoTexto(195);
+		txtNome = new JTextField();
+		txtNome.setFont(new Font(FONTE, Font.PLAIN, 16));
+		txtNome.setBounds(40, 172, 380, 32);
+		painelMesaFundo.add(txtNome);
 		if (usuario != null && usuario.getNome() != null) {
 			txtNome.setText(usuario.getNome());
 		}
 	}
 
 	private void botoes() {
-		botaoSalvar = botaoRodape("Salvar", 120, true);
-		botaoAlterarFoto = botaoRodape("Alterar foto", 140, false);
-		botaoVoltar = botaoRodape("Voltar", 110, false);
+		botaoSalvar = criarBotaoMesa(painelMesaFundo, "Salvar", 140, 230, 180);
+		botaoVoltar = criarBotaoMesa(painelMesaFundo, "Voltar", 140, 290, 180);
 
 		botaoPrincipal = botaoSalvar;
 		getRootPane().setDefaultButton(botaoSalvar);
@@ -67,12 +78,6 @@ public class TelaEditarPerfil extends TelaBase {
 		botaoSalvar.addActionListener(new ActionListener() {
 		    public void actionPerformed(ActionEvent e) {
 		        salvar();
-		    }
-		});
-		
-		botaoAlterarFoto.addActionListener(new ActionListener() {
-		    public void actionPerformed(ActionEvent e) {
-		    	info("Alterar foto em breve!");
 		    }
 		});
 		
@@ -112,5 +117,9 @@ public class TelaEditarPerfil extends TelaBase {
 			telaPerfil.atualizarDados();
 			telaPerfil.setVisible(true);
 		}
+	}
+	
+	public static void main(String[] args) {
+		new TelaEditarPerfil(null, null, null).setVisible(true);
 	}
 }

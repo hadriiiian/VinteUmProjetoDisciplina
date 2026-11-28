@@ -259,6 +259,44 @@ public abstract class TelaBase extends JFrame {
 			add(pBordaEscura);
 	}
 
+	// monta a borda verde externa + painel vermelho interno com bordaMesa (usado com BorderLayout no JFrame)
+	protected JPanel criarPainelMesa(int espacoVerde) {
+		String[] posicoes = { BorderLayout.NORTH, BorderLayout.SOUTH, BorderLayout.EAST, BorderLayout.WEST };
+		String[] letras = { "a", "b", "c", "d" };
+		for (int i = 0; i < posicoes.length; i++) {
+			JLabel espacador = new JLabel(letras[i]);
+			espacador.setBackground(VERDE);
+			espacador.setForeground(VERDE);
+			espacador.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
+			add(espacador, posicoes[i]);
+		}
+
+		JPanel painelMesa = new JPanel(null);
+		painelMesa.setBackground(VERMELHO_CLARO);
+		bordaMesa(painelMesa);
+		return painelMesa;
+	}
+
+	protected JLabel criarRotuloMesa(JPanel painelMesa, String texto, int x, int y, int larguraRotulo, int alturaRotulo, int tamanhoFonte, int estilo, int alinhamento) {
+		JLabel l = new JLabel(texto, alinhamento);
+		l.setFont(new Font(FONTE, estilo, tamanhoFonte));
+		l.setForeground(DOURADO);
+		l.setBounds(x, y, larguraRotulo, alturaRotulo);
+		painelMesa.add(l);
+		return l;
+	}
+
+	protected JButton criarBotaoMesa(JPanel painelMesa, String texto, int x, int y, int larguraBotao) {
+		JButton b = new JButton(texto);
+		b.setFont(new Font(FONTE, Font.PLAIN, 18));
+		b.setBounds(x, y, larguraBotao, 44);
+		b.setBackground(DOURADO);
+		b.setForeground(MARROM_ESCURO);
+		b.setOpaque(true);
+		painelMesa.add(b);
+		return b;
+	}
+
 	protected void rodape() {
 		painelRodape = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
 		painelRodape.setOpaque(true);
