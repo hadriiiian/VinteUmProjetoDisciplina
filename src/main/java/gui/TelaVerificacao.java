@@ -10,7 +10,7 @@ import logica.AuthException;
 import logica.AuthService;
 import modelo.Usuario;
 
-public class TelaVerificacao extends TelaBase {
+public class TelaVerificacao extends TelaPadrao {
 
 	private static final long serialVersionUID = 1L;
 

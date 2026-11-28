@@ -15,7 +15,7 @@ import logica.AuthService;
 import logica.Sessao;
 import modelo.Usuario;
 
-public class TelaLogin extends TelaBase {
+public class TelaLogin extends TelaPadrao {
 
 	private static final long serialVersionUID = 1L;
 

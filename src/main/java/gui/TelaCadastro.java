@@ -7,7 +7,7 @@ import javax.swing.JTextField;
 import logica.AuthException;
 import logica.AuthService;
 
-public class TelaCadastro extends TelaBase {
+public class TelaCadastro extends TelaPadrao {
 
 	private static final long serialVersionUID = 1L;
 

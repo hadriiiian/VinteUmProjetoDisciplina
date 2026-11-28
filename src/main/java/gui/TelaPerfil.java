@@ -1,7 +1,5 @@
 package gui;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -14,13 +12,11 @@ import javax.swing.SwingConstants;
 import logica.AuthService;
 import modelo.Usuario;
 
-public class TelaPerfil extends TelaBase {
+public class TelaPerfil extends TelaMesa {
 
 	private static final long serialVersionUID = 1L;
 
 	private final Usuario usuario;
-	
-	private JPanel painelMesaFundo;
 
 	private JLabel nome;
 	private JLabel desde;
@@ -43,66 +39,27 @@ public class TelaPerfil extends TelaBase {
 	}
 
 	public TelaPerfil(AuthService auth, Usuario usuario) {
-		super(auth, null, "", 520, 560, false, false, new BorderLayout());
+		super(auth, usuario != null ? String.format("Perfil (%s)", usuario.getNome()) : "Perfil", 520, 560);
 		this.usuario = usuario;
-		mesa();
 		rotulos();
 		botoes();
 		eventos();
 		atualizarDados();
-		setTitle(String.format("Perfil (%s)", usuario.getNome()));
-	}
-
-	private void mesa() {
-		int espacoVerde = 20;
-		
-		JLabel a = new JLabel("a");
-		a.setBackground(Cores.VERDE);
-		a.setForeground(Cores.VERDE);
-		a.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
-		add(a, BorderLayout.NORTH);
-		
-		JLabel b = new JLabel("b");
-		b.setBackground(Cores.VERDE);
-		b.setForeground(Cores.VERDE);
-		b.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
-		add(b, BorderLayout.SOUTH);
-		
-		JLabel c = new JLabel("c");
-		c.setBackground(Cores.VERDE);
-		c.setForeground(Cores.VERDE);
-		c.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
-		add(c, BorderLayout.EAST);
-		
-		JLabel d = new JLabel("d");
-		d.setBackground(Cores.VERDE);
-		d.setForeground(Cores.VERDE);
-		d.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
-		add(d, BorderLayout.WEST);
-		
-		painelMesaFundo = new JPanel(null);
-		painelMesaFundo.setBackground(Cores.VERMELHO_CLARO);
-		
-		bordaMesa(painelMesaFundo);
 	}
 
 	private void rotulos() {
-		nome = criarRotuloMesa("", 46, 34, 24, Font.BOLD);
-		desde = criarRotuloMesa("", 86, 22, 14, Font.PLAIN);
-		fichas = criarRotuloMesa("", 118, 26, 18, Font.BOLD);
+		nome = rotuloLinha("", 46, 34, 24, Font.BOLD);
+		desde = rotuloLinha("", 86, 22, 14, Font.PLAIN);
+		fichas = rotuloLinha("", 118, 26, 18, Font.BOLD);
 
 		vitorias = criarCaixaEstatistica("Vitórias", 32, 164);
 		empates = criarCaixaEstatistica("Empates", 170, 164);
 		derrotas = criarCaixaEstatistica("Derrotas", 308, 164);
 	}
 
-	private JLabel criarRotuloMesa(String texto, int y, int h, int tamanhoFonte, int estilo) {
-		JLabel l = new JLabel(texto, SwingConstants.CENTER);
-		l.setFont(new Font(FONTE, estilo, tamanhoFonte));
-		l.setForeground(Cores.DOURADO);
-		l.setBounds(20 + moverComponentesX, y + moverComponentesY, 420, h);
-		painelMesaFundo.add(l);
-		return l;
+	private JLabel rotuloLinha(String texto, int y, int h, int tamanhoFonte, int estilo) {
+		return rotuloMesa(texto, 20 + moverComponentesX, y + moverComponentesY, 420, h,
+				tamanhoFonte, estilo, SwingConstants.CENTER);
 	}
 
 	private JLabel criarCaixaEstatistica(String tituloCaixa, int x, int y) {
@@ -132,23 +89,12 @@ public class TelaPerfil extends TelaBase {
 	}
 
 	private void botoes() {
-		botaoEditarPerfil = criarBotaoCentro("Editar perfil", 40, 274, 180);
-		botaoAlterarSenha = criarBotaoCentro("Alterar senha", 240, 274, 180);
-		botaoConquistas = criarBotaoCentro("Conquistas", 40, 334, 180);
-		botaoHistorico = criarBotaoCentro("Histórico", 240, 334, 180);
-		botaoVoltarHome = criarBotaoCentro("Voltar à Home", 140, 410, 180);
+		botaoEditarPerfil = botaoMesa("Editar perfil", 40 + moverComponentesX, 274 + moverComponentesY, 180);
+		botaoAlterarSenha = botaoMesa("Alterar senha", 240 + moverComponentesX, 274 + moverComponentesY, 180);
+		botaoConquistas = botaoMesa("Conquistas", 40 + moverComponentesX, 334 + moverComponentesY, 180);
+		botaoHistorico = botaoMesa("Histórico", 240 + moverComponentesX, 334 + moverComponentesY, 180);
+		botaoVoltarHome = botaoMesa("Voltar à Home", 140 + moverComponentesX, 410 + moverComponentesY, 180);
 		botaoPrincipal = botaoVoltarHome;
-	}
-
-	private JButton criarBotaoCentro(String texto, int x, int y, int w) {
-		JButton b = new JButton(texto);
-		b.setFont(new Font(FONTE, Font.PLAIN, 18));
-		b.setBounds(x + moverComponentesX, y + moverComponentesY, w, 44);
-		b.setBackground(Cores.DOURADO);
-		b.setForeground(Cores.MARROM_ESCURO);
-		b.setOpaque(true);
-		painelMesaFundo.add(b);
-		return b;
 	}
 
 	private void eventos() {

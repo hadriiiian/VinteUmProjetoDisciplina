@@ -6,7 +6,7 @@ import javax.swing.JPasswordField;
 import logica.AuthException;
 import logica.AuthService;
 
-public class TelaNovaSenha extends TelaBase {
+public class TelaNovaSenha extends TelaPadrao {
 
 	private static final long serialVersionUID = 1L;
 

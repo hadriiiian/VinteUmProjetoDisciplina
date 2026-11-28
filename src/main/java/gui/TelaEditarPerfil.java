@@ -1,12 +1,10 @@
 package gui;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
@@ -14,26 +12,22 @@ import logica.AuthException;
 import logica.AuthService;
 import modelo.Usuario;
 
-public class TelaEditarPerfil extends TelaBase {
+public class TelaEditarPerfil extends TelaMesa {
 
 	private static final long serialVersionUID = 1L;
 
 	private final TelaPerfil telaPerfil;
 	private final Usuario usuario;
-
-	private JPanel painelMesaFundo;
 	
 	private JTextField txtNome;
 	private JButton botaoSalvar;
 	private JButton botaoVoltar;
 
 	public TelaEditarPerfil(AuthService auth, TelaPerfil telaPerfil, Usuario usuario) {
-		super(auth, null, "", 520, 420, false, false, new BorderLayout());
+		super(auth, "Editar perfil", 520, 420);
 		this.telaPerfil = telaPerfil;
 		this.usuario = usuario;
-		setTitle("Editar perfil");
 
-		painelMesaFundo = criarPainelMesa(20);
 		rotulos();
 		campos();
 		botoes();
@@ -44,15 +38,15 @@ public class TelaEditarPerfil extends TelaBase {
 		String data = (usuario != null && usuario.getDataCadastro() != null) ? usuario.getDataCadastro() : "não informada";
 		int fichas = usuario != null ? usuario.getFichas() : 0;
 
-		criarRotuloMesa(painelMesaFundo, "Editar perfil", 20, 26, 420, 34, 24, Font.BOLD, SwingConstants.CENTER);
-		criarRotuloMesa(painelMesaFundo, "Jogador desde " + data + "  |  " + fichas + " fichas",
+		rotuloMesa("Editar perfil", 20, 26, 420, 34, 24, Font.BOLD, SwingConstants.CENTER);
+		rotuloMesa("Jogador desde " + data + "  |  " + fichas + " fichas",
 				20, 68, 420, 22, 14, Font.PLAIN, SwingConstants.CENTER);
 		if (usuario != null) {
-			criarRotuloMesa(painelMesaFundo,
+			rotuloMesa(
 					"Vitórias: " + usuario.getVitorias() + "  Empates: " + usuario.getEmpates() + "  Derrotas: " + usuario.getDerrotas(),
 					20, 94, 420, 22, 14, Font.PLAIN, SwingConstants.CENTER);
 		}
-		criarRotuloMesa(painelMesaFundo, "Nome de usuário", 40, 142, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
+		rotuloMesa("Nome de usuário", 40, 142, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
 	}
 
 	private void campos() {
@@ -66,8 +60,8 @@ public class TelaEditarPerfil extends TelaBase {
 	}
 
 	private void botoes() {
-		botaoSalvar = criarBotaoMesa(painelMesaFundo, "Salvar", 140, 230, 180);
-		botaoVoltar = criarBotaoMesa(painelMesaFundo, "Voltar", 140, 290, 180);
+		botaoSalvar = botaoMesa("Salvar", 140, 230, 180);
+		botaoVoltar = botaoMesa("Voltar", 140, 290, 180);
 
 		botaoPrincipal = botaoSalvar;
 		getRootPane().setDefaultButton(botaoSalvar);

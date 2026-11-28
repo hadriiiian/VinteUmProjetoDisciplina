@@ -14,13 +14,12 @@ import logica.AuthException;
 import logica.AuthService;
 import modelo.Usuario;
 
-public class TelaSaldo extends TelaBase {
+public class TelaSaldo extends TelaMesa {
 	private static final long serialVersionUID = 1L;
 
 	private final Usuario usuario;
 	private final JButton botaoSaldoOrigem;
 
-	private JPanel painelMesaFundo;
 	private JLabel lblSaldo;
 	private JTextField tfDeposito;
 	private JTextField tfSaque;
@@ -34,16 +33,14 @@ public class TelaSaldo extends TelaBase {
 	}
 
 	public TelaSaldo(AuthService auth, Usuario usuario, JButton botaoSaldoOrigem) {
-		super(auth, null, "", 560, 520, false, false, new BorderLayout());
+		super(auth, "Saldo", 560, 520);
 		this.usuario = usuario;
 		this.botaoSaldoOrigem = botaoSaldoOrigem;
-		setTitle("Saldo");
 
-		painelMesaFundo = criarPainelMesa(20);
 		botaoVoltar();
 		painelSaldoAtual();
-		tfDeposito = criarColunaOperacao("Depositar", 30, true);
-		tfSaque = criarColunaOperacao("Sacar", 260, false);
+		tfDeposito = colunaOperacao("Depositar", 30, true);
+		tfSaque = colunaOperacao("Sacar", 260, false);
 		atualizarSaldo();
 	}
 
@@ -60,7 +57,7 @@ public class TelaSaldo extends TelaBase {
 	}
 
 	private void painelSaldoAtual() {
-		criarRotuloMesa(painelMesaFundo, "Saldo atual", 120, 48, 260, 34, 24, Font.BOLD, SwingConstants.CENTER);
+		rotuloMesa("Saldo atual", 120, 48, 260, 34, 24, Font.BOLD, SwingConstants.CENTER);
 
 		JPanel painelSaldo = new JPanel(new BorderLayout());
 		painelSaldo.setBounds(120, 88, 260, 62);
@@ -73,7 +70,7 @@ public class TelaSaldo extends TelaBase {
 		painelSaldo.add(lblSaldo, BorderLayout.CENTER);
 	}
 
-	private JTextField criarColunaOperacao(String titulo, int xColuna, boolean deposito) {
+	private JTextField colunaOperacao(String titulo, int xColuna, boolean deposito) {
 		JButton botaoAcao = new JButton(titulo);
 		botaoAcao.setFont(new Font(FONTE, Font.BOLD, 24));
 		botaoAcao.setBounds(xColuna, 196, 210, 48);

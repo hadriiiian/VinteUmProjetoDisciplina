@@ -1,10 +1,8 @@
 package gui;
 
-import java.awt.BorderLayout;
 import java.awt.Font;
 
 import javax.swing.JButton;
-import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.SwingConstants;
 
@@ -12,14 +10,12 @@ import logica.AuthException;
 import logica.AuthService;
 import modelo.Usuario;
 
-public class TelaAlterarSenha extends TelaBase {
+public class TelaAlterarSenha extends TelaMesa {
 
 	private static final long serialVersionUID = 1L;
 
 	private final TelaPerfil telaPerfil;
 	private final Usuario usuario;
-
-	private JPanel painelMesaFundo;
 
 	private JPasswordField txtSenhaAtual;
 	private JPasswordField txtNovaSenha;
@@ -28,12 +24,10 @@ public class TelaAlterarSenha extends TelaBase {
 	private JButton botaoVoltar;
 
 	public TelaAlterarSenha(AuthService auth, TelaPerfil telaPerfil, Usuario usuario) {
-		super(auth, null, "", 520, 420, false, false, new BorderLayout());
+		super(auth, "Alterar senha", 520, 420);
 		this.telaPerfil = telaPerfil;
 		this.usuario = usuario;
-		setTitle("Alterar senha");
 
-		painelMesaFundo = criarPainelMesa(20);
 		rotulos();
 		campos();
 		botoes();
@@ -41,19 +35,19 @@ public class TelaAlterarSenha extends TelaBase {
 	}
 
 	private void rotulos() {
-		criarRotuloMesa(painelMesaFundo, "Alterar senha", 20, 24, 420, 34, 24, Font.BOLD, SwingConstants.CENTER);
-		criarRotuloMesa(painelMesaFundo, "Senha atual", 40, 74, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
-		criarRotuloMesa(painelMesaFundo, "Nova senha (mín. 6 caracteres)", 40, 144, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
-		criarRotuloMesa(painelMesaFundo, "Confirmar nova senha", 40, 214, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
+		rotuloMesa("Alterar senha", 20, 24, 420, 34, 24, Font.BOLD, SwingConstants.CENTER);
+		rotuloMesa("Senha atual", 40, 74, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
+		rotuloMesa("Nova senha (mín. 6 caracteres)", 40, 144, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
+		rotuloMesa("Confirmar nova senha", 40, 214, 380, 24, 18, Font.PLAIN, SwingConstants.LEFT);
 	}
 
 	private void campos() {
-		txtSenhaAtual = criarCampoSenhaMesa(100);
-		txtNovaSenha = criarCampoSenhaMesa(170);
-		txtConfirmarSenha = criarCampoSenhaMesa(240);
+		txtSenhaAtual = campoSenhaMesa(100);
+		txtNovaSenha = campoSenhaMesa(170);
+		txtConfirmarSenha = campoSenhaMesa(240);
 	}
 
-	private JPasswordField criarCampoSenhaMesa(int y) {
+	private JPasswordField campoSenhaMesa(int y) {
 		JPasswordField c = new JPasswordField();
 		c.setFont(new Font(FONTE, Font.PLAIN, 16));
 		c.setBounds(40, y, 380, 32);
@@ -62,8 +56,8 @@ public class TelaAlterarSenha extends TelaBase {
 	}
 
 	private void botoes() {
-		botaoAlterar = criarBotaoMesa(painelMesaFundo, "Alterar senha", 40, 294, 180);
-		botaoVoltar = criarBotaoMesa(painelMesaFundo, "Voltar", 240, 294, 180);
+		botaoAlterar = botaoMesa("Alterar senha", 40, 294, 180);
+		botaoVoltar = botaoMesa("Voltar", 240, 294, 180);
 
 		botaoPrincipal = botaoAlterar;
 		getRootPane().setDefaultButton(botaoAlterar);

@@ -6,7 +6,7 @@ import javax.swing.JTextField;
 import logica.AuthException;
 import logica.AuthService;
 
-public class TelaEsqueciSenha extends TelaBase {
+public class TelaEsqueciSenha extends TelaPadrao {
 
 	private static final long serialVersionUID = 1L;
 
