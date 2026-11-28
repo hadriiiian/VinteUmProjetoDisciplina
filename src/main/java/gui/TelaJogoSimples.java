@@ -18,11 +18,6 @@ public abstract class TelaJogoSimples extends JFrame {
 	protected JPanel painelJogo;
 	protected JLabel resultado;
 
-	protected static final Color COR_FELTRO    = new Color(53, 101, 77);
-	protected static final Color COR_RODAPE    = new Color(0x703A2E);
-	protected static final Color COR_DOURADO   = new Color(0xFFD54F);
-	protected static final Color COR_MARROM    = new Color(0x33220D);
-	protected static final Color COR_RESULTADO = new Color(212, 175, 55);
 	protected static final String VERSO = "/baralho_PT_110x154/Verso Vermelho.png";
 
 	protected TelaJogoSimples(String titulo) {
@@ -33,7 +28,7 @@ public abstract class TelaJogoSimples extends JFrame {
 	}
 
 	private void desenhar(String titulo) {
-		setBackground(new Color(162, 206, 184));
+		setBackground(Cores.VERDE_BOTAO_DESABILITADO);
 		setTitle(titulo);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(700, 600);
@@ -43,14 +38,14 @@ public abstract class TelaJogoSimples extends JFrame {
 
 	private void fundo() {
 		fundo = new JPanel();
-		fundo.setBackground(COR_FELTRO);
+		fundo.setBackground(Cores.VERDE);
 		setContentPane(fundo);
 		fundo.setLayout(null);
 	}
 
 	private void rodape() {
 		painelBotoes = new JPanel();
-		painelBotoes.setBackground(COR_RODAPE);
+		painelBotoes.setBackground(Cores.MARROM_CLARO);
 		painelBotoes.setLayout(new FlowLayout(FlowLayout.CENTER, 30, 5));
 		painelBotoes.setBounds(0, 520, 700, 43);
 		criarBotoes();
@@ -59,7 +54,7 @@ public abstract class TelaJogoSimples extends JFrame {
 
 	private void painelJogo() {
 		painelJogo = new JPanel();
-		painelJogo.setBackground(COR_FELTRO);
+		painelJogo.setBackground(Cores.VERDE);
 		painelJogo.setBounds(10, 10, 666, 500);
 		painelJogo.setLayout(null);
 		criarLabelResultado();
@@ -68,7 +63,7 @@ public abstract class TelaJogoSimples extends JFrame {
 
 	private void criarLabelResultado() {
 		resultado = new JLabel("");
-		resultado.setForeground(COR_RESULTADO);
+		resultado.setForeground(Cores.DOURADO);
 		resultado.setFont(new Font("Henny Penny", Font.BOLD, 42));
 		resultado.setHorizontalAlignment(SwingConstants.CENTER);
 		resultado.setBounds(100, 218, 466, 60);
@@ -93,8 +88,8 @@ public abstract class TelaJogoSimples extends JFrame {
 	private JButton criarBotao(String texto, int fontSize, boolean habilitado) {
 		JButton btn = new JButton(texto);
 		btn.setFont(new Font("Henny Penny", Font.PLAIN, fontSize));
-		btn.setBackground(COR_DOURADO);
-		btn.setForeground(COR_MARROM);
+		btn.setBackground(Cores.DOURADO);
+		btn.setForeground(Cores.MARROM_ESCURO);
 		btn.setFocusable(false);
 		btn.setEnabled(habilitado);
 		return btn;

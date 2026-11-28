@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -32,7 +31,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		
 		JLabel texto = new JLabel("Sente-se à mesa e tente chegar nos 21!");
 		texto.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		texto.setForeground(new Color(0xFFD54F));
+		texto.setForeground(Cores.DOURADO);
 		pTexto.add(texto);
 		add(pTexto);
 
@@ -48,8 +47,8 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 	protected void botoes() {
 		JButton jogar = new JButton("Jogar");
 		jogar.setFont(new Font("Henny Penny", Font.PLAIN, 32));
-		jogar.setForeground(new Color(0x33220D));
-		jogar.setBackground(new Color(0xFFD54F));
+		jogar.setForeground(Cores.MARROM_ESCURO);
+		jogar.setBackground(Cores.DOURADO);
 		jogar.setFocusPainted(false);
 		jogar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		jogar.setBounds((wJanela - 250) / 2, 275, 250, 55);
@@ -63,8 +62,8 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 
 		JButton buscar = new JButton("Buscar jogadores");
 		buscar.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		buscar.setForeground(new Color(0x33220D));
-		buscar.setBackground(new Color(0xFFD54F));
+		buscar.setForeground(Cores.MARROM_ESCURO);
+		buscar.setBackground(Cores.DOURADO);
 		buscar.setFocusPainted(false);
 		buscar.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		buscar.setBounds((wJanela - 230) / 2, 345, 230, 44);
@@ -77,8 +76,8 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 
 		JButton ranking = new JButton("Ranking");
 		ranking.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		ranking.setForeground(new Color(0x33220D));
-		ranking.setBackground(new Color(0xFFD54F));
+		ranking.setForeground(Cores.MARROM_ESCURO);
+		ranking.setBackground(Cores.DOURADO);
 		ranking.setFocusPainted(false);
 		ranking.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		ranking.setBounds((wJanela - 230) / 2, 402, 230, 44);
@@ -97,8 +96,8 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		int fichas = usuario != null ? usuario.getFichas() : 50;
 		JButton saldo = new JButton(String.format("R$ %d,00", fichas));
 		saldo.setFont(new Font("Henny Penny", Font.PLAIN, 18));
-		saldo.setForeground(new Color(0x33220D));
-		saldo.setBackground(new Color(0xFFD54F));
+		saldo.setForeground(Cores.MARROM_ESCURO);
+		saldo.setBackground(Cores.DOURADO);
 		saldo.setFocusPainted(false);
 		saldo.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		saldo.addActionListener(new ActionListener() {
@@ -116,8 +115,8 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 				? usuario.getNome() : "Fulano";
 		JButton botaoUsuario = new JButton("" + nomeUser);
 		botaoUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		botaoUsuario.setForeground(new Color(0xFFD54F));
-		botaoUsuario.setBackground(new Color(0x502E1D));
+		botaoUsuario.setForeground(Cores.DOURADO);
+		botaoUsuario.setBackground(Cores.MARROM_CLARO);
 		botaoUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();

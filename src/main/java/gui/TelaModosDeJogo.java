@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -33,7 +32,7 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		
 		JLabel texto = new JLabel("Qual modo de jogo você deseja jogar? ");
 		texto.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		texto.setForeground(new Color(0xFFD54F));
+		texto.setForeground(Cores.DOURADO);
 		pTexto.add(texto);
 		add(pTexto);
 
@@ -49,7 +48,7 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		JPanel pBotoes = new JPanel();
 		pBotoes.setBounds(215, 265, 250, 115);
 		pBotoes.setOpaque(true);
-		pBotoes.setBackground(new Color(0x35644C));
+		pBotoes.setBackground(Cores.VERDE);
 		pBotoes.setLayout(new FlowLayout(FlowLayout.CENTER));
 		add(pBotoes);
 		
@@ -57,8 +56,8 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		
 		JButton singleplayer = new JButton("Singleplayer");
 		singleplayer.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		singleplayer.setForeground(new Color(0x33220D));
-		singleplayer.setBackground(new Color(0xFFD54F));
+		singleplayer.setForeground(Cores.MARROM_ESCURO);
+		singleplayer.setBackground(Cores.DOURADO);
 		singleplayer.setFocusPainted(false);
 		singleplayer.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		singleplayer.addActionListener(new ActionListener() {
@@ -70,8 +69,8 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		
 		JButton multiplayer = new JButton("Multiplayer");
 		multiplayer.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		multiplayer.setForeground(new Color(0x33220D));
-		multiplayer.setBackground(new Color(0xFFD54F));
+		multiplayer.setForeground(Cores.MARROM_ESCURO);
+		multiplayer.setBackground(Cores.DOURADO);
 		multiplayer.setFocusPainted(false);
 		multiplayer.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		multiplayer.addActionListener(new ActionListener() {
@@ -89,8 +88,8 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		int fichas = usuario != null ? usuario.getFichas() : 50;
 		JButton saldo = new JButton(String.format("R$ %d,00", fichas));
 		saldo.setFont(new Font("Henny Penny", Font.PLAIN, 18));
-		saldo.setForeground(new Color(0x33220D));
-		saldo.setBackground(new Color(0xFFD54F));
+		saldo.setForeground(Cores.MARROM_ESCURO);
+		saldo.setBackground(Cores.DOURADO);
 		saldo.setFocusPainted(false);
 		saldo.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		saldo.addActionListener(new ActionListener() {
@@ -108,8 +107,8 @@ public class TelaModosDeJogo extends TelaPrincipal {
 				? usuario.getNome() : "Fulano";
 		JButton botaoUsuario = new JButton("" + nomeUser);
 		botaoUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		botaoUsuario.setForeground(new Color(0xFFD54F));
-		botaoUsuario.setBackground(new Color(0x502E1D));
+		botaoUsuario.setForeground(Cores.DOURADO);
+		botaoUsuario.setBackground(Cores.MARROM_CLARO);
 		botaoUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();

@@ -1,6 +1,5 @@
 package gui;
 
-import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
@@ -84,7 +83,7 @@ public abstract class TelaPrincipal extends JFrame {
 	protected void titulo(int xTitulo, int yTitulo) {
 		pTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
 		pTitulo.setBounds(xTitulo, yTitulo, wTitulo, hTitulo);
-		pTitulo.setBackground(new Color(0xFFD54F));
+		pTitulo.setBackground(Cores.DOURADO);
 		pTitulo.setOpaque(true);
 		
 		Font fonte = new Font("Henny Penny", Font.BOLD, 46);
@@ -92,11 +91,11 @@ public abstract class TelaPrincipal extends JFrame {
 		JLabel black = new JLabel("Black");
 		black.setFont(fonte);
 		black.setVerticalAlignment(JLabel.CENTER);
-		black.setForeground(new Color(0x33220D));
+		black.setForeground(Cores.MARROM_ESCURO);
 		
 		JLabel jack = new JLabel("Jack");
 		jack.setFont(fonte);
-		jack.setForeground(new Color(0xB5133A));
+		jack.setForeground(Cores.VERMELHO_ESCURO);
 		pTitulo.add(black);
 		pTitulo.add(jack);
 		add(pTitulo);
@@ -111,7 +110,7 @@ public abstract class TelaPrincipal extends JFrame {
 	protected void rodape() {
 		pRodape = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		pRodape.setOpaque(true);
-		pRodape.setBackground(new Color(0x502E1D));
+		pRodape.setBackground(Cores.MARROM_CLARO);
 		pRodape.setBounds(0, hJanela - 100, wJanela, 60);
 		add(pRodape);
 
@@ -137,7 +136,7 @@ public abstract class TelaPrincipal extends JFrame {
 		if (url != null) {
 		    setIconImage(new ImageIcon(url).getImage());
 		}
-		getContentPane().setBackground(new Color(0x35644C));
+		getContentPane().setBackground(Cores.VERDE);
 	}
 
 }

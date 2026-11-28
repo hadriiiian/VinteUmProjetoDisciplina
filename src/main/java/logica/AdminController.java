@@ -1,6 +1,5 @@
 package logica;
 
-import java.awt.Color;
 import java.awt.Font;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -15,6 +14,7 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableCellRenderer;
 
+import gui.Cores;
 import modelo.Central;
 import dados.Persistencia;
 import modelo.Usuario;
@@ -46,12 +46,12 @@ public class AdminController {
 		};
 		
 	    JTable t = new JTable(mSolo);
-	    t.setBackground(new Color(0xF6174D)); // fundo das celulas
-		t.setGridColor(new Color(0xF6174D)); // cor das linhas do grid
-		t.setSelectionBackground(new Color(0xf83a66)); // cor da selecao
-		t.setForeground(new Color(0x450717)); // cor da fonte
-		t.getTableHeader().setBackground(new Color(0xdd083d)); //cor do cabeçalho
-		t.getTableHeader().setForeground(new Color(0x450717)); // cor das letras do cabeçalho
+	    t.setBackground(Cores.VERMELHO_TABELA); // fundo das celulas
+		t.setGridColor(Cores.VERMELHO_TABELA); // cor das linhas do grid
+		t.setSelectionBackground(Cores.VERMELHO_SELECAO); // cor da selecao
+		t.setForeground(Cores.VINHO_ESCURO); // cor da fonte
+		t.getTableHeader().setBackground(Cores.VERMELHO_CLARO); //cor do cabeçalho
+		t.getTableHeader().setForeground(Cores.VINHO_ESCURO); // cor das letras do cabeçalho
 		t.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 		t.getTableHeader().setFont(new Font("Henny Penny", Font.PLAIN, 14));
 
@@ -60,17 +60,17 @@ public class AdminController {
 		t.getTableHeader().setDefaultRenderer((table, value, isSelected, hasFocus, row, col) -> {
 			JComponent c = (JComponent) base.getTableCellRendererComponent(
 					table, value, isSelected, hasFocus, row, col);
-			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(0x450717)));
+			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Cores.VINHO_ESCURO));
 			return c;
 		});
 		
 		JScrollPane s = new JScrollPane(t);
-		s.getViewport().setBackground(new Color(0xdd083d)); //cor do rolador
-		s.setBackground(new Color(0xB5133A)); // cor do fundo do scroll pane em si
+		s.getViewport().setBackground(Cores.VERMELHO_CLARO); //cor do rolador
+		s.setBackground(Cores.VERMELHO_ESCURO); // cor do fundo do scroll pane em si
 		s.setBorder(BorderFactory.createEmptyBorder()); // tira a borda branca do look and feel
 		// seta a nova cor do canto do look and feel
 		JPanel canto = new JPanel();
-		canto.setBackground(new Color(0xF6174D));
+		canto.setBackground(Cores.VERMELHO_TABELA);
 		s.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 		
 		carregarTabelaSolo();
@@ -113,12 +113,12 @@ public class AdminController {
 		};
 		
 	    JTable t = new JTable(mMultiplayer);
-	    t.setBackground(new Color(0xF6174D)); // fundo das celulas
-		t.setGridColor(new Color(0xF6174D)); // cor das linhas do grid
-		t.setSelectionBackground(new Color(0xf83a66)); // cor da selecao
-		t.setForeground(new Color(0x450717)); // cor da fonte
-		t.getTableHeader().setBackground(new Color(0xdd083d)); //cor do cabeçalho
-		t.getTableHeader().setForeground(new Color(0x450717)); // cor das letras do cabeçalho
+	    t.setBackground(Cores.VERMELHO_TABELA); // fundo das celulas
+		t.setGridColor(Cores.VERMELHO_TABELA); // cor das linhas do grid
+		t.setSelectionBackground(Cores.VERMELHO_SELECAO); // cor da selecao
+		t.setForeground(Cores.VINHO_ESCURO); // cor da fonte
+		t.getTableHeader().setBackground(Cores.VERMELHO_CLARO); //cor do cabeçalho
+		t.getTableHeader().setForeground(Cores.VINHO_ESCURO); // cor das letras do cabeçalho
 		t.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 		t.getTableHeader().setFont(new Font("Henny Penny", Font.PLAIN, 14));
 
@@ -127,17 +127,17 @@ public class AdminController {
 		t.getTableHeader().setDefaultRenderer((table, value, isSelected, hasFocus, row, col) -> {
 			JComponent c = (JComponent) base.getTableCellRendererComponent(
 					table, value, isSelected, hasFocus, row, col);
-			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(0x450717)));
+			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Cores.VINHO_ESCURO));
 			return c;
 		});
 		
 		JScrollPane s = new JScrollPane(t);
-		s.getViewport().setBackground(new Color(0xdd083d)); //cor do rolador
-		s.setBackground(new Color(0xB5133A)); // cor do fundo do scroll pane em si
+		s.getViewport().setBackground(Cores.VERMELHO_CLARO); //cor do rolador
+		s.setBackground(Cores.VERMELHO_ESCURO); // cor do fundo do scroll pane em si
 		s.setBorder(BorderFactory.createEmptyBorder()); // tira a borda branca do look and feel
 		// seta a nova cor do canto do look and feel
 		JPanel canto = new JPanel();
-		canto.setBackground(new Color(0xF6174D));
+		canto.setBackground(Cores.VERMELHO_TABELA);
 		s.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 		
 		carregarTabelaMultiplayer();

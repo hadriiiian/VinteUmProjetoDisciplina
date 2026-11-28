@@ -18,11 +18,6 @@ public abstract class TelaJogoGrande extends JFrame {
 	protected JPanel painelJogo;
 	protected JLabel resultado;
 
-	protected static final Color COR_FELTRO    = new Color(53, 101, 77);
-	protected static final Color COR_RODAPE    = new Color(0x703A2E);
-	protected static final Color COR_DOURADO   = new Color(0xFFD54F);
-	protected static final Color COR_MARROM    = new Color(0x33220D);
-	protected static final Color COR_RESULTADO = new Color(212, 175, 55);
 	protected static final String VERSO = "/baralho_PT_110x154/Verso Vermelho.png";
 
 	protected TelaJogoGrande(String titulo, int largura, int altura,
@@ -36,7 +31,7 @@ public abstract class TelaJogoGrande extends JFrame {
 	}
 
 	private void desenhar(String titulo, int largura, int altura) {
-		setBackground(new Color(162, 206, 184));
+		setBackground(Cores.VERDE_BOTAO_DESABILITADO);
 		setTitle(titulo);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setSize(largura, altura);
@@ -53,7 +48,7 @@ public abstract class TelaJogoGrande extends JFrame {
 
 	private void rodape(int y, int h, int largura) {
 		painelBotoes = new JPanel();
-		painelBotoes.setBackground(COR_RODAPE);
+		painelBotoes.setBackground(Cores.MARROM_CLARO);
 		painelBotoes.setBounds(0, y, largura, h);
 		painelBotoes.setLayout(new FlowLayout(FlowLayout.CENTER, 50, 5));
 		criarBotoes();
@@ -71,7 +66,7 @@ public abstract class TelaJogoGrande extends JFrame {
 	}
 
 	protected Color corFundo() {
-		return COR_FELTRO;
+		return Cores.VERDE;
 	}
 
 	protected Rectangle boundsResultado() {
@@ -80,7 +75,7 @@ public abstract class TelaJogoGrande extends JFrame {
 
 	private void criarLabelResultado() {
 		resultado = new JLabel("");
-		resultado.setForeground(COR_RESULTADO);
+		resultado.setForeground(Cores.DOURADO);
 		resultado.setFont(new Font("Henny Penny", Font.BOLD, 42));
 		resultado.setHorizontalAlignment(SwingConstants.CENTER);
 		Rectangle r = boundsResultado();
@@ -106,8 +101,8 @@ public abstract class TelaJogoGrande extends JFrame {
 	private JButton criarBotao(String texto, int fontSize) {
 		JButton btn = new JButton(texto);
 		btn.setFont(new Font("Henny Penny", Font.PLAIN, fontSize));
-		btn.setBackground(COR_DOURADO);
-		btn.setForeground(COR_MARROM);
+		btn.setBackground(Cores.DOURADO);
+		btn.setForeground(Cores.MARROM_ESCURO);
 		btn.setFocusable(false);
 		return btn;
 	}

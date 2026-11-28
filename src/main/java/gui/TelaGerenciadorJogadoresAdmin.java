@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -48,7 +47,7 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 
 		pDadosModificados = new JPanel(new BorderLayout());
 		pDadosModificados.setOpaque(true);
-		pDadosModificados.setBackground(new Color(0x703A2E));
+		pDadosModificados.setBackground(Cores.MARROM_CLARO);
 		pDadosModificados.setPreferredSize(new Dimension(250, 0));
 
 		JPanel pFormulario = new JPanel(new GridBagLayout());
@@ -62,7 +61,7 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 
 		JLabel lblTituloForm = new JLabel("Edição do Perfil", SwingConstants.CENTER);
 		lblTituloForm.setFont(new Font("Henny Penny", Font.PLAIN, 16));
-		lblTituloForm.setForeground(new Color(0xFFD54F));
+		lblTituloForm.setForeground(Cores.DOURADO);
 		gbc.gridx = 0;
 		gbc.gridy = 0;
 		gbc.gridwidth = 2;
@@ -93,12 +92,12 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 
 		pBotoesDados = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		pBotoesDados.setOpaque(true);
-		pBotoesDados.setBackground(new Color(0x4A231A));
+		pBotoesDados.setBackground(Cores.MARROM_ESCURO);
 
 		JButton btnSalvar = new JButton("Salvar Alterações");
 		btnSalvar.setFont(new Font("Henny Penny", Font.PLAIN, 14));
-		btnSalvar.setBackground(new Color(0xFFD54F));
-		btnSalvar.setForeground(new Color(0x33220D));
+		btnSalvar.setBackground(Cores.DOURADO);
+		btnSalvar.setForeground(Cores.MARROM_ESCURO);
 		btnSalvar.addActionListener(e -> {
 			
 		});
@@ -120,7 +119,7 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	private void adicionarLinhaFormulario(JPanel painel, GridBagConstraints gbc, int linha, String rotulo, JComponent campo) {
 		JLabel lbl = new JLabel(rotulo);
 		lbl.setFont(new Font("Henny Penny", Font.PLAIN, 13));
-		lbl.setForeground(new Color(0xFFD54F));
+		lbl.setForeground(Cores.DOURADO);
 
 		gbc.gridy = linha;
 		gbc.gridx = 0;
@@ -137,22 +136,22 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 
 	private void coresJOptionPane() {
 		// fundo do joptionpane 
-		UIManager.put("OptionPane.background", new Color(0xF6174D));
-		UIManager.put("Panel.background", new Color(0xF6174D));
+		UIManager.put("OptionPane.background", Cores.VERMELHO_TABELA);
+		UIManager.put("Panel.background", Cores.VERMELHO_TABELA);
 
 		//cor da mensagem
-		UIManager.put("OptionPane.messageForeground", new Color(0x450717));
+		UIManager.put("OptionPane.messageForeground", Cores.VINHO_ESCURO);
 
 		// cor do botao
-		UIManager.put("Button.background", new Color(0xFFD54F));
-		UIManager.put("Button.foreground", new Color(0x33220D));
-		UIManager.put("Button.focus", new Color(0, 0, 0, 0));
+		UIManager.put("Button.background", Cores.DOURADO);
+		UIManager.put("Button.foreground", Cores.MARROM_ESCURO);
+		UIManager.put("Button.focus", Cores.TRANSPARENTE);
 	}
 	
 	protected void tabela() {
 		pTabela = new JPanel();
 		pTabela.setLayout(new BorderLayout());
-		pTabela.setBackground(new Color(0x35644C));
+		pTabela.setBackground(Cores.VERDE);
 		add(pTabela, BorderLayout.CENTER);
 		
 		String[] colunas = {"ID", "Nome", "E-mail", "É Admin?", "Tá Ativo?"};
@@ -164,12 +163,12 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 		};
 		
 		tabela = new JTable(modeloTabela);
-		tabela.setBackground(new Color(0xF6174D)); // fundo das celulas
-		tabela.setGridColor(new Color(0xF6174D)); // cor das linhas do grid
-		tabela.setSelectionBackground(new Color(0xf83a66)); // cor da selecao
-		tabela.setForeground(new Color(0x450717)); // cor da fonte
-		tabela.getTableHeader().setBackground(new Color(0xdd083d)); //cor do cabeçalho
-		tabela.getTableHeader().setForeground(new Color(0x450717)); // cor das letras do cabeçalho
+		tabela.setBackground(Cores.VERMELHO_TABELA); // fundo das celulas
+		tabela.setGridColor(Cores.VERMELHO_TABELA); // cor das linhas do grid
+		tabela.setSelectionBackground(Cores.VERMELHO_SELECAO); // cor da selecao
+		tabela.setForeground(Cores.VINHO_ESCURO); // cor da fonte
+		tabela.getTableHeader().setBackground(Cores.VERMELHO_CLARO); //cor do cabeçalho
+		tabela.getTableHeader().setForeground(Cores.VINHO_ESCURO); // cor das letras do cabeçalho
 		tabela.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 		tabela.getTableHeader().setFont(new Font("Henny Penny", Font.PLAIN, 14));
 		
@@ -178,17 +177,17 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 		tabela.getTableHeader().setDefaultRenderer((table, value, isSelected, hasFocus, row, col) -> {
 			JComponent c = (JComponent) base.getTableCellRendererComponent(
 					table, value, isSelected, hasFocus, row, col);
-			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(0x450717)));
+			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Cores.VINHO_ESCURO));
 			return c;
 		});
 		
 		JScrollPane s = new JScrollPane(tabela);
-		s.getViewport().setBackground(new Color(0xdd083d)); //cor do rolador
-		s.setBackground(new Color(0xB5133A)); // cor do fundo do scroll pane em si
+		s.getViewport().setBackground(Cores.VERMELHO_CLARO); //cor do rolador
+		s.setBackground(Cores.VERMELHO_ESCURO); // cor do fundo do scroll pane em si
 		s.setBorder(BorderFactory.createEmptyBorder()); // tira a borda branca do look and feel
 		// seta a nova cor do canto do look and feel
 		JPanel canto = new JPanel();
-		canto.setBackground(new Color(0xF6174D));
+		canto.setBackground(Cores.VERMELHO_TABELA);
 		s.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
 		
 		pTabela.add(s, BorderLayout.CENTER);
@@ -203,7 +202,7 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	private void label() {
 		lblStatus = new JLabel("Aguardando atualização...");
 		lblStatus.setFont(new Font("Henny Penny", Font.PLAIN, 14));
-		lblStatus.setForeground(new Color(0x122119));
+		lblStatus.setForeground(Cores.VERDE_TEXTO_STATUS);
 		lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
 		pTabela.add(lblStatus, BorderLayout.NORTH);
 	}
@@ -214,8 +213,8 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 		
 		JButton btnAdmin = new JButton("Promover Admin");
 		btnAdmin.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		btnAdmin.setBackground(new Color(0xFFD54F));
-		btnAdmin.setForeground(new Color(0x33220D));
+		btnAdmin.setBackground(Cores.DOURADO);
+		btnAdmin.setForeground(Cores.MARROM_ESCURO);
 		btnAdmin.addActionListener(e -> {
 			int linha = tabela.getSelectedRow();
 			if (linha == -1) {
@@ -238,8 +237,8 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 		
 		JButton btnAtivo = new JButton("Ativar/Desativar");
 		btnAtivo.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		btnAtivo.setBackground(new Color(0xFFD54F));
-		btnAtivo.setForeground(new Color(0x33220D));
+		btnAtivo.setBackground(Cores.DOURADO);
+		btnAtivo.setForeground(Cores.MARROM_ESCURO);
 		btnAtivo.addActionListener(e -> {
 			int linha = tabela.getSelectedRow();
 				
@@ -267,8 +266,8 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 		
 		JButton btnAtualizar = new JButton("Atualizar");
 		btnAtualizar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		btnAtualizar.setBackground(new Color(0xFFD54F));
-		btnAtualizar.setForeground(new Color(0x33220D));
+		btnAtualizar.setBackground(Cores.DOURADO);
+		btnAtualizar.setForeground(Cores.MARROM_ESCURO);
 		btnAtualizar.addActionListener(e -> {
 			carregarTabela();
 			btnAtualizar.setText("Atualizado!");

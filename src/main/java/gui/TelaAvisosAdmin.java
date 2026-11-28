@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -73,7 +72,7 @@ public class TelaAvisosAdmin extends JFrame{
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 		setLayout(new BorderLayout(10, 10));
-		getContentPane().setBackground(new Color(0x35644C));
+		getContentPane().setBackground(Cores.VERDE);
 		((JComponent) getContentPane()).setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
 		montarLayout();
@@ -84,7 +83,7 @@ public class TelaAvisosAdmin extends JFrame{
 	private void montarLayout() {
 		JLabel lblTopo = new JLabel("Envio e Acompanhamento de Avisos", SwingConstants.CENTER);
 		lblTopo.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		lblTopo.setForeground(new Color(0xFFD54F));
+		lblTopo.setForeground(Cores.DOURADO);
 		add(lblTopo, BorderLayout.NORTH);
 		
 		
@@ -99,8 +98,8 @@ public class TelaAvisosAdmin extends JFrame{
 		
 		JButton btnFechar = new JButton("Fechar");
 		btnFechar.setFont(new Font("Henny Penny", Font.PLAIN, 14));
-		btnFechar.setBackground(new Color(0xFFD54F));
-		btnFechar.setForeground(new Color(0x33220D));
+		btnFechar.setBackground(Cores.DOURADO);
+		btnFechar.setForeground(Cores.MARROM_ESCURO);
 		btnFechar.addActionListener(e -> dispose());
 		
 		pRodape.add(btnFechar);
@@ -110,13 +109,13 @@ public class TelaAvisosAdmin extends JFrame{
 		
 	private JPanel criarPainelFormulario() {
 		JPanel painel = new JPanel(new BorderLayout(8, 8));
-		painel.setBackground(new Color(0x703A2E));
+		painel.setBackground(Cores.MARROM_CLARO);
 		TitledBorder borda = BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(0xFFD54F), 1),
+				BorderFactory.createLineBorder(Cores.DOURADO, 1),
 				"Cadastrar e Enviar Novo Aviso"
 				);
 		borda.setTitleFont(new Font("Henny Penny", Font.PLAIN, 14));
-		borda.setTitleColor(new Color(0xFFD54F));
+		borda.setTitleColor(Cores.DOURADO);
 		painel.setBorder(BorderFactory.createCompoundBorder(
 				borda,
 				BorderFactory.createEmptyBorder(8, 10, 8, 10)
@@ -124,7 +123,7 @@ public class TelaAvisosAdmin extends JFrame{
 
 		JLabel lblTitulo = new JLabel("Título:");
 		lblTitulo.setFont(new Font("Henny Penny", Font.PLAIN, 13));
-		lblTitulo.setForeground(new Color(0xFFD54F));
+		lblTitulo.setForeground(Cores.DOURADO);
 
 		txtTitulo = new JTextField();
 		txtTitulo.setFont(new Font("SansSerif", Font.PLAIN, 13));
@@ -134,14 +133,14 @@ public class TelaAvisosAdmin extends JFrame{
 		linhaTitulo.add(lblTitulo, BorderLayout.WEST);
 		linhaTitulo.add(txtTitulo, BorderLayout.CENTER);
 
-		// Meio (CENTER): Destinatário em cima e Mensagem ocupando o resto
+		// meio (CENTER): destinatario em cima e mensagem ocupando o resto
 		JLabel lblDest = new JLabel("Destinatário:");
 		lblDest.setFont(new Font("Henny Penny", Font.PLAIN, 13));
-		lblDest.setForeground(new Color(0xFFD54F));
+		lblDest.setForeground(Cores.DOURADO);
 
 		cbDestinatario = new JComboBox<>();
 		cbDestinatario.setFont(new Font("SansSerif", Font.PLAIN, 13));
-		cbDestinatario.setBackground(Color.WHITE);
+		cbDestinatario.setBackground(Cores.BRANCO);
 
 		JPanel linhaDestino = new JPanel(new BorderLayout(8, 0));
 		linhaDestino.setOpaque(false);
@@ -150,7 +149,7 @@ public class TelaAvisosAdmin extends JFrame{
 
 		JLabel lblMsg = new JLabel("Mensagem:");
 		lblMsg.setFont(new Font("Henny Penny", Font.PLAIN, 13));
-		lblMsg.setForeground(new Color(0xFFD54F));
+		lblMsg.setForeground(Cores.DOURADO);
 
 		txtMensagem = new JTextArea(3, 30);
 		txtMensagem.setFont(new Font("SansSerif", Font.PLAIN, 13));
@@ -169,11 +168,11 @@ public class TelaAvisosAdmin extends JFrame{
 		meio.add(linhaDestino, BorderLayout.NORTH);
 		meio.add(blocoMensagem, BorderLayout.CENTER);
 
-		// Rodapé do formulário (SOUTH): Botão Enviar Aviso
+		// rodapé do formulário (SOUTH) - botão enviar aviso
 		JButton btnEnviar = new JButton("Enviar Aviso");
 		btnEnviar.setFont(new Font("Henny Penny", Font.PLAIN, 14));
-		btnEnviar.setBackground(new Color(0xFFD54F));
-		btnEnviar.setForeground(new Color(0x33220D));
+		btnEnviar.setBackground(Cores.DOURADO);
+		btnEnviar.setForeground(Cores.MARROM_ESCURO);
 		btnEnviar.addActionListener(e -> enviarAviso());
 
 		JPanel rodapeForm = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
@@ -189,13 +188,13 @@ public class TelaAvisosAdmin extends JFrame{
 	
 	private JPanel criarPainelTabela() {
 		JPanel painel = new JPanel(new BorderLayout());
-		painel.setBackground(new Color(0x703A2E));
+		painel.setBackground(Cores.MARROM_CLARO);
 		TitledBorder borda = BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(0xFFD54F), 1),
+				BorderFactory.createLineBorder(Cores.DOURADO, 1),
 				"Avisos enviados");
 				
 		borda.setTitleFont(new Font("Henny Penny", Font.PLAIN, 14));
-		borda.setTitleColor(new Color(0XFFD54F));
+		borda.setTitleColor(Cores.DOURADO);
 		painel.setBorder(BorderFactory.createCompoundBorder(
 				borda,
 				BorderFactory.createEmptyBorder(8, 10, 8, 10)
@@ -210,18 +209,18 @@ public class TelaAvisosAdmin extends JFrame{
 	};
 	
 	tabelaAvisos = new JTable(modeloAvisos);
-	tabelaAvisos.setBackground(new Color(0xF6174D));
-	tabelaAvisos.setGridColor(new Color(0xF6174D));
-	tabelaAvisos.setSelectionBackground(new Color(0xf83a66));
-	tabelaAvisos.setForeground(new Color(0x450717));
-	tabelaAvisos.getTableHeader().setBackground(new Color(0xdd083d));
-	tabelaAvisos.getTableHeader().setForeground(new Color(0x450717));
+	tabelaAvisos.setBackground(Cores.VERMELHO_TABELA);
+	tabelaAvisos.setGridColor(Cores.VERMELHO_TABELA);
+	tabelaAvisos.setSelectionBackground(Cores.VERMELHO_SELECAO);
+	tabelaAvisos.setForeground(Cores.VINHO_ESCURO);
+	tabelaAvisos.getTableHeader().setBackground(Cores.VERMELHO_CLARO);
+	tabelaAvisos.getTableHeader().setForeground(Cores.VINHO_ESCURO);
 	tabelaAvisos.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 	tabelaAvisos.getTableHeader().setFont(new Font("Henny Penny", Font.PLAIN, 13));
 				
 	JScrollPane scroll = new JScrollPane(tabelaAvisos);
-	scroll.getViewport().setBackground(new Color(0xdd083d));
-	scroll.setBorder(BorderFactory.createLineBorder(new Color(0x450717), 1));
+	scroll.getViewport().setBackground(Cores.VERMELHO_CLARO);
+	scroll.setBorder(BorderFactory.createLineBorder(Cores.VINHO_ESCURO, 1));
 	painel.add(scroll, BorderLayout.CENTER);
 	
 	return painel;
@@ -314,5 +313,7 @@ public class TelaAvisosAdmin extends JFrame{
 					);
 		}
 	}
-	
+	public static void main(String[] args) {
+		new TelaAvisosAdmin().setVisible(true);
+	}
 }

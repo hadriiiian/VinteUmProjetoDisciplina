@@ -57,31 +57,31 @@ public class TelaPerfil extends TelaBase {
 		int espacoVerde = 20;
 		
 		JLabel a = new JLabel("a");
-		a.setBackground(VERDE);
-		a.setForeground(VERDE);
+		a.setBackground(Cores.VERDE);
+		a.setForeground(Cores.VERDE);
 		a.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
 		add(a, BorderLayout.NORTH);
 		
 		JLabel b = new JLabel("b");
-		b.setBackground(VERDE);
-		b.setForeground(VERDE);
+		b.setBackground(Cores.VERDE);
+		b.setForeground(Cores.VERDE);
 		b.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
 		add(b, BorderLayout.SOUTH);
 		
 		JLabel c = new JLabel("c");
-		c.setBackground(VERDE);
-		c.setForeground(VERDE);
+		c.setBackground(Cores.VERDE);
+		c.setForeground(Cores.VERDE);
 		c.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
 		add(c, BorderLayout.EAST);
 		
 		JLabel d = new JLabel("d");
-		d.setBackground(VERDE);
-		d.setForeground(VERDE);
+		d.setBackground(Cores.VERDE);
+		d.setForeground(Cores.VERDE);
 		d.setPreferredSize(new Dimension(espacoVerde, espacoVerde));
 		add(d, BorderLayout.WEST);
 		
 		painelMesaFundo = new JPanel(null);
-		painelMesaFundo.setBackground(VERMELHO_CLARO);
+		painelMesaFundo.setBackground(Cores.VERMELHO_CLARO);
 		
 		bordaMesa(painelMesaFundo);
 	}
@@ -99,7 +99,7 @@ public class TelaPerfil extends TelaBase {
 	private JLabel criarRotuloMesa(String texto, int y, int h, int tamanhoFonte, int estilo) {
 		JLabel l = new JLabel(texto, SwingConstants.CENTER);
 		l.setFont(new Font(FONTE, estilo, tamanhoFonte));
-		l.setForeground(DOURADO);
+		l.setForeground(Cores.DOURADO);
 		l.setBounds(20 + moverComponentesX, y + moverComponentesY, 420, h);
 		painelMesaFundo.add(l);
 		return l;
@@ -108,23 +108,23 @@ public class TelaPerfil extends TelaBase {
 	private JLabel criarCaixaEstatistica(String tituloCaixa, int x, int y) {
 		JPanel caixa = new JPanel(null);
 		caixa.setBounds(x + moverComponentesX, y + moverComponentesY, 120, 85);
-		caixa.setBackground(BORDO);
+		caixa.setBackground(Cores.BORDO);
 		painelMesaFundo.add(caixa);
 
 		JLabel lblValor = new JLabel("0", SwingConstants.CENTER);
 		lblValor.setFont(new Font(FONTE, Font.BOLD, 28));
 		if (tituloCaixa.equals("Vitórias"))
-			lblValor.setForeground(VERDE_CLARO);
+			lblValor.setForeground(Cores.VERDE_CLARO);
 		else if (tituloCaixa.equals("Empates"))
-			lblValor.setForeground(CREME);
+			lblValor.setForeground(Cores.CREME);
 		else if (tituloCaixa.equals("Derrotas"))
-			lblValor.setForeground(DOURADO_CLARO);
+			lblValor.setForeground(Cores.DOURADO_CLARO);
 		lblValor.setBounds(0, 10, 120, 36);
 		caixa.add(lblValor);
 
 		JLabel lblTitulo = new JLabel(tituloCaixa, SwingConstants.CENTER);
 		lblTitulo.setFont(new Font(FONTE, Font.PLAIN, 15));
-		lblTitulo.setForeground(CREME);
+		lblTitulo.setForeground(Cores.CREME);
 		lblTitulo.setBounds(0, 50, 120, 24);
 		caixa.add(lblTitulo);
 
@@ -144,8 +144,8 @@ public class TelaPerfil extends TelaBase {
 		JButton b = new JButton(texto);
 		b.setFont(new Font(FONTE, Font.PLAIN, 18));
 		b.setBounds(x + moverComponentesX, y + moverComponentesY, w, 44);
-		b.setBackground(DOURADO);
-		b.setForeground(MARROM_ESCURO);
+		b.setBackground(Cores.DOURADO);
+		b.setForeground(Cores.MARROM_ESCURO);
 		b.setOpaque(true);
 		painelMesaFundo.add(b);
 		return b;

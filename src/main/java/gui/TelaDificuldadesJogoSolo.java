@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -33,7 +32,7 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		
 		JLabel texto = new JLabel("Qual modo de jogo você deseja jogar? ");
 		texto.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		texto.setForeground(new Color(0xFFD54F));
+		texto.setForeground(Cores.DOURADO);
 		pTexto.add(texto);
 		add(pTexto);
 
@@ -49,7 +48,7 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		JPanel pBotoes = new JPanel();
 		pBotoes.setBounds(235, 265, 185, 190);
 		pBotoes.setOpaque(true);
-		pBotoes.setBackground(new Color(0x35644C));
+		pBotoes.setBackground(Cores.VERDE);
 		pBotoes.setLayout(new FlowLayout(FlowLayout.CENTER));
 		add(pBotoes);
 		
@@ -57,8 +56,8 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		
 		JButton facil = new JButton("Fácil");
 		facil.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		facil.setForeground(new Color(0x33220D));
-		facil.setBackground(new Color(0xFFD54F));
+		facil.setForeground(Cores.MARROM_ESCURO);
+		facil.setBackground(Cores.DOURADO);
 		facil.setFocusPainted(false);
 		facil.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		facil.addActionListener(new ActionListener() {
@@ -71,8 +70,8 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		
 		JButton medio = new JButton("Médio");
 		medio.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		medio.setForeground(new Color(0x33220D));
-		medio.setBackground(new Color(0xFFD54F));
+		medio.setForeground(Cores.MARROM_ESCURO);
+		medio.setBackground(Cores.DOURADO);
 		medio.setFocusPainted(false);
 		medio.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		medio.addActionListener(new ActionListener() {
@@ -85,8 +84,8 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		
 		JButton dificil = new JButton("Difícil");
 		dificil.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		dificil.setForeground(new Color(0x33220D));
-		dificil.setBackground(new Color(0xFFD54F));
+		dificil.setForeground(Cores.MARROM_ESCURO);
+		dificil.setBackground(Cores.DOURADO);
 		dificil.setFocusPainted(false);
 		dificil.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		dificil.addActionListener(new ActionListener() {
@@ -105,8 +104,8 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		int fichas = usuario != null ? usuario.getFichas() : 50;
 		JButton saldo = new JButton(String.format("R$ %d,00", fichas));
 		saldo.setFont(new Font("Henny Penny", Font.PLAIN, 18));
-		saldo.setForeground(new Color(0x33220D));
-		saldo.setBackground(new Color(0xFFD54F));
+		saldo.setForeground(Cores.MARROM_ESCURO);
+		saldo.setBackground(Cores.DOURADO);
 		saldo.setFocusPainted(false);
 		saldo.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		saldo.addActionListener(new ActionListener() {
@@ -124,8 +123,8 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 				? usuario.getNome() : "Fulano";
 		JButton botaoUsuario = new JButton("" + nomeUser);
 		botaoUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		botaoUsuario.setForeground(new Color(0xFFD54F));
-		botaoUsuario.setBackground(new Color(0x502E1D));
+		botaoUsuario.setForeground(Cores.DOURADO);
+		botaoUsuario.setBackground(Cores.MARROM_CLARO);
 		botaoUsuario.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				dispose();

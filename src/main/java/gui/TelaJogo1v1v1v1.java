@@ -23,7 +23,7 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 
 	@Override
 	protected Color corFundo() {
-		return new Color(32, 57, 44);
+		return Cores.VERDE_ESCURO;
 	}
 
 	@Override

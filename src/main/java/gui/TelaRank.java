@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Insets;
@@ -39,30 +38,27 @@ public class TelaRank extends TelaTabelaAdmin{
 	
 	private void coresJOptionPane() {
 		// fundo do joptionpane 
-		UIManager.put("OptionPane.background", new Color(0xF6174D));
-		UIManager.put("Panel.background", new Color(0xF6174D));
+		UIManager.put("OptionPane.background", Cores.VERMELHO_TABELA);
+		UIManager.put("Panel.background", Cores.VERMELHO_TABELA);
 
 		//cor da mensagem
-		UIManager.put("OptionPane.messageForeground", new Color(0x450717));
+		UIManager.put("OptionPane.messageForeground", Cores.VINHO_ESCURO);
 
 		// cor do botao
-		UIManager.put("Button.background", new Color(0xFFD54F));
-		UIManager.put("Button.foreground", new Color(0x33220D));
-		UIManager.put("Button.focus", new Color(0, 0, 0, 0));
+		UIManager.put("Button.background", Cores.DOURADO);
+		UIManager.put("Button.foreground", Cores.MARROM_ESCURO);
+		UIManager.put("Button.focus", Cores.TRANSPARENTE);
 	}
 	
 	protected void tabela() {
-		Color borda = new Color(0x8b0e2d);
-		Color abaSel = new Color(0xf83a66);
-		
 		pTabela = new JPanel(new BorderLayout());
-	    pTabela.setBackground(new Color(0x35644C));
+	    pTabela.setBackground(Cores.VERDE);
 	    add(pTabela, BorderLayout.CENTER);
 	    
 	    label();
 
 	    JTabbedPane abas = new JTabbedPane();
-	    abas.setBackground(new Color(0xdd083d));
+	    abas.setBackground(Cores.VERMELHO_CLARO);
 	    abas.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 	    abas.addTab("Rank Solo", tabelaSolo());
 	    abas.addTab("Rank Multiplayer", tabelaMultiplayer());
@@ -74,18 +70,18 @@ public class TelaRank extends TelaTabelaAdmin{
 	        }
 	        
 	        protected void paintContentBorder(Graphics g, int tabPlacement, int selectedIndex) {
-	            g.setColor(borda);
+	            g.setColor(Cores.VERMELHO_BORDA_ABA);
 	            int y = calculateTabAreaHeight(tabPlacement, runCount, maxTabHeight);
 	            g.drawRect(0, y, tabPane.getWidth() - 1, tabPane.getHeight() - y - 1);
 	        }
 	        
 	        protected void paintTabBackground(Graphics g, int tabPlacement, int tabIndex, int x, int y, int w, int h, boolean isSelected) {
-	            g.setColor(isSelected ? abaSel : new Color(0xdd083d));
+	            g.setColor(isSelected ? Cores.VERMELHO_SELECAO : Cores.VERMELHO_CLARO);
 	            g.fillRect(x, y, w, h);
 	        }
 	        
 	        protected void paintTabBorder(Graphics g, int tabPlacement, int tabIndex, int x, int y, int w, int h, boolean isSelected) {
-	            g.setColor(borda);
+	            g.setColor(Cores.VERMELHO_BORDA_ABA);
 	            g.drawRect(x, y, w - 1, h - 1);
 	        }
 	        
@@ -104,7 +100,7 @@ public class TelaRank extends TelaTabelaAdmin{
 
 		pTabelaSolo = new JPanel();
 		pTabelaSolo.setLayout(new BorderLayout());
-		pTabelaSolo.setBackground(new Color(0x35644C));
+		pTabelaSolo.setBackground(Cores.VERDE);
 		
 		pTabelaSolo.add(scrollPaneSolo, BorderLayout.CENTER);
 		carregarTabelaSolo();
@@ -124,7 +120,7 @@ public class TelaRank extends TelaTabelaAdmin{
 
 		pTabelaMultiplayer = new JPanel();
 		pTabelaMultiplayer.setLayout(new BorderLayout());
-		pTabelaMultiplayer.setBackground(new Color(0x35644C));
+		pTabelaMultiplayer.setBackground(Cores.VERDE);
 		
 		pTabelaMultiplayer.add(scrollPaneMultiplayer, BorderLayout.CENTER);
 		carregarTabelaMultiplayer();
@@ -141,7 +137,7 @@ public class TelaRank extends TelaTabelaAdmin{
 	private void label() {
 		lblStatus = new JLabel("Aguardando atualização...");
 		lblStatus.setFont(new Font("Henny Penny", Font.PLAIN, 14));
-		lblStatus.setForeground(new Color(0x122119));
+		lblStatus.setForeground(Cores.VERDE_TEXTO_STATUS);
 		lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
 		pTabela.add(lblStatus, BorderLayout.SOUTH);
 	}
@@ -151,8 +147,8 @@ public class TelaRank extends TelaTabelaAdmin{
 		
 		JButton btnAtualizar = new JButton("Atualizar");
 		btnAtualizar.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		btnAtualizar.setBackground(new Color(0xFFD54F));
-		btnAtualizar.setForeground(new Color(0x33220D));
+		btnAtualizar.setBackground(Cores.DOURADO);
+		btnAtualizar.setForeground(Cores.MARROM_ESCURO);
 		btnAtualizar.addActionListener(e -> {
 			carregarTabelaSolo();
 			carregarTabelaMultiplayer();

@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.FlowLayout;
 import java.net.URL;
 
@@ -73,24 +72,24 @@ public abstract class TelaTabelaAdmin extends JFrame {
 			painelBotoes = new JPanel(new FlowLayout(FlowLayout.LEFT));
 		else 
 			painelBotoes = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		painelBotoes.setBackground(new Color(0x703A2E));
+		painelBotoes.setBackground(Cores.MARROM_CLARO);
 		add(painelBotoes, BorderLayout.SOUTH);
 	}
 	
 	private void assistentes(boolean bExiste, boolean cExiste, boolean cEmbaixo) {
 		JLabel a = new JLabel("abc");
-		a.setForeground(new Color(0x35644C));
+		a.setForeground(Cores.VERDE);
 		pTabela.add(a, BorderLayout.WEST);
 		
 		if (bExiste) {
 			JLabel b = new JLabel("abc");
-			b.setForeground(new Color(0x35644C));
+			b.setForeground(Cores.VERDE);
 			pTabela.add(b, BorderLayout.EAST);
 		}
 		
 		if (cExiste) {
 			JLabel c = new JLabel("c");
-			c.setForeground(new Color(0x35644C));
+			c.setForeground(Cores.VERDE);
 			if (cEmbaixo)
 				pTabela.add(c, BorderLayout.SOUTH);
 			else

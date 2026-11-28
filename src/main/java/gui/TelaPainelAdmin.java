@@ -49,28 +49,28 @@ public class TelaPainelAdmin extends JFrame {
 	protected void paineis() {
 		pGrid = new JPanel(new GridLayout(2, 2, 20, 20));
 		pGrid.setBounds(39 , ((hTitulo + 12) + 10) + 32, wJanela - 85, (hJanela - ((hTitulo + 12) + 10)) - 106);
-		pGrid.setBackground(new Color(0x234332));
+		pGrid.setBackground(Cores.VERDE_ESCURO);
 //		pGrid.setBackground(Color.GRAY);
 		
 		//mesinha 1
 		pGerenciador = new JPanel(new BorderLayout());
-		pGerenciador.setBackground(new Color(0xdd083d));
+		pGerenciador.setBackground(Cores.VERMELHO_CLARO);
 		
 		bordaMesa(pGrid, pGerenciador);
 		
 		//mesinha 2
 		pRank = new JPanel(new BorderLayout());
-		pRank.setBackground(new Color(0xdd083d));
+		pRank.setBackground(Cores.VERMELHO_CLARO);
 		bordaMesa(pGrid, pRank);
 		
 		//mesinha 3
 		pAvisos = new JPanel(new BorderLayout());
-		pAvisos.setBackground(new Color(0xdd083d));
+		pAvisos.setBackground(Cores.VERMELHO_CLARO);
 		bordaMesa(pGrid, pAvisos);
 		
 		//mesinha 4
 		pHistorico = new JPanel(new BorderLayout());
-		pHistorico.setBackground(new Color(0xdd083d));
+		pHistorico.setBackground(Cores.VERMELHO_CLARO);
 		bordaMesa(pGrid, pHistorico);
 		
 		add(pGrid);
@@ -78,51 +78,51 @@ public class TelaPainelAdmin extends JFrame {
 
 	private void bordaMesa(JPanel grid, JPanel painelDoBotao) {
 		JPanel pBordaEscura = new JPanel(new BorderLayout());
-		pBordaEscura.setBackground(new Color(0x4A231A));
+		pBordaEscura.setBackground(Cores.MARROM_ESCURO);
 		
 		JPanel pBordaClara = new JPanel(new BorderLayout());
-		pBordaClara.setBackground(new Color(0x703A2E));
+		pBordaClara.setBackground(Cores.MARROM_CLARO);
 		pBordaEscura.add(pBordaClara, BorderLayout.CENTER);
 		
 		JLabel a = new JLabel("a");
-		a.setBackground(new Color(0x4A231A));
+		a.setBackground(Cores.MARROM_ESCURO);
 		a.setPreferredSize(new Dimension(5, 5));
 		pBordaEscura.add(a, BorderLayout.NORTH);
 		
 		JLabel b = new JLabel("b");
-		b.setBackground(new Color(0x4A231A));
+		b.setBackground(Cores.MARROM_ESCURO);
 		b.setPreferredSize(new Dimension(5, 5));
 		pBordaEscura.add(b, BorderLayout.SOUTH);
 		
 		JLabel c = new JLabel("c");
-		c.setBackground(new Color(0x4A231A));
+		c.setBackground(Cores.MARROM_ESCURO);
 		c.setPreferredSize(new Dimension(5, 5));
 		pBordaEscura.add(c, BorderLayout.EAST);
 		
 		JLabel d = new JLabel("d");
-		d.setBackground(new Color(0x4A231A));
+		d.setBackground(Cores.MARROM_ESCURO);
 		d.setPreferredSize(new Dimension(5, 5));
 		pBordaEscura.add(d, BorderLayout.WEST);
 
 		pBordaClara.add(painelDoBotao, BorderLayout.CENTER);
 		
 		JLabel aa = new JLabel("a");
-		aa.setBackground(new Color(0x703A2E));
+		aa.setBackground(Cores.MARROM_CLARO);
 		aa.setPreferredSize(new Dimension(5, 5));
 		pBordaClara.add(aa, BorderLayout.NORTH);
 		
 		JLabel bb = new JLabel("b");
-		bb.setBackground(new Color(0x703A2E));
+		bb.setBackground(Cores.MARROM_CLARO);
 		bb.setPreferredSize(new Dimension(5, 5));
 		pBordaClara.add(bb, BorderLayout.SOUTH);
 		
 		JLabel cc = new JLabel("c");
-		cc.setBackground(new Color(0x703A2E));
+		cc.setBackground(Cores.MARROM_CLARO);
 		cc.setPreferredSize(new Dimension(5, 5));
 		pBordaClara.add(cc, BorderLayout.EAST);
 		
 		JLabel dd = new JLabel("d");
-		dd.setBackground(new Color(0x703A2E));
+		dd.setBackground(Cores.MARROM_CLARO);
 		dd.setPreferredSize(new Dimension(5, 5));
 		pBordaClara.add(dd, BorderLayout.WEST);
 		
@@ -132,7 +132,7 @@ public class TelaPainelAdmin extends JFrame {
 	protected void labels() {
 		int tamanhoFonteTitulo = 18;
 		int tamanhoFonte = 14;
-		Color corTexto = new Color(0x62041a);
+		Color corTexto = Cores.VINHO_ESCURO;
 		
 		//titulos
 		JLabel lblTituloGerenciador = new JLabel("Gerenciador de Jogadores");
@@ -183,8 +183,8 @@ public class TelaPainelAdmin extends JFrame {
 		
 		JButton botaoGerenciador = new JButton("Gerenciar Jogadores");
 		botaoGerenciador.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		botaoGerenciador.setBackground(new Color(0xFFD54F));
-		botaoGerenciador.setForeground(new Color(0x33220D));
+		botaoGerenciador.setBackground(Cores.DOURADO);
+		botaoGerenciador.setForeground(Cores.MARROM_ESCURO);
 		botaoGerenciador.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				new TelaGerenciadorJogadoresAdmin().setVisible(true);
@@ -194,8 +194,8 @@ public class TelaPainelAdmin extends JFrame {
 		
 		JButton botaoRank = new JButton("Ranking");
 		botaoRank.setFont(new Font("Henny Penny", Font.PLAIN, 12));
-		botaoRank.setBackground(new Color(0xFFD54F));
-		botaoRank.setForeground(new Color(0x33220D));
+		botaoRank.setBackground(Cores.DOURADO);
+		botaoRank.setForeground(Cores.MARROM_ESCURO);
 		botaoRank.addActionListener(new ActionListener() {
 		public void actionPerformed(ActionEvent e) {
 			new TelaRank(true).setVisible(true);;
@@ -206,8 +206,8 @@ public class TelaPainelAdmin extends JFrame {
 		
 		JButton botaoHistorico = new JButton("Histórico de Partidas");
 		botaoHistorico.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		botaoHistorico.setBackground(new Color(0xFFD54F));
-		botaoHistorico.setForeground(new Color(0x33220D));
+		botaoHistorico.setBackground(Cores.DOURADO);
+		botaoHistorico.setForeground(Cores.MARROM_ESCURO);
 		botaoHistorico.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
@@ -219,8 +219,8 @@ public class TelaPainelAdmin extends JFrame {
 		
 		JButton botaoAvisos = new JButton("Enviar Aviso");
 		botaoAvisos.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));
-		botaoAvisos.setBackground(new Color(0xFFD54F));
-		botaoAvisos.setForeground(new Color(0x33220D));
+		botaoAvisos.setBackground(Cores.DOURADO);
+		botaoAvisos.setForeground(Cores.MARROM_ESCURO);
 		botaoAvisos.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				new TelaAvisosAdmin().setVisible(true);
@@ -233,7 +233,7 @@ public class TelaPainelAdmin extends JFrame {
 
 	private void southPanelBotao(JPanel painelBase, JButton botao) {
 		JPanel p = new JPanel(new FlowLayout(FlowLayout.CENTER));
-		p.setBackground(new Color(0xdd083d));
+		p.setBackground(Cores.VERMELHO_CLARO);
 		p.add(botao);
 		painelBase.add(p, BorderLayout.SOUTH);
 	}
@@ -241,12 +241,12 @@ public class TelaPainelAdmin extends JFrame {
 	protected void titulo(int xTitulo, int yTitulo) {
 		pAssistente = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		pAssistente.setBounds(0, yTitulo, wJanela, hTitulo + 12);
-		pAssistente.setBackground(new Color(0x234332));
+		pAssistente.setBackground(Cores.VERDE_ESCURO);
 //		pAssistente.setBackground(Color.red);
 		
 		pTitulo = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 0));
 		pTitulo.setPreferredSize(new Dimension(wTitulo, hTitulo));
-		pTitulo.setBackground(new Color(0xffc300));
+		pTitulo.setBackground(Cores.DOURADO_BANNER);
 		pTitulo.setOpaque(true);
 		
 		Font fonte = new Font("Henny Penny", Font.BOLD, 46);
@@ -254,11 +254,11 @@ public class TelaPainelAdmin extends JFrame {
 		JLabel black = new JLabel("Black");
 		black.setFont(fonte);
 		black.setVerticalAlignment(JLabel.CENTER);
-		black.setForeground(new Color(0x33220D));
+		black.setForeground(Cores.MARROM_ESCURO);
 		
 		JLabel jack = new JLabel("Jack");
 		jack.setFont(fonte);
-		jack.setForeground(new Color(0xB5133A));
+		jack.setForeground(Cores.VERMELHO_ESCURO);
 		pTitulo.add(black);
 		pTitulo.add(jack);
 		pAssistente.add(pTitulo);
@@ -277,7 +277,7 @@ public class TelaPainelAdmin extends JFrame {
 		if (url != null) {
 		    setIconImage(new ImageIcon(url).getImage());
 		}
-		getContentPane().setBackground(new Color(0x234332));
+		getContentPane().setBackground(Cores.VERDE_ESCURO);
 	}
 
 	public static void main(String[] args) {

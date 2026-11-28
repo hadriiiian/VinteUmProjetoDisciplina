@@ -2,7 +2,6 @@ package gui;
 
 import java.awt.FlowLayout;
 import javax.swing.JPanel;
-import java.awt.Color;
 import java.awt.Dimension;
 import javax.swing.JLabel;
 import java.awt.Font;
@@ -18,10 +17,10 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 	protected void labels() {
 		pTexto = new JPanel(new FlowLayout(FlowLayout.CENTER));
 		pTexto.setBounds(0, 230, 700, 40);
-		pTexto.setBackground(new Color(0x35644C));
+		pTexto.setBackground(Cores.VERDE);
 		JLabel texto = new JLabel("Sente-se à mesa e tente chegar nos 21!");
 		texto.setFont(new Font("Henny Penny", Font.PLAIN, 18));
-		texto.setForeground(new Color(0xFFD54F));
+		texto.setForeground(Cores.DOURADO);
 		pTexto.add(texto);
 		add(pTexto);
 	}
@@ -30,16 +29,16 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 		JButton cadastrar = new JButton("Cadastrar");
 		cadastrar.setFont(new Font("Henny Penny", Font.PLAIN, 18));
 		cadastrar.setPreferredSize(new Dimension(120, 50));
-		cadastrar.setBackground(new Color(0xFFD54F));
+		cadastrar.setBackground(Cores.DOURADO);
 		cadastrar.setOpaque(true);
 		cadastrar.addActionListener(new CadastrarListener());
 		pRodape.add(cadastrar);
 		
 		JButton login = new JButton("Login");
 		login.setFont(new Font("Henny Penny", Font.PLAIN, 20));
-		login.setForeground(new Color(0xB5133A));
+		login.setForeground(Cores.VERMELHO_ESCURO);
 		login.setPreferredSize(new Dimension(110, 50));
-		login.setBackground(new Color(0xFFD54F));
+		login.setBackground(Cores.DOURADO);
 		login.setOpaque(true);
 		login.addActionListener(new LoginListener());
 		pRodape.add(login);
