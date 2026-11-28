@@ -110,6 +110,12 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		botaoUsuario.setFont(new Font("Henny Penny", Font.PLAIN, 20));
 		botaoUsuario.setForeground(new Color(0xFFD54F));
 		botaoUsuario.setBackground(new Color(0x502E1D));
+		botaoUsuario.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				dispose();
+				new TelaPerfil(usuario).setVisible(true);
+			}
+		});
 		pUsuario.add(botaoUsuario);
 		pRodape.add(pUsuario, BorderLayout.WEST);
 	}
