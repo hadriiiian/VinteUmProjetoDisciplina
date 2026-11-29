@@ -6,8 +6,11 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.net.URL;
 
 import javax.swing.BorderFactory;
@@ -17,6 +20,9 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+
+import logica.Sessao;
+import modelo.Usuario;
 
 public class TelaPainelAdmin extends JFrame {
 	private static final long serialVersionUID = 1L;
@@ -36,8 +42,14 @@ public class TelaPainelAdmin extends JFrame {
 	protected JPanel pAvisos;
 	protected JPanel pHistorico;
 
-	
+	private final Usuario usuario;
+
 	public TelaPainelAdmin() {
+		this(Sessao.getUsuario());
+	}
+
+	public TelaPainelAdmin(Usuario usuario) {
+		this.usuario = usuario;
 		desenhar();
 		titulo(150, 10);
 		paineis();
@@ -236,6 +248,22 @@ public class TelaPainelAdmin extends JFrame {
 		});
 //		botaoAvisos
 		southPanelBotao(pAvisos, botaoAvisos);
+
+		if (usuario != null) {
+			JButton botaoVoltar = new JButton("Voltar");
+			botaoVoltar.setFont(new Font("Henny Penny", Font.PLAIN, 16));
+			botaoVoltar.setForeground(Cores.MARROM_ESCURO);
+			botaoVoltar.setBackground(Cores.DOURADO_BANNER);
+			botaoVoltar.setFocusPainted(false);
+			botaoVoltar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+			botaoVoltar.setBounds(20, 20, 96, 36);
+			botaoVoltar.addActionListener(e -> {
+				dispose();
+				new TelaPrincipalLogada(usuario);
+			});
+			add(botaoVoltar);
+			setComponentZOrder(botaoVoltar, 0);
+		}
 		
 	}
 
@@ -279,16 +307,22 @@ public class TelaPainelAdmin extends JFrame {
 		setResizable(false);
 		setLayout(null);
 		setLocationRelativeTo(null);
-		setDefaultCloseOperation(EXIT_ON_CLOSE);
+		if (usuario != null) {
+			setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+			addWindowListener(new WindowAdapter() {
+				@Override
+				public void windowClosing(WindowEvent e) {
+					new TelaPrincipalLogada(usuario);
+				}
+			});
+		} else {
+			setDefaultCloseOperation(EXIT_ON_CLOSE);
+		}
 		setTitle("Painel do Admin");
 		URL url = getClass().getResource("/icone_vinteum_transparente.png");
 		if (url != null) {
 		    setIconImage(new ImageIcon(url).getImage());
 		}
 		getContentPane().setBackground(Cores.VERDE_ESCURO);
-	}
-
-	public static void main(String[] args) {
-		new TelaPainelAdmin() {};
 	}
 }

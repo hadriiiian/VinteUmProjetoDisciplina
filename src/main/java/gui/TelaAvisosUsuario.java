@@ -220,8 +220,4 @@ public class TelaAvisosUsuario extends JFrame {
 		Integer destino = aviso.getIdJogadorDestino();
 		return destino != null && destino == idUsuario;
 	}
-	
-	public static void main(String[] args) {
-		new TelaAvisosUsuario(null);
-	}
 }

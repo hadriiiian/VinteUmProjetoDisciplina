@@ -102,8 +102,4 @@ public class TelaAlterarSenha extends TelaMesa {
 			telaPerfil.setVisible(true);
 		}
 	}
-	
-	public static void main(String[] args) {
-		new TelaAlterarSenha(null, null, null).setVisible(true);
-	}
 }

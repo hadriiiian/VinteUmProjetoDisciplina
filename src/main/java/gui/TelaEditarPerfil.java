@@ -112,8 +112,4 @@ public class TelaEditarPerfil extends TelaMesa {
 			telaPerfil.setVisible(true);
 		}
 	}
-	
-	public static void main(String[] args) {
-		new TelaEditarPerfil(null, null, null).setVisible(true);
-	}
 }

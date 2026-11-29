@@ -319,7 +319,4 @@ public class TelaAvisosAdmin extends JFrame{
 					);
 		}
 	}
-	public static void main(String[] args) {
-		new TelaAvisosAdmin().setVisible(true);
-	}
 }

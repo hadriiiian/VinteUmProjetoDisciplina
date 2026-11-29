@@ -439,8 +439,4 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
             }
         }
     }
-
-    public static void main(String[] args) {
-        new TelaSalaMultiplayer(null);
-    }
 }

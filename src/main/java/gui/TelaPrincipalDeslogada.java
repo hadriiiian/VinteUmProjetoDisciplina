@@ -31,7 +31,7 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 		cadastrar.setPreferredSize(new Dimension(120, 50));
 		cadastrar.setBackground(Cores.DOURADO);
 		cadastrar.setOpaque(true);
-		cadastrar.addActionListener(new CadastrarListener());
+		cadastrar.addActionListener(new CadastrarListener(this));
 		pRodape.add(cadastrar);
 		
 		JButton login = new JButton("Login");
@@ -40,7 +40,7 @@ public class TelaPrincipalDeslogada extends TelaPrincipal {
 		login.setPreferredSize(new Dimension(110, 50));
 		login.setBackground(Cores.DOURADO);
 		login.setOpaque(true);
-		login.addActionListener(new LoginListener());
+		login.addActionListener(new LoginListener(this));
 		pRodape.add(login);
 	}
 }

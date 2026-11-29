@@ -269,8 +269,4 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 			painelJogo.add(carta);
 		}
 	}
-
-	public static void main(String[] args) {
-		new TelaJogo1v1v1v1();
-	}
 }

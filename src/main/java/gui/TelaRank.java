@@ -163,8 +163,4 @@ public class TelaRank extends TelaTabela{
 		});
 		getPainelBotoes().add(btnAtualizar);
 	}
-	
-	public static void main(String[] args) {
-		new TelaRank(true).setVisible(true);;
-	}
 }

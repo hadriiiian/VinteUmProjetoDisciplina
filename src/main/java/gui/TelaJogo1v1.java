@@ -266,8 +266,4 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 		painelJogo.revalidate();
 		painelJogo.repaint();
 	}
-
-	public static void main(String[] args) {
-		new TelaJogo1v1();
-	}
 }

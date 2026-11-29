@@ -164,9 +164,4 @@ public class TelaPerfil extends TelaMesa {
 	protected void aoFecharJanela() {
 		new TelaPrincipalLogada(usuario);
 	}
-	
-	public static void main(String[] args) {
-		Usuario u = new Usuario(1, "João Silva", "joao.silva@email.com", 12, 8, 5, 250, "15/03/2025", "hash_senha_teste");
-		new TelaPerfil(u).setVisible(true);
-	}
 }

@@ -303,13 +303,5 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabela{
 			JOptionPane.showMessageDialog(this, "Erro ao carregar usuários: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
 		}
 	}
-	
-	public static void main(String[] args) {
-		SwingUtilities.invokeLater(() -> {
-			TelaGerenciadorJogadoresAdmin admin = new TelaGerenciadorJogadoresAdmin();
-			admin.setVisible(true);
-		});
-	
-}
 
 }

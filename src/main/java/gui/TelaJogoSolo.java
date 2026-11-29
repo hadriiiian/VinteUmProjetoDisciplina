@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 
 import dados.Persistencia;
 import logica.JogoSolo;
+import logica.Sessao;
 import modelo.Carta;
 import modelo.Central;
 import modelo.Partida;
@@ -40,6 +41,12 @@ public class TelaJogoSolo extends TelaJogoSimples {
 		this.dificuldade = dificuldade;
 		this.usuarioLogado = usuarioLogado;
 		this.valorAposta = Math.max(0, valorAposta);
+		if (usuarioLogado != null) {
+			configurarModoRede(() -> {
+				dispose();
+				new TelaDificuldadesJogoSolo(this.usuarioLogado);
+			});
+		}
 		game.iniciar();
 		atualizarMesa(false);
 		setVisible(true);
@@ -142,6 +149,9 @@ public class TelaJogoSolo extends TelaJogoSimples {
 		central.adicionarPartida(partida);
 		if (persistencia.salvarCentral(central)) {
 			this.usuarioLogado = jogador;
+			if (Sessao.estaLogado()) {
+				Sessao.entrar(jogador);
+			}
 		}
 	}
 
@@ -177,9 +187,5 @@ public class TelaJogoSolo extends TelaJogoSimples {
 
 		painelJogo.revalidate();
 		painelJogo.repaint();
-	}
-
-	public static void main(String[] args) {
-		new TelaJogoSolo(1, null);
 	}
 }

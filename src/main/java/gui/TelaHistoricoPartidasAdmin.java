@@ -339,8 +339,4 @@ public class TelaHistoricoPartidasAdmin extends TelaTabela {
 		}
 		return String.join(" | ", partes);
 	}
-
-	public static void main(String[] args) {
-		new TelaHistoricoPartidasAdmin().setVisible(true);
-	}
 }

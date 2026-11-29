@@ -147,8 +147,4 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 			}
 		});
 	}
-	
-	public static void main(String[] args) {
-		new TelaDificuldadesJogoSolo(null);
-	}
 }

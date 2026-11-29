@@ -11,9 +11,9 @@ import java.awt.event.ComponentEvent;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import logica.Sessao;
 import modelo.Usuario;
 
 public class TelaPrincipalLogada extends TelaPrincipal {
@@ -69,6 +69,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		buscar.setBounds((wJanela - 230) / 2, 345, 230, 44);
 		buscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				dispose();
 				new TelaBuscarJogadores(usuario).setVisible(true);
 			}
 		});
@@ -126,6 +127,35 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		pUsuario.add(botaoUsuario);
 		pRodape.add(pUsuario, BorderLayout.WEST);
 		
+		JButton sair = new JButton("Sair");
+		sair.setFont(new Font("Henny Penny", Font.PLAIN, 16));
+		sair.setForeground(Cores.MARROM_ESCURO);
+		sair.setBackground(Cores.DOURADO);
+		sair.setFocusPainted(false);
+		sair.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		sair.setBounds(20, 20, 96, 36);
+		sair.addActionListener(e -> {
+			Sessao.sair();
+			dispose();
+			new TelaPrincipalDeslogada();
+		});
+		add(sair);
+
+		if (usuario != null && usuario.isAdmin()) {
+			JButton btnAdmin = new JButton("Painel Admin");
+			btnAdmin.setFont(new Font("Henny Penny", Font.PLAIN, 15));
+			btnAdmin.setForeground(Cores.MARROM_ESCURO);
+			btnAdmin.setBackground(Cores.DOURADO);
+			btnAdmin.setFocusPainted(false);
+			btnAdmin.setCursor(new Cursor(Cursor.HAND_CURSOR));
+			btnAdmin.setBounds(wJanela - 160, 20, 140, 36);
+			btnAdmin.addActionListener(e -> {
+				dispose();
+				new TelaPainelAdmin(usuario);
+			});
+			add(btnAdmin);
+		}
+
 		addComponentListener(new ComponentAdapter() {
 			public void componentResized(ComponentEvent e) {
 				int w = getContentPane().getWidth();
@@ -134,10 +164,6 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 				ranking.setLocation((w - 230) / 2, 402);
 			}
 		});
-	}
-	public static void main(String[] args) {
-		Usuario u = new Usuario(1, "João Silva", "joao.silva@email.com", 12, 8, 5, 250, "15/03/2025", "hash_senha_teste");
-		new TelaPrincipalLogada(u);
 	}
 	
 }
