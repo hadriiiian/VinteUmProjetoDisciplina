@@ -55,6 +55,7 @@ public class AdminController {
 		t.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 		t.getTableHeader().setFont(new Font("Henny Penny", Font.PLAIN, 14));
 
+		/*
 		// tirar linhas brancas do look and feel
 		TableCellRenderer base = t.getTableHeader().getDefaultRenderer();
 		t.getTableHeader().setDefaultRenderer((table, value, isSelected, hasFocus, row, col) -> {
@@ -63,15 +64,18 @@ public class AdminController {
 			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Cores.VINHO_ESCURO));
 			return c;
 		});
+		*/
 		
 		JScrollPane s = new JScrollPane(t);
 		s.getViewport().setBackground(Cores.VERMELHO_CLARO); //cor do rolador
 		s.setBackground(Cores.VERMELHO_ESCURO); // cor do fundo do scroll pane em si
+		/*
 		s.setBorder(BorderFactory.createEmptyBorder()); // tira a borda branca do look and feel
 		// seta a nova cor do canto do look and feel
 		JPanel canto = new JPanel();
 		canto.setBackground(Cores.VERMELHO_TABELA);
 		s.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
+		*/
 		
 		carregarTabelaSolo();
 		
@@ -122,6 +126,7 @@ public class AdminController {
 		t.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 		t.getTableHeader().setFont(new Font("Henny Penny", Font.PLAIN, 14));
 
+		/*
 		// tirar linhas brancas do look and feel
 		TableCellRenderer base = t.getTableHeader().getDefaultRenderer();
 		t.getTableHeader().setDefaultRenderer((table, value, isSelected, hasFocus, row, col) -> {
@@ -130,15 +135,18 @@ public class AdminController {
 			c.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Cores.VINHO_ESCURO));
 			return c;
 		});
+		*/
 		
 		JScrollPane s = new JScrollPane(t);
 		s.getViewport().setBackground(Cores.VERMELHO_CLARO); //cor do rolador
 		s.setBackground(Cores.VERMELHO_ESCURO); // cor do fundo do scroll pane em si
+		/*
 		s.setBorder(BorderFactory.createEmptyBorder()); // tira a borda branca do look and feel
 		// seta a nova cor do canto do look and feel
 		JPanel canto = new JPanel();
 		canto.setBackground(Cores.VERMELHO_TABELA);
 		s.setCorner(JScrollPane.UPPER_RIGHT_CORNER, canto);
+		*/
 		
 		carregarTabelaMultiplayer();
 		

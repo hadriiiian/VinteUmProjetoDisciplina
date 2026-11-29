@@ -36,6 +36,7 @@ public class TelaRank extends TelaTabela{
 			setTitle("Ranking");
 	}
 	
+	/*
 	private void coresJOptionPane() {
 		// fundo do joptionpane 
 		UIManager.put("OptionPane.background", Cores.VERMELHO_TABELA);
@@ -49,6 +50,7 @@ public class TelaRank extends TelaTabela{
 		UIManager.put("Button.foreground", Cores.MARROM_ESCURO);
 		UIManager.put("Button.focus", Cores.TRANSPARENTE);
 	}
+	*/
 	
 	protected void tabela() {
 		pTabela = new JPanel(new BorderLayout());
@@ -62,6 +64,7 @@ public class TelaRank extends TelaTabela{
 	    abas.setFont(new Font("Henny Penny", Font.PLAIN, 12));
 	    abas.addTab("Rank Solo", tabelaSolo());
 	    abas.addTab("Rank Multiplayer", tabelaMultiplayer());
+	    /*
 	    //pintar as abas pra nao ficar feio
 	    abas.setUI(new BasicTabbedPaneUI() {
 	        protected void installDefaults() {
@@ -87,10 +90,11 @@ public class TelaRank extends TelaTabela{
 	        
 	        protected void paintFocusIndicator(Graphics g, int tabPlacement, Rectangle[] rects, int tabIndex, Rectangle iconRect, Rectangle textRect, boolean isSelected) {}
 	    });
+	    */
 	    pTabela.add(abas, BorderLayout.CENTER);
 	    
 	    botoes();
-	    coresJOptionPane();
+	    // coresJOptionPane();
 	}
 	
  	protected JPanel tabelaSolo() {
