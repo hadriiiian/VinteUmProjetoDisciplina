@@ -9,8 +9,6 @@ import java.awt.GridLayout;
 import java.awt.Cursor;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.net.URL;
 
 import javax.swing.BorderFactory;
@@ -250,19 +248,20 @@ public class TelaPainelAdmin extends JFrame {
 		southPanelBotao(pAvisos, botaoAvisos);
 
 		if (usuario != null) {
-			JButton botaoVoltar = new JButton("Voltar");
-			botaoVoltar.setFont(new Font("Henny Penny", Font.PLAIN, 16));
-			botaoVoltar.setForeground(Cores.MARROM_ESCURO);
-			botaoVoltar.setBackground(Cores.DOURADO_BANNER);
-			botaoVoltar.setFocusPainted(false);
-			botaoVoltar.setCursor(new Cursor(Cursor.HAND_CURSOR));
-			botaoVoltar.setBounds(20, 20, 96, 36);
-			botaoVoltar.addActionListener(e -> {
+			JButton botaoSair = new JButton("Sair");
+			botaoSair.setFont(new Font("Henny Penny", Font.PLAIN, 16));
+			botaoSair.setForeground(Cores.MARROM_ESCURO);
+			botaoSair.setBackground(Cores.DOURADO_BANNER);
+			botaoSair.setFocusPainted(false);
+			botaoSair.setCursor(new Cursor(Cursor.HAND_CURSOR));
+			botaoSair.setBounds(20, 20, 96, 36);
+			botaoSair.addActionListener(e -> {
+				Sessao.sair();
 				dispose();
-				new TelaPrincipalLogada(usuario);
+				new TelaPrincipalDeslogada();
 			});
-			add(botaoVoltar);
-			setComponentZOrder(botaoVoltar, 0);
+			add(botaoSair);
+			getContentPane().setComponentZOrder(botaoSair, 0);
 		}
 		
 	}
@@ -307,17 +306,7 @@ public class TelaPainelAdmin extends JFrame {
 		setResizable(false);
 		setLayout(null);
 		setLocationRelativeTo(null);
-		if (usuario != null) {
-			setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-			addWindowListener(new WindowAdapter() {
-				@Override
-				public void windowClosing(WindowEvent e) {
-					new TelaPrincipalLogada(usuario);
-				}
-			});
-		} else {
-			setDefaultCloseOperation(EXIT_ON_CLOSE);
-		}
+		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		setTitle("Painel do Admin");
 		URL url = getClass().getResource("/icone_vinteum_transparente.png");
 		if (url != null) {

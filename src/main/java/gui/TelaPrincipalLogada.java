@@ -141,21 +141,6 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		});
 		add(sair);
 
-		if (usuario != null && usuario.isAdmin()) {
-			JButton btnAdmin = new JButton("Painel Admin");
-			btnAdmin.setFont(new Font("Henny Penny", Font.PLAIN, 15));
-			btnAdmin.setForeground(Cores.MARROM_ESCURO);
-			btnAdmin.setBackground(Cores.DOURADO);
-			btnAdmin.setFocusPainted(false);
-			btnAdmin.setCursor(new Cursor(Cursor.HAND_CURSOR));
-			btnAdmin.setBounds(wJanela - 160, 20, 140, 36);
-			btnAdmin.addActionListener(e -> {
-				dispose();
-				new TelaPainelAdmin(usuario);
-			});
-			add(btnAdmin);
-		}
-
 		addComponentListener(new ComponentAdapter() {
 			public void componentResized(ComponentEvent e) {
 				int w = getContentPane().getWidth();

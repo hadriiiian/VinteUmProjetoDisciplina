@@ -39,7 +39,11 @@ public class TelaLogin extends TelaPadrao {
 			if (origem != null) {
 				origem.dispose();
 			}
-			new TelaPrincipalLogada(u);
+			if (u.isAdmin()) {
+				new TelaPainelAdmin(u);
+			} else {
+				new TelaPrincipalLogada(u);
+			}
 		});
 	}
 
