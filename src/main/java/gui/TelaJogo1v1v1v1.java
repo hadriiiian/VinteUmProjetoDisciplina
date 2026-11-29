@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 
 import dados.Persistencia;
 import logica.JogoMultiplayer;
@@ -17,6 +16,10 @@ import modelo.Central;
 import modelo.PartidaMultiplayer;
 import modelo.Resultado;
 import modelo.Usuario;
+import rede.ClienteRede;
+import rede.EstadoMesa;
+import rede.EstadoMesa.JogadorEstado;
+import rede.Servidor;
 
 public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 
@@ -28,8 +31,10 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 	private List<Usuario> jogadoresSala;
 	private int valorAposta;
 
+	private ControladorJogoRede controladorRede;
+
 	public TelaJogo1v1v1v1() {
-		this(null, 0);
+		this((List<Usuario>) null, 0);
 	}
 
 	public TelaJogo1v1v1v1(List<Usuario> jogadoresSala, int valorAposta) {
@@ -45,6 +50,18 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 		setVisible(true);
 	}
 
+	public TelaJogo1v1v1v1(ClienteRede clienteRede, Servidor servidorHost, Usuario usuario, EstadoMesa estadoInicial) {
+		super("Partida 4 Jogadores", 897, 678, 737, 590, 72, 0, 590, 100);
+		adicionarImagemFundo("/tela1v1v1v1.png", 13, -59, 855, 708, true);
+		this.controladorRede = new ControladorJogoRede(
+				this, clienteRede, servidorHost, usuario, estadoInicial,
+				botaoPuxar, botaoFicar, botaoRevanche, painelBotoes, resultado,
+				this::atualizarMesaRede
+		);
+		configurarModoRede(() -> controladorRede.sairParaMenu());
+		setVisible(true);
+	}
+
 	@Override
 	protected Color corFundo() {
 		return Cores.VERDE_ESCURO;
@@ -57,17 +74,48 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 
 	@Override
 	protected void aoClicarPuxar() {
-		JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+		if (controladorRede != null) {
+			controladorRede.puxar();
+			return;
+		}
+		if (!game.isFim() && game.getVez() == 0) {
+			game.compra(0);
+			atualizarMesa(game.isFim());
+			if (game.isFim()) {
+				encerrarPartidaMultiplayer();
+			}
+		}
 	}
 
 	@Override
 	protected void aoClicarFicar() {
-		JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+		if (controladorRede != null) {
+			controladorRede.ficar();
+			return;
+		}
+		if (!game.isFim() && game.getVez() == 0) {
+			game.ficar(0);
+			atualizarMesa(game.isFim());
+			if (game.isFim()) {
+				encerrarPartidaMultiplayer();
+			}
+		}
 	}
 
 	@Override
 	protected void aoClicarRevanche() {
-		JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+		if (controladorRede != null) {
+			controladorRede.revanche();
+			return;
+		}
+		game = new JogoMultiplayer(4);
+		game.iniciar();
+		resultado.setText("");
+		desbloquearBotoes();
+		atualizarMesa(false);
+		if (game.isFim()) {
+			encerrarPartidaMultiplayer();
+		}
 	}
 
 	private void encerrarPartidaMultiplayer() {
@@ -75,11 +123,11 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 			return;
 		}
 
-		botaoPuxar.setEnabled(false);
-		botaoFicar.setEnabled(false);
+		bloquearBotoes();
 		botaoRevanche.setEnabled(true);
 
 		resultado.setText(game.resultado(0));
+		atualizarMesa(true);
 
 		if (jogadoresSala == null || jogadoresSala.isEmpty()) {
 			return;
@@ -137,53 +185,89 @@ public class TelaJogo1v1v1v1 extends TelaJogoGrande {
 		this.jogadoresSala = participantesAtualizados;
 	}
 
-	private void atualizarMesa(boolean revelar) {
+	private void atualizarMesaRede() {
+		if (controladorRede == null || controladorRede.getEstadoAtual() == null) return;
+		EstadoMesa estado = controladorRede.getEstadoAtual();
+		int meuIdx = estado.getMeuIndice();
+		boolean revelar = estado.isFim();
+
 		painelJogo.removeAll();
 		painelJogo.add(resultado);
-
 		desenharMonte(313, 205);
 
-		for (int jogador = 0; jogador < game.getQtdJogadores(); jogador++) {
-			Carta[] deck = game.getMao(jogador).getBaralho();
-			int qtd = game.getMao(jogador).getQtdCartas();
+		for (int posVisual = 0; posVisual < 4; posVisual++) {
+			int idxReal = (meuIdx + posVisual) % 4;
+			JogadorEstado j = estado.getJogadores().get(idxReal);
+			desenharMaoPosicao(j.getCartas(), posVisual, revelar);
+		}
 
-			for (int i = qtd - 1; i >= 0; i--) {
-				String way = VERSO;
-				if (i > 0 || revelar) {
-					way = deck[i].getDiretorio();
-				}
+		painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+				controladorRede.textoJogador(meuIdx, true), 168, 568, 400, 22, 13, Cores.DOURADO));
+		painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+				controladorRede.textoJogador((meuIdx + 1) % 4, false), 8, 158, 194, 24, 13, Cores.DOURADO));
+		painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+				controladorRede.textoJogador((meuIdx + 2) % 4, false), 168, 176, 400, 24, 13, Cores.DOURADO));
+		painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+				controladorRede.textoJogador((meuIdx + 3) % 4, false), 535, 158, 194, 24, 13, Cores.DOURADO));
 
-				int inicio = (737 - (110 + (qtd - 1) * 120)) / 2;
-				int inicioLateral = 305 - (110 + (qtd - 1) * 120) / 2;
-				JLabel carta;
-
-				if (jogador == 0) {
-					carta = criarLabelCarta(way);
-					carta.setBounds(inicio + i * 120, 416, 110, 154);
-
-					if (i == 0 && !revelar) {
-						carta.setToolTipText("Sua carta virada: " + deck[0].toString());
-					}
-				} else if (jogador == 1) {
-					carta = criarLabelCartaGirada(way, true);
-					carta.setBounds(28, inicioLateral + i * 120, 154, 110);
-				} else if (jogador == 2) {
-					carta = criarLabelCarta(way);
-					carta.setBounds(inicio + i * 120, 20, 110, 154);
-				} else {
-					carta = criarLabelCartaGirada(way, false);
-					carta.setBounds(555, inicioLateral + i * 120, 154, 110);
-				}
-				painelJogo.add(carta);
-			}
+		if (!revelar) {
+			painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+					controladorRede.textoStatusTurno(), 0, 376, 737, 26, 15, Cores.CREME));
 		}
 
 		painelJogo.revalidate();
 		painelJogo.repaint();
 	}
 
-	private void atualizarMesa() {
-		atualizarMesa(false);
+	private void atualizarMesa(boolean revelar) {
+		painelJogo.removeAll();
+		painelJogo.add(resultado);
+		desenharMonte(313, 205);
+
+		for (int jogador = 0; jogador < game.getQtdJogadores(); jogador++) {
+			List<Carta> cartas = new ArrayList<>();
+			for (int i = 0; i < game.getMao(jogador).getQtdCartas(); i++) {
+				cartas.add(game.getMao(jogador).getCarta(i));
+			}
+			desenharMaoPosicao(cartas, jogador, revelar);
+		}
+
+		painelJogo.revalidate();
+		painelJogo.repaint();
+	}
+
+	private void desenharMaoPosicao(List<Carta> cartas, int posVisual, boolean revelar) {
+		int qtd = cartas.size();
+		if (qtd == 0) return;
+
+		int step = (qtd <= 3) ? 120 : Math.max(55, 360 / qtd);
+		int inicio = (737 - (110 + (qtd - 1) * step)) / 2;
+		int inicioLateral = 305 - (110 + (qtd - 1) * step) / 2;
+
+		for (int i = qtd - 1; i >= 0; i--) {
+			Carta c = cartas.get(i);
+			boolean virada = (i == 0 && !revelar) || c == null;
+			String way = virada ? VERSO : c.getDiretorio();
+			JLabel carta;
+
+			if (posVisual == 0) {
+				carta = criarLabelCarta(way);
+				carta.setBounds(inicio + i * step, 416, 110, 154);
+				if (i == 0 && !revelar && c != null) {
+					carta.setToolTipText("Sua carta virada: " + c.toString());
+				}
+			} else if (posVisual == 1) {
+				carta = criarLabelCartaGirada(way, true);
+				carta.setBounds(28, inicioLateral + i * step, 154, 110);
+			} else if (posVisual == 2) {
+				carta = criarLabelCarta(way);
+				carta.setBounds(inicio + i * step, 20, 110, 154);
+			} else {
+				carta = criarLabelCartaGirada(way, false);
+				carta.setBounds(555, inicioLateral + i * step, 154, 110);
+			}
+			painelJogo.add(carta);
+		}
 	}
 
 	public static void main(String[] args) {

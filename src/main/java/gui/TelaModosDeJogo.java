@@ -11,7 +11,6 @@ import java.awt.event.ComponentEvent;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
@@ -76,7 +75,8 @@ public class TelaModosDeJogo extends TelaPrincipal {
 		multiplayer.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		multiplayer.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				dispose();
+				new TelaSalaMultiplayer(usuario);
 			}
 		});
 		pBotoes.add(multiplayer);

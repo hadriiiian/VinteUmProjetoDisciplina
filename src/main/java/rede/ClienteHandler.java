@@ -6,10 +6,8 @@ import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.net.Socket;
-import java.time.LocalDate;
 
 import modelo.Carta;
-import modelo.Central;
 import modelo.Mao;
 import modelo.Usuario;
 
@@ -50,6 +48,10 @@ public class ClienteHandler implements Runnable {
         return usuario;
     }
 
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
+    }
+
     public Mao getMao() {
         return mao;
     }
@@ -76,7 +78,6 @@ public class ClienteHandler implements Runnable {
 
     public void resetarRodada() {
         this.mao = new Mao();
-        this.aposta = 0;
         this.finalizado = false;
     }
 
@@ -84,13 +85,12 @@ public class ClienteHandler implements Runnable {
         return (usuario != null && usuario.getNome() != null) ? usuario.getNome() : "Jogador";
     }
 
+    @Override
     public void run() {
         try {
             enviar(Protocolo.INFO + "Conectado ao servidor VinteUm!");
             enviar(Protocolo.INFO + "Jogadores na mesa: "
                     + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO);
-            enviar(Protocolo.INFO + "Para comecar, informe seu nome usando: "
-                    + Protocolo.NOME + "<seu nome>");
 
             String linha;
             while ((linha = entrada.readLine()) != null) {
@@ -101,12 +101,18 @@ public class ClienteHandler implements Runnable {
 
                 if (linha.startsWith(Protocolo.NOME)) {
                     processarNome(linha);
+                } else if (linha.startsWith(Protocolo.SALDO)) {
+                    processarSaldo(linha);
                 } else if (linha.startsWith(Protocolo.APOSTAR)) {
                     processarAposta(linha);
+                } else if (linha.equals(Protocolo.INICIAR)) {
+                    servidor.processarIniciar(this);
                 } else if (linha.equals(Protocolo.PUXAR)) {
                     servidor.processarPuxar(this);
                 } else if (linha.equals(Protocolo.FICAR)) {
                     servidor.processarFicar(this);
+                } else if (linha.equals(Protocolo.REVANCHE)) {
+                    servidor.processarRevanche(this);
                 } else if (linha.startsWith(Protocolo.CHAT)) {
                     processarChat(linha);
                 } else {
@@ -127,27 +133,29 @@ public class ClienteHandler implements Runnable {
             return;
         }
 
-        Central central = servidor.getCentral();
-        Usuario existente = (central != null) ? central.buscarPorNome(nome) : null;
-
-        if (existente != null) {
-            this.usuario = existente;
-        } else {
-            String email = nome.toLowerCase() + "@email.com";
-            int novoId = (central != null) ? central.getProximoIdUsuario() : gerenciador.getQuantidade();
-            this.usuario = new Usuario(novoId, nome, email, 0, 0, 0, 1000, LocalDate.now().toString(), "");
-            if (central != null) {
-                central.adicionarUsuario(this.usuario);
-                servidor.salvarDados();
-            }
-        }
+        this.usuario = servidor.autenticarOuRegistrarJogador(nome, gerenciador.getQuantidade());
 
         gerenciador.broadcastTodos(Protocolo.INFO + nome + " sentou na mesa! ("
                 + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO + ")");
         enviar(Protocolo.INFO + "Bem-vindo, " + nome + "! Saldo: " + usuario.getFichas() + " fichas.");
-        enviar(Protocolo.INFO + "Faca sua aposta usando: " + Protocolo.APOSTAR + "<valor>");
 
-        servidor.verificarInicioRodada();
+        servidor.atualizarLobby();
+    }
+
+    private void processarSaldo(String linha) {
+        if (usuario == null) return;
+        try {
+            int saldoCliente = Integer.parseInt(linha.substring(Protocolo.SALDO.length()).trim());
+            if (saldoCliente >= 0) {
+                int atual = usuario.getFichas();
+                if (saldoCliente > atual) {
+                    usuario.adicionarFichas(saldoCliente - atual);
+                } else if (saldoCliente < atual) {
+                    usuario.removerFichas(atual - saldoCliente);
+                }
+            }
+            servidor.atualizarLobby();
+        } catch (NumberFormatException ignored) {}
     }
 
     private void processarAposta(String linha) {
@@ -175,13 +183,11 @@ public class ClienteHandler implements Runnable {
             }
 
             this.aposta = valor;
-            usuario.removerFichas(valor);
-            servidor.salvarDados();
 
-            enviar(Protocolo.INFO + "Aposta confirmada: " + valor + " fichas. Saldo restante: " + usuario.getFichas());
+            enviar(Protocolo.INFO + "Aposta confirmada: " + valor + " fichas.");
             gerenciador.broadcast(Protocolo.INFO + usuario.getNome() + " apostou " + valor + " fichas.", this);
 
-            servidor.verificarInicioRodada();
+            servidor.atualizarLobby();
 
         } catch (NumberFormatException e) {
             enviar(Protocolo.ERRO + "Formato de aposta invalido. Exemplo: APOSTAR:50");
@@ -193,18 +199,25 @@ public class ClienteHandler implements Runnable {
         gerenciador.broadcast(Protocolo.CHAT + getNomeJogador() + ": " + texto, this);
     }
 
-    private void fechar() {
-        gerenciador.remover(this);
-        String nome = getNomeJogador();
-        gerenciador.broadcastTodos(Protocolo.INFO + nome + " saiu da mesa. ("
-                + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO + ")");
-        System.out.printf("[-] %s desconectou (%s). Restam %d jogador(es)%n",
-                nome, socket.getRemoteSocketAddress(), gerenciador.getQuantidade());
-
-        servidor.tratarDesconexao(this);
-
+    public void encerrarSocket() {
         try {
-            socket.close();
+            if (!socket.isClosed()) {
+                socket.close();
+            }
         } catch (IOException ignored) {}
+    }
+
+    private void fechar() {
+        boolean estavaNaSala = gerenciador.remover(this);
+        if (estavaNaSala) {
+            String nome = getNomeJogador();
+            gerenciador.broadcastTodos(Protocolo.INFO + nome + " saiu da mesa. ("
+                    + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO + ")");
+            System.out.printf("[-] %s desconectou (%s). Restam %d jogador(es)%n",
+                    nome, socket.getRemoteSocketAddress(), gerenciador.getQuantidade());
+
+            servidor.tratarDesconexao(this);
+        }
+        encerrarSocket();
     }
 }

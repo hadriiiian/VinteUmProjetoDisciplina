@@ -1,6 +1,8 @@
 package gui;
 
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.awt.image.BufferedImage;
 import java.net.URL;
 
@@ -181,5 +183,21 @@ public abstract class TelaJogoGrande extends JFrame {
 		botaoPuxar.setEnabled(true);
 		botaoFicar.setEnabled(true);
 		botaoRevanche.setEnabled(false);
+	}
+
+	protected void configurarModoRede(Runnable aoSair) {
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				aoSair.run();
+			}
+		});
+
+		JButton botaoSair = criarBotao("Sair", 16);
+		botaoSair.addActionListener(e -> aoSair.run());
+		painelBotoes.add(botaoSair);
+		painelBotoes.revalidate();
+		painelBotoes.repaint();
 	}
 }

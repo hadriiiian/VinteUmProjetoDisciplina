@@ -14,6 +14,10 @@ import modelo.Central;
 import modelo.PartidaMultiplayer;
 import modelo.Resultado;
 import modelo.Usuario;
+import rede.ClienteRede;
+import rede.EstadoMesa;
+import rede.EstadoMesa.JogadorEstado;
+import rede.Servidor;
 
 public class TelaJogo1v1 extends TelaJogoSimples {
 
@@ -25,8 +29,10 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 	private List<Usuario> jogadoresSala;
 	private int valorAposta;
 
+	private ControladorJogoRede controladorRede;
+
 	public TelaJogo1v1() {
-		this(null, 0);
+		this((List<Usuario>) null, 0);
 	}
 
 	public TelaJogo1v1(List<Usuario> jogadoresSala, int valorAposta) {
@@ -42,8 +48,24 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 		setVisible(true);
 	}
 
+	public TelaJogo1v1(ClienteRede clienteRede, Servidor servidorHost, Usuario usuario, EstadoMesa estadoInicial) {
+		super("Partida 1v1");
+		ToolTipManager.sharedInstance().setInitialDelay(200);
+		this.controladorRede = new ControladorJogoRede(
+				this, clienteRede, servidorHost, usuario, estadoInicial,
+				botaoPuxar, botaoFicar, botaoRevanche, painelBotoes, resultado,
+				this::atualizarMesaRede
+		);
+		configurarModoRede(() -> controladorRede.sairParaMenu());
+		setVisible(true);
+	}
+
 	@Override
 	protected void aoClicarPuxar() {
+		if (controladorRede != null) {
+			controladorRede.puxar();
+			return;
+		}
 		if (!game.isFim() && game.getVez() == 0) {
 			game.compra(0);
 			atualizarMesa();
@@ -55,6 +77,10 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 
 	@Override
 	protected void aoClicarFicar() {
+		if (controladorRede != null) {
+			controladorRede.ficar();
+			return;
+		}
 		if (!game.isFim() && game.getVez() == 0) {
 			game.ficar(0);
 			atualizarMesa();
@@ -66,6 +92,10 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 
 	@Override
 	protected void aoClicarRevanche() {
+		if (controladorRede != null) {
+			controladorRede.revanche();
+			return;
+		}
 		novaPartida();
 	}
 
@@ -89,6 +119,7 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 		botaoRevanche.setEnabled(true);
 
 		resultado.setText(game.resultado(0));
+		atualizarMesa();
 
 		if (jogadoresSala == null || jogadoresSala.isEmpty()) {
 			return;
@@ -146,29 +177,83 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 		this.jogadoresSala = participantesAtualizados;
 	}
 
-	private void atualizarMesa() {
+	private void atualizarMesaRede() {
+		if (controladorRede == null || controladorRede.getEstadoAtual() == null) return;
+		EstadoMesa estado = controladorRede.getEstadoAtual();
+		int meuIdx = estado.getMeuIndice();
+		int advIdx = (meuIdx + 1) % 2;
+		boolean revelar = estado.isFim();
+
 		painelJogo.removeAll();
 		painelJogo.add(resultado);
 
+		JogadorEstado adv = estado.getJogadores().get(advIdx);
+		List<Carta> cartasAdv = adv.getCartas();
+		int stepAdv = Math.min(120, 540 / Math.max(1, cartasAdv.size()));
+		for (int i = 0; i < cartasAdv.size(); i++) {
+			Carta c = cartasAdv.get(i);
+			String caminho = (i == 0 && !revelar) || c == null ? VERSO : c.getDiretorio();
+			JLabel carta = criarLabelCarta(caminho);
+			carta.setBounds(stepAdv * i, 0, 110, 154);
+			painelJogo.add(carta);
+		}
+
+		JogadorEstado meu = estado.getJogadores().get(meuIdx);
+		List<Carta> minhasCartas = meu.getCartas();
+		int stepMeu = Math.min(120, 540 / Math.max(1, minhasCartas.size()));
+		for (int i = 0; i < minhasCartas.size(); i++) {
+			Carta c = minhasCartas.get(i);
+			if (c != null) {
+				boolean virada = (i == 0 && !revelar);
+				String caminho = virada ? VERSO : c.getDiretorio();
+				JLabel carta = criarLabelCarta(caminho);
+				carta.setBounds(i * stepMeu, 346, 110, 154);
+				if (virada) {
+					carta.setToolTipText(c + " (" + c.getValor() + " pontos)");
+				}
+				painelJogo.add(carta);
+			}
+		}
+
+		painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+				controladorRede.textoJogador(advIdx, false), 0, 160, 666, 26, 15, Cores.DOURADO));
+		painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+				controladorRede.textoStatusTurno(), 0, 188, 666, 26, 16, Cores.CREME));
+		painelJogo.add(ControladorJogoRede.criarEtiquetaMesa(
+				controladorRede.textoJogador(meuIdx, true), 0, 314, 666, 26, 15, Cores.DOURADO));
+
+		painelJogo.revalidate();
+		painelJogo.repaint();
+	}
+
+	private void atualizarMesa() {
+		painelJogo.removeAll();
+		painelJogo.add(resultado);
+		boolean revelar = game.isFim();
+
 		Carta[] deckAdv = game.getMao(1).getBaralho();
-		for (int i = 0; i < game.getMao(1).getQtdCartas(); i++) {
+		int qtdAdv = game.getMao(1).getQtdCartas();
+		int stepAdv = Math.min(120, 540 / Math.max(1, qtdAdv));
+		for (int i = 0; i < qtdAdv; i++) {
 			Carta c = deckAdv[i];
 			if (c != null) {
-				String caminho = (i == 0) ? VERSO : c.getDiretorio();
+				String caminho = (i == 0 && !revelar) ? VERSO : c.getDiretorio();
 				JLabel carta = criarLabelCarta(caminho);
-				carta.setBounds(120 * i, 0, 110, 154);
+				carta.setBounds(stepAdv * i, 0, 110, 154);
 				painelJogo.add(carta);
 			}
 		}
 
 		Carta[] deckP = game.getMao(0).getBaralho();
-		for (int i = 0; i < game.getMao(0).getQtdCartas(); i++) {
+		int qtdP = game.getMao(0).getQtdCartas();
+		int stepP = Math.min(120, 540 / Math.max(1, qtdP));
+		for (int i = 0; i < qtdP; i++) {
 			Carta c = deckP[i];
 			if (c != null) {
-				boolean virada = (i == 0);
+				boolean virada = (i == 0 && !revelar);
 				String caminho = virada ? VERSO : c.getDiretorio();
 				JLabel carta = criarLabelCarta(caminho);
-				carta.setBounds(i * 120, 346, 110, 154);
+				carta.setBounds(i * stepP, 346, 110, 154);
 
 				if (virada) {
 					carta.setToolTipText(c + " (" + c.getValor() + " pontos)");

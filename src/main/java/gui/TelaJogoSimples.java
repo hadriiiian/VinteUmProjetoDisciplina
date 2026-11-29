@@ -122,4 +122,20 @@ public abstract class TelaJogoSimples extends JFrame {
 		botaoFicar.setEnabled(true);
 		botaoRevanche.setEnabled(false);
 	}
+
+	protected void configurarModoRede(Runnable aoSair) {
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+		addWindowListener(new WindowAdapter() {
+			@Override
+			public void windowClosing(WindowEvent e) {
+				aoSair.run();
+			}
+		});
+
+		JButton botaoSair = criarBotao("Sair", 14, true);
+		botaoSair.addActionListener(e -> aoSair.run());
+		painelBotoes.add(botaoSair);
+		painelBotoes.revalidate();
+		painelBotoes.repaint();
+	}
 }

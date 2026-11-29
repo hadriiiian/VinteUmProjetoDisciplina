@@ -8,7 +8,6 @@ public class GerenciadorClientes {
 
     private final List<ClienteHandler> clientes = Collections.synchronizedList(new ArrayList<>());
 
-
     public int getQuantidade() {
         return clientes.size();
     }
@@ -18,19 +17,21 @@ public class GerenciadorClientes {
     }
 
     public boolean adicionar(ClienteHandler cliente) {
-    	if (clientes.size() >= Protocolo.MAXIMO)
-    		return false;
-    	clientes.add(cliente);
-    	return true;
+        synchronized (clientes) {
+            if (clientes.size() >= Protocolo.MAXIMO) {
+                return false;
+            }
+            clientes.add(cliente);
+            return true;
+        }
     }
-    
+
     public boolean remover(ClienteHandler cliente) {
-    	if (!clientes.contains(cliente))
-    		return false;
-    	clientes.remove(cliente);
-    	return true;
+        synchronized (clientes) {
+            return clientes.remove(cliente);
+        }
     }
-    
+
     public void broadcast(String mensagem, ClienteHandler remetente) {
         synchronized (clientes) {
             for (ClienteHandler c : clientes) {
@@ -49,13 +50,13 @@ public class GerenciadorClientes {
         }
     }
 
-    public boolean todosApostaram() {
+    public boolean todosIdentificados() {
         synchronized (clientes) {
             if (clientes.size() < Protocolo.MINIMO) {
                 return false;
             }
             for (ClienteHandler c : clientes) {
-                if (c.getAposta() <= 0) {
+                if (c.getUsuario() == null) {
                     return false;
                 }
             }
@@ -63,15 +64,28 @@ public class GerenciadorClientes {
         }
     }
 
-    public boolean todosFinalizaram() {
+    public boolean todosApostaram() {
         synchronized (clientes) {
-            if (clientes.isEmpty()) return false;
+            if (clientes.size() < Protocolo.MINIMO) {
+                return false;
+            }
             for (ClienteHandler c : clientes) {
-                if (!c.isFinalizado()) {
+                if (c.getUsuario() == null || c.getAposta() <= 0) {
                     return false;
                 }
             }
             return true;
+        }
+    }
+
+    public void fecharTodos() {
+        List<ClienteHandler> copia;
+        synchronized (clientes) {
+            copia = new ArrayList<>(clientes);
+            clientes.clear();
+        }
+        for (ClienteHandler c : copia) {
+            c.encerrarSocket();
         }
     }
 }
