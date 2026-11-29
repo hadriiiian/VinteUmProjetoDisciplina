@@ -9,6 +9,7 @@ public class PartidaMultiplayer extends Partida {
 	private List<String> nomesJogadores = new ArrayList<>();
 	private List<Integer> pontuacoes = new ArrayList<>();
 	private List<Integer> idsVencedores = new ArrayList<>();
+	private String codigoSincronizacao;
 
 	public PartidaMultiplayer() {
 		super();
@@ -57,6 +58,14 @@ public class PartidaMultiplayer extends Partida {
 
 	public void setIdsVencedores(List<Integer> idsVencedores) {
 		this.idsVencedores = idsVencedores;
+	}
+
+	public String getCodigoSincronizacao() {
+		return codigoSincronizacao;
+	}
+
+	public void setCodigoSincronizacao(String codigoSincronizacao) {
+		this.codigoSincronizacao = codigoSincronizacao;
 	}
 
 	public int getQuantidadeJogadores() {

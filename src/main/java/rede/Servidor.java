@@ -11,11 +11,15 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 
 import com.google.gson.Gson;
 
 import dados.Persistencia;
+import gui.FonteLoader;
+import gui.TelaServidorDedicado;
 import logica.JogoMultiplayer;
 import modelo.Carta;
 import modelo.Central;
@@ -38,9 +42,14 @@ public class Servidor {
 
     private ServerSocket serverSocket;
     private volatile boolean rodando = false;
+    private volatile boolean salaAberta = false;
     private volatile boolean rodadaEmAndamento = false;
     private JogoMultiplayer jogo;
     private ClienteHandler hostHandler;
+    private Consumer<String> logListener;
+    private String codigoSincronizacaoAtual;
+    private String dataHoraAtualRodada;
+    private int maiorApostaAtual;
 
     public Servidor() {
         this(Protocolo.PORTA);
@@ -51,7 +60,58 @@ public class Servidor {
     }
 
     public static void main(String[] args) {
-        new Servidor().iniciar();
+        int porta = Protocolo.PORTA;
+        boolean console = false;
+        if (args != null) {
+            for (String arg : args) {
+                if ("--console".equalsIgnoreCase(arg) || "--headless".equalsIgnoreCase(arg)) {
+                    console = true;
+                } else {
+                    try {
+                        porta = Integer.parseInt(arg.trim());
+                    } catch (NumberFormatException ignored) {}
+                }
+            }
+        }
+        if (console) {
+            new Servidor(porta).iniciar();
+            return;
+        }
+        int portaFinal = porta;
+        FonteLoader.carregar();
+        javax.swing.SwingUtilities.invokeLater(() -> new TelaServidorDedicado(true, portaFinal));
+    }
+
+    public int getPorta() {
+        return porta;
+    }
+
+    public boolean isRodando() {
+        return rodando;
+    }
+
+    public boolean isSalaAberta() {
+        return salaAberta;
+    }
+
+    public int getQuantidadeJogadores() {
+        return gerenciador.getQuantidade();
+    }
+
+    public String getNomeHost() {
+        return hostHandler != null ? hostHandler.getNomeJogador() : "";
+    }
+
+    public void setLogListener(Consumer<String> logListener) {
+        this.logListener = logListener;
+    }
+
+    void registrarLog(String msg) {
+        System.out.println(msg);
+        Consumer<String> listener = this.logListener;
+        if (listener != null) {
+            listener.accept(msg);
+        }
     }
 
     public boolean isRodadaEmAndamento() {
@@ -103,11 +163,11 @@ public class Servidor {
                 pronto.complete(null);
             }
 
-            System.out.println("==================================================");
-            System.out.printf(" Servidor VinteUm inicializado na porta %d%n", porta);
-            System.out.printf(" Mesa: %s (%d a %d jogadores)%n",
-                    NOME_MESA, Protocolo.MINIMO, Protocolo.MAXIMO);
-            System.out.println("==================================================");
+            registrarLog("==================================================");
+            registrarLog(" Servidor dedicado VinteUm ativo na porta " + porta);
+            registrarLog(" Mesa: " + NOME_MESA + " (" + Protocolo.MINIMO + " a " + Protocolo.MAXIMO + " jogadores)");
+            registrarLog(" Aguardando um jogador criar sala (Host)...");
+            registrarLog("==================================================");
 
             while (rodando) {
                 Socket socket = server.accept();
@@ -118,34 +178,63 @@ public class Servidor {
                 }
 
                 ClienteHandler handler = new ClienteHandler(socket, gerenciador, this);
-                if (!gerenciador.adicionar(handler)) {
-                    recusarConexao(socket, "Mesa cheia! Maximo de " + Protocolo.MAXIMO + " jogadores.");
-                    continue;
-                }
-
-                synchronized (this) {
-                    if (hostHandler == null) {
-                        hostHandler = handler;
-                    }
-                }
-
                 new Thread(handler).start();
 
-                System.out.printf("[+] Conexao aceita: %s | Total na mesa: %d/%d%n",
-                        socket.getRemoteSocketAddress(),
-                        gerenciador.getQuantidade(),
-                        Protocolo.MAXIMO);
+                registrarLog("[+] Conexao recebida: " + socket.getRemoteSocketAddress());
             }
         } catch (IOException e) {
             if (pronto != null && !pronto.isDone()) {
                 pronto.completeExceptionally(e);
             }
             if (rodando) {
-                System.err.println("Erro no servidor: " + e.getMessage());
+                registrarLog("[ERRO] Servidor: " + e.getMessage());
             }
         } finally {
             rodando = false;
         }
+    }
+
+    public synchronized boolean processarCriarSala(ClienteHandler solicitante) {
+        if (rodadaEmAndamento) {
+            solicitante.enviar(Protocolo.ERRO + "Partida ja esta em andamento.");
+            return false;
+        }
+        if (salaAberta) {
+            solicitante.enviar(Protocolo.ERRO + "Ja existe uma sala aberta neste servidor. Use 'Entrar na Sala'.");
+            return false;
+        }
+        if (!gerenciador.adicionar(solicitante)) {
+            solicitante.enviar(Protocolo.ERRO + "Mesa cheia! Maximo de " + Protocolo.MAXIMO + " jogadores.");
+            return false;
+        }
+        salaAberta = true;
+        hostHandler = solicitante;
+        registrarLog("[SALA] Nova sala aberta. Aguardando identificacao do Host...");
+        return true;
+    }
+
+    public synchronized boolean processarEntrarSala(ClienteHandler solicitante) {
+        if (rodadaEmAndamento) {
+            solicitante.enviar(Protocolo.ERRO + "Partida ja esta em andamento.");
+            return false;
+        }
+        if (!salaAberta) {
+            solicitante.enviar(Protocolo.ERRO + "Nenhuma sala aberta neste servidor. Crie uma sala primeiro.");
+            return false;
+        }
+        if (!gerenciador.adicionar(solicitante)) {
+            solicitante.enviar(Protocolo.ERRO + "Mesa cheia! Maximo de " + Protocolo.MAXIMO + " jogadores.");
+            return false;
+        }
+        registrarLog("[SALA] Jogador conectou na sala (" + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO + ")");
+        return true;
+    }
+
+    public synchronized boolean entrarOuCriarSalaLegado(ClienteHandler solicitante) {
+        if (salaAberta) {
+            return processarEntrarSala(solicitante);
+        }
+        return processarCriarSala(solicitante);
     }
 
     private void recusarConexao(Socket socket, String motivo) {
@@ -159,13 +248,19 @@ public class Servidor {
 
     public synchronized void parar() {
         rodando = false;
-        gerenciador.broadcastTodos(Protocolo.SALA_ENCERRADA + "O host encerrou a sala.");
+        salaAberta = false;
+        rodadaEmAndamento = false;
+        hostHandler = null;
+        jogo = null;
+        votosRevanche.clear();
+        gerenciador.broadcastTodos(Protocolo.SALA_ENCERRADA + "O servidor dedicado foi encerrado.");
         gerenciador.fecharTodos();
         try {
             if (serverSocket != null && !serverSocket.isClosed()) {
                 serverSocket.close();
             }
         } catch (IOException ignored) {}
+        registrarLog("[SERVIDOR] Servidor encerrado.");
     }
 
     public synchronized void atualizarLobby() {
@@ -320,24 +415,44 @@ public class Servidor {
         votosRevanche.remove(jogador);
 
         List<ClienteHandler> lista = gerenciador.getClientes();
+        boolean mudouHost = false;
         synchronized (lista) {
             if (jogador == hostHandler) {
                 hostHandler = lista.isEmpty() ? null : lista.get(0);
+                mudouHost = (hostHandler != null);
             }
         }
 
+        int restantes = gerenciador.getQuantidade();
+        if (restantes == 0) {
+            salaAberta = false;
+            rodadaEmAndamento = false;
+            jogo = null;
+            hostHandler = null;
+            votosRevanche.clear();
+            registrarLog("[SALA] Todos sairam. Sala fechada e servidor pronto para nova sala.");
+            return;
+        }
+
         if (!rodadaEmAndamento) {
+            if (mudouHost) {
+                registrarLog("[SALA] Host saiu. Novo host: " + hostHandler.getNomeJogador());
+                gerenciador.broadcastTodos(Protocolo.INFO + "Novo host da sala: " + hostHandler.getNomeJogador());
+            }
             atualizarLobby();
             return;
         }
 
-        int restantes = gerenciador.getQuantidade();
-        if (restantes < Protocolo.MINIMO || !jogo.isFim()) {
+        if (restantes < Protocolo.MINIMO || jogo == null || !jogo.isFim()) {
             rodadaEmAndamento = false;
+            salaAberta = false;
             jogo = null;
+            hostHandler = null;
             votosRevanche.clear();
             gerenciador.broadcastTodos(Protocolo.SALA_ENCERRADA
                     + jogador.getNomeJogador() + " desconectou durante a partida.");
+            gerenciador.fecharTodos();
+            registrarLog("[SALA] Partida encerrada por desconexao de " + jogador.getNomeJogador() + ". Servidor pronto para nova sala.");
             return;
         }
 
@@ -378,12 +493,17 @@ public class Servidor {
                 }
             }
 
+            this.codigoSincronizacaoAtual = UUID.randomUUID().toString();
+            this.dataHoraAtualRodada = dataHoraAtual;
+            this.maiorApostaAtual = maiorAposta;
+
             PartidaMultiplayer partidaMulti = new PartidaMultiplayer(
                     central.getProximoIdPartidaMultiplayer(),
                     dataHoraAtual,
                     maiorAposta,
                     participantesAtualizados
             );
+            partidaMulti.setCodigoSincronizacao(codigoSincronizacaoAtual);
 
             int qtd = Math.min(jogo.getQtdJogadores(), lista.size());
             for (int i = 0; i < qtd; i++) {
@@ -430,7 +550,7 @@ public class Servidor {
 
             central.adicionarPartidaMultiplayer(partidaMulti);
             salvarCentral(central);
-            System.out.println("[MULTIPLAYER] " + partidaMulti.toString());
+            registrarLog("[MULTIPLAYER] " + partidaMulti.toString());
         }
 
         enviarEstadoParaTodos(Protocolo.ESTADO);
@@ -456,6 +576,11 @@ public class Servidor {
         estado.setFim(jogo.isFim());
         estado.setVotosRevanche(votosRevanche.size());
         estado.setTotalJogadoresRevanche(qtd);
+        if (jogo.isFim()) {
+            estado.setCodigoSincronizacao(codigoSincronizacaoAtual);
+            estado.setDataHora(dataHoraAtualRodada);
+            estado.setMaiorAposta(maiorApostaAtual);
+        }
 
         for (int i = 0; i < qtd; i++) {
             ClienteHandler c = lista.get(i);

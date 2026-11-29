@@ -3,9 +3,7 @@ package gui;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
-import java.net.InetAddress;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -15,7 +13,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
-import javax.swing.SwingUtilities;
 
 import logica.AuthService;
 import modelo.Usuario;
@@ -24,7 +21,6 @@ import rede.ClienteRede.OuvinteRede;
 import rede.EstadoLobby;
 import rede.EstadoMesa;
 import rede.Protocolo;
-import rede.Servidor;
 
 public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
 
@@ -52,11 +48,12 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
     private JButton btnIniciarPartida;
     private JButton btnSairSala;
 
-    private Servidor servidorHost;
     private ClienteRede clienteRede;
+    private boolean criandoSala;
     private boolean souHost;
     private boolean transicionandoParaJogo;
 
+    private String ipServidorAtual;
     private String nickAtual;
     private int apostaAtual;
     private int portaAtual;
@@ -120,8 +117,8 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
         painelConexao.add(tfAposta);
 
         JLabel lblDica = criarRotuloLocal(painelConexao,
-                "Crie uma sala para ser o host ou entre pelo IP do host",
-                30, 230, 460, 22, 13, SwingConstants.CENTER);
+                "Conecte ao IP do Servidor dedicado para criar ou entrar na sala",
+                20, 230, 480, 22, 13, SwingConstants.CENTER);
         lblDica.setForeground(Cores.DOURADO_CLARO);
 
         btnCriarSala = criarBotaoLocal("Criar Sala (Host)", 50, 268, 200);
@@ -262,38 +259,25 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
     }
 
     private void criarSalaHost() {
-        if (!validarCampos(false)) return;
+        if (!validarCampos(true)) return;
 
+        criandoSala = true;
         souHost = true;
         definirBotoesConexaoHabilitados(false);
-        lblStatusConexao.setText("Abrindo servidor na porta " + portaAtual + "...");
-
-        servidorHost = new Servidor(portaAtual);
-        CompletableFuture<Void> pronto = new CompletableFuture<>();
-        servidorHost.iniciarEmSegundoPlano(pronto);
-
-        pronto.whenComplete((ok, ex) -> SwingUtilities.invokeLater(() -> {
-            if (ex != null) {
-                servidorHost = null;
-                souHost = false;
-                definirBotoesConexaoHabilitados(true);
-                lblStatusConexao.setText("");
-                erro("Não foi possível abrir a porta " + portaAtual + ": " + ex.getMessage());
-                return;
-            }
-            lblStatusConexao.setText("Conectando como host...");
-            conectarCliente("127.0.0.1");
-        }));
+        ipServidorAtual = tfIp.getText().trim();
+        lblStatusConexao.setText("Conectando ao servidor " + ipServidorAtual + ":" + portaAtual + " para criar sala...");
+        conectarCliente(ipServidorAtual);
     }
 
     private void entrarEmSala() {
         if (!validarCampos(true)) return;
 
+        criandoSala = false;
         souHost = false;
         definirBotoesConexaoHabilitados(false);
-        String ip = tfIp.getText().trim();
-        lblStatusConexao.setText("Conectando em " + ip + ":" + portaAtual + "...");
-        conectarCliente(ip);
+        ipServidorAtual = tfIp.getText().trim();
+        lblStatusConexao.setText("Conectando ao servidor " + ipServidorAtual + ":" + portaAtual + "...");
+        conectarCliente(ipServidorAtual);
     }
 
     private void conectarCliente(String ip) {
@@ -304,24 +288,19 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
     private void mostrarLobby() {
         painelConexao.setVisible(false);
         painelLobby.setVisible(true);
+        atualizarControlesHost();
+    }
 
+    private void atualizarControlesHost() {
+        String endereco = ipServidorAtual + ":" + portaAtual;
         if (souHost) {
-            String ipLocal = obterIpLocal();
-            lblInfoSala.setText("Host ativo | IP na rede: " + ipLocal + " | Porta: " + portaAtual);
+            lblInfoSala.setText("Você é o Host | Servidor: " + endereco);
             btnIniciarPartida.setVisible(true);
             btnSairSala.setBounds(270, 316, 200, 46);
         } else {
-            lblInfoSala.setText("Conectado em " + tfIp.getText().trim() + ":" + portaAtual);
+            lblInfoSala.setText("Conectado à sala | Servidor: " + endereco);
             btnIniciarPartida.setVisible(false);
             btnSairSala.setBounds(160, 316, 200, 46);
-        }
-    }
-
-    private String obterIpLocal() {
-        try {
-            return InetAddress.getLocalHost().getHostAddress();
-        } catch (Exception e) {
-            return "localhost";
         }
     }
 
@@ -338,10 +317,6 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
         if (clienteRede != null) {
             clienteRede.desconectar();
             clienteRede = null;
-        }
-        if (servidorHost != null) {
-            servidorHost.parar();
-            servidorHost = null;
         }
     }
 
@@ -364,21 +339,27 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
     @Override
     public void aoConectar() {
         int saldo = usuario != null ? usuario.getFichas() : 1000;
-        clienteRede.enviarIdentificacao(nickAtual, saldo, apostaAtual);
-        mostrarLobby();
+        clienteRede.enviarIdentificacao(criandoSala, nickAtual, saldo, apostaAtual);
     }
 
     @Override
     public void aoAtualizarLobby(EstadoLobby lobby) {
+        if (!painelLobby.isVisible()) {
+            mostrarLobby();
+        }
+        souHost = (nickAtual != null && nickAtual.equals(lobby.getHostNome()));
+        atualizarControlesHost();
+
         lblContagemLobby.setText("Jogadores na sala: " + lobby.getQuantidade() + "/" + lobby.getMaximo());
 
         StringBuilder sb = new StringBuilder();
         List<String> nomes = lobby.getNomes();
         List<Integer> apostas = lobby.getApostas();
         for (int i = 0; i < nomes.size(); i++) {
-            String tagHost = (i == 0) ? " [Host]" : "";
+            String nome = nomes.get(i);
+            String tagHost = (nome != null && nome.equals(lobby.getHostNome())) ? " [Host]" : "";
             int ap = i < apostas.size() ? apostas.get(i) : 0;
-            sb.append(i + 1).append(". ").append(nomes.get(i))
+            sb.append(i + 1).append(". ").append(nome)
               .append(tagHost)
               .append(" — Aposta: ").append(ap).append(" fichas\n");
         }
@@ -391,7 +372,7 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
                     ? "Tudo pronto! Clique em Iniciar Partida."
                     : "Aguardando pelo menos " + Protocolo.MINIMO + " jogadores...");
         } else {
-            lblStatusLobby.setText("Aguardando o host iniciar a partida...");
+            lblStatusLobby.setText("Aguardando o host (" + lobby.getHostNome() + ") iniciar a partida...");
         }
     }
 
@@ -402,11 +383,11 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
 
         int qtd = estado.getQtdJogadores();
         if (qtd == 2) {
-            new TelaJogo1v1(clienteRede, servidorHost, usuario, estado);
+            new TelaJogo1v1(clienteRede, null, usuario, estado);
         } else if (qtd == 3) {
-            new TelaJogo1v1v1(clienteRede, servidorHost, usuario, estado);
+            new TelaJogo1v1v1(clienteRede, null, usuario, estado);
         } else {
-            new TelaJogo1v1v1v1(clienteRede, servidorHost, usuario, estado);
+            new TelaJogo1v1v1v1(clienteRede, null, usuario, estado);
         }
     }
 

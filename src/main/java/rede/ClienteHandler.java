@@ -23,6 +23,7 @@ public class ClienteHandler implements Runnable {
     private Mao mao;
     private int aposta;
     private boolean finalizado;
+    private boolean naSala;
 
     public ClienteHandler(Socket socket, GerenciadorClientes gerenciador,
                           Servidor servidor) throws IOException {
@@ -99,7 +100,23 @@ public class ClienteHandler implements Runnable {
 
                 System.out.printf("[%s] %s%n", socket.getRemoteSocketAddress(), linha);
 
-                if (linha.startsWith(Protocolo.NOME)) {
+                if (linha.equals(Protocolo.CRIAR_SALA)) {
+                    if (!servidor.processarCriarSala(this)) {
+                        break;
+                    }
+                    naSala = true;
+                } else if (linha.equals(Protocolo.ENTRAR_SALA)) {
+                    if (!servidor.processarEntrarSala(this)) {
+                        break;
+                    }
+                    naSala = true;
+                } else if (linha.startsWith(Protocolo.NOME)) {
+                    if (!naSala) {
+                        if (!servidor.entrarOuCriarSalaLegado(this)) {
+                            break;
+                        }
+                        naSala = true;
+                    }
                     processarNome(linha);
                 } else if (linha.startsWith(Protocolo.SALDO)) {
                     processarSaldo(linha);
@@ -137,6 +154,9 @@ public class ClienteHandler implements Runnable {
 
         gerenciador.broadcastTodos(Protocolo.INFO + nome + " sentou na mesa! ("
                 + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO + ")");
+        servidor.registrarLog("[SALA] " + nome + " entrou ("
+                + gerenciador.getQuantidade() + "/" + Protocolo.MAXIMO + ")"
+                + (nome.equals(servidor.getNomeHost()) ? " [Host]" : ""));
         enviar(Protocolo.INFO + "Bem-vindo, " + nome + "! Saldo: " + usuario.getFichas() + " fichas.");
 
         servidor.atualizarLobby();

@@ -1,6 +1,11 @@
 package gui;
 
 import java.awt.Font;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -9,6 +14,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
+import dados.Persistencia;
+import logica.Sessao;
+import modelo.Central;
+import modelo.PartidaMultiplayer;
 import modelo.Resultado;
 import modelo.Usuario;
 import rede.ClienteRede;
@@ -22,7 +31,8 @@ public class ControladorJogoRede implements OuvinteRede {
     private final JFrame janela;
     private final ClienteRede cliente;
     private final Servidor servidorHost;
-    private final Usuario usuario;
+    private Usuario usuario;
+    private final Persistencia persistencia = new Persistencia();
 
     private final JButton botaoPuxar;
     private final JButton botaoFicar;
@@ -176,7 +186,7 @@ public class ControladorJogoRede implements OuvinteRede {
 
             if (!fimProcessado) {
                 fimProcessado = true;
-                sincronizarUsuarioLocal(meuEstado);
+                sincronizarUsuarioLocal(estado, meuEstado);
             }
         }
 
@@ -185,26 +195,125 @@ public class ControladorJogoRede implements OuvinteRede {
         aoRenderizar.run();
     }
 
-    private void sincronizarUsuarioLocal(JogadorEstado meuEstado) {
-        if (usuario == null || meuEstado == null) return;
+    private void sincronizarUsuarioLocal(EstadoMesa estado, JogadorEstado meuEstado) {
+        if (estado == null || meuEstado == null) return;
 
-        int saldoServidor = meuEstado.getFichas();
-        int saldoLocal = usuario.getFichas();
-        if (saldoServidor > saldoLocal) {
-            usuario.adicionarFichas(saldoServidor - saldoLocal);
-        } else if (saldoServidor < saldoLocal) {
-            usuario.removerFichas(saldoLocal - saldoServidor);
+        Central central = persistencia.carregarCentral();
+        String codigoSync = estado.getCodigoSincronizacao();
+
+        boolean jaRegistradaLocalmente = false;
+        if (codigoSync != null && !codigoSync.isBlank()) {
+            for (PartidaMultiplayer pm : central.getPartidasMultiplayer()) {
+                if (pm != null && codigoSync.equals(pm.getCodigoSincronizacao())) {
+                    jaRegistradaLocalmente = true;
+                    break;
+                }
+            }
         }
 
-        String res = meuEstado.getResultadoTexto();
-        if (res != null) {
-            if (res.equalsIgnoreCase("Você Ganhou!")) {
-                usuario.registrar(Resultado.VITORIA);
-            } else if (res.equalsIgnoreCase("Empate")) {
-                usuario.registrar(Resultado.EMPATE);
-            } else {
-                usuario.registrar(Resultado.DERROTA);
+        if (jaRegistradaLocalmente) {
+            // Cliente compartilha o mesmo central.json do servidor dedicado: apenas atualiza o objeto em memoria
+            if (usuario != null) {
+                Usuario atualizado = central.buscarPorId(usuario.getId());
+                if (atualizado == null && usuario.getNome() != null) {
+                    atualizado = central.buscarPorNome(usuario.getNome());
+                }
+                if (atualizado != null) {
+                    this.usuario = atualizado;
+                    Sessao.entrar(atualizado);
+                }
             }
+            return;
+        }
+
+        List<JogadorEstado> jogadoresEstado = estado.getJogadores();
+        if (jogadoresEstado == null || jogadoresEstado.isEmpty()) {
+            return;
+        }
+
+        List<Usuario> participantesLocais = new ArrayList<>();
+        int maiorAposta = estado.getMaiorAposta();
+
+        for (int i = 0; i < jogadoresEstado.size(); i++) {
+            JogadorEstado je = jogadoresEstado.get(i);
+            Usuario local = null;
+
+            if (i == estado.getMeuIndice() && usuario != null) {
+                local = central.buscarPorId(usuario.getId());
+                if (local == null && usuario.getNome() != null) {
+                    local = central.buscarPorNome(usuario.getNome());
+                }
+            }
+            if (local == null && je.getNome() != null) {
+                local = central.buscarPorNome(je.getNome());
+            }
+            if (local == null) {
+                String nome = (je.getNome() != null && !je.getNome().isBlank()) ? je.getNome() : ("Jogador" + (i + 1));
+                String email = nome.toLowerCase().replaceAll("\\s+", "") + "@vinteum.com";
+                local = new Usuario(
+                        central.getProximoIdUsuario(),
+                        nome,
+                        email,
+                        0, 0, 0,
+                        Math.max(0, je.getFichas()),
+                        LocalDate.now().toString(),
+                        ""
+                );
+                central.adicionarUsuario(local);
+            }
+
+            if (je.getAposta() > maiorAposta) {
+                maiorAposta = je.getAposta();
+            }
+            participantesLocais.add(local);
+        }
+
+        String dataHora = (estado.getDataHora() != null && !estado.getDataHora().isBlank())
+                ? estado.getDataHora()
+                : LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+
+        PartidaMultiplayer partidaLocal = new PartidaMultiplayer(
+                central.getProximoIdPartidaMultiplayer(),
+                dataHora,
+                maiorAposta,
+                participantesLocais
+        );
+        partidaLocal.setCodigoSincronizacao(codigoSync);
+
+        for (int i = 0; i < jogadoresEstado.size(); i++) {
+            JogadorEstado je = jogadoresEstado.get(i);
+            Usuario local = participantesLocais.get(i);
+
+            int saldoServidor = Math.max(0, je.getFichas());
+            int saldoAtual = local.getFichas();
+            if (saldoServidor > saldoAtual) {
+                local.adicionarFichas(saldoServidor - saldoAtual);
+            } else if (saldoServidor < saldoAtual) {
+                local.removerFichas(saldoAtual - saldoServidor);
+            }
+
+            String res = je.getResultadoTexto();
+            if (res != null) {
+                if (res.equalsIgnoreCase("Você Ganhou!")) {
+                    local.registrar(Resultado.VITORIA);
+                    partidaLocal.adicionarVencedor(local.getId());
+                } else if (res.equalsIgnoreCase("Empate")) {
+                    local.registrar(Resultado.EMPATE);
+                } else {
+                    local.registrar(Resultado.DERROTA);
+                }
+            }
+
+            partidaLocal.registrarPontuacao(local.getId(), je.getPontos());
+        }
+
+        central.adicionarPartidaMultiplayer(partidaLocal);
+        persistencia.salvarCentral(central);
+
+        if (estado.getMeuIndice() >= 0 && estado.getMeuIndice() < participantesLocais.size()) {
+            Usuario meuAtualizado = participantesLocais.get(estado.getMeuIndice());
+            this.usuario = meuAtualizado;
+            Sessao.entrar(meuAtualizado);
         }
     }
 

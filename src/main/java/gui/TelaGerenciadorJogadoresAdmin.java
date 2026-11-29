@@ -98,9 +98,7 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabela{
 		btnSalvar.setFont(new Font("Henny Penny", Font.PLAIN, 14));
 		btnSalvar.setBackground(Cores.DOURADO);
 		btnSalvar.setForeground(Cores.MARROM_ESCURO);
-		btnSalvar.addActionListener(e -> {
-			
-		});
+		btnSalvar.addActionListener(e -> salvarAlteracoes());
 		pBotoesDados.add(btnSalvar);
 
 		pDadosModificados.add(pFormulario, BorderLayout.CENTER);
@@ -197,6 +195,11 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabela{
 		*/
 		
 		pTabela.add(s, BorderLayout.CENTER);
+		tabela.getSelectionModel().addListSelectionListener(ev -> {
+			if (!ev.getValueIsAdjusting()) {
+				preencherFormularioDaSelecao();
+			}
+		});
 		label();
 		
 		botoes();
@@ -307,6 +310,68 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabela{
 			}
 		} catch (Exception ex) {
 			JOptionPane.showMessageDialog(this, "Erro ao carregar usuários: " + ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private void preencherFormularioDaSelecao() {
+		int linha = tabela.getSelectedRow();
+		if (linha == -1) {
+			return;
+		}
+		tfId.setText(String.valueOf(modeloTabela.getValueAt(linha, 0)));
+		tfNome.setText(String.valueOf(modeloTabela.getValueAt(linha, 1)));
+		String email = String.valueOf(modeloTabela.getValueAt(linha, 2));
+		tfEmail.setText("Sem E-mail".equals(email) ? "" : email);
+		tfSenha.setText("");
+	}
+
+	private void salvarAlteracoes() {
+		String idTexto = tfId.getText().trim();
+		if (idTexto.isEmpty()) {
+			int linha = tabela.getSelectedRow();
+			if (linha != -1) {
+				idTexto = String.valueOf(modeloTabela.getValueAt(linha, 0));
+			}
+		}
+		if (idTexto.isEmpty()) {
+			JOptionPane.showMessageDialog(this, "Selecione um usuário na tabela ou informe o ID.");
+			return;
+		}
+
+		int id;
+		try {
+			id = Integer.parseInt(idTexto);
+		} catch (NumberFormatException ex) {
+			JOptionPane.showMessageDialog(this, "ID inválido.", "Erro", JOptionPane.ERROR_MESSAGE);
+			return;
+		}
+
+		try {
+			boolean ok = getController().atualizarDadosUsuario(
+					id,
+					tfNome.getText(),
+					tfEmail.getText(),
+					tfSenha.getText()
+			);
+			if (!ok) {
+				JOptionPane.showMessageDialog(this, "Não foi possível salvar a alteração.", "Erro", JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+			tfSenha.setText("");
+			carregarTabela();
+			selecionarLinhaPorId(id);
+			JOptionPane.showMessageDialog(this, "Alterações salvas com sucesso!");
+		} catch (Exception ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	private void selecionarLinhaPorId(int id) {
+		for (int i = 0; i < modeloTabela.getRowCount(); i++) {
+			if (Integer.valueOf(id).equals(modeloTabela.getValueAt(i, 0))) {
+				tabela.setRowSelectionInterval(i, i);
+				return;
+			}
 		}
 	}
 

@@ -158,6 +158,11 @@ public class ClienteRede {
     }
 
     public void enviarIdentificacao(String nome, int fichas, int aposta) {
+        enviarIdentificacao(false, nome, fichas, aposta);
+    }
+
+    public void enviarIdentificacao(boolean criarSala, String nome, int fichas, int aposta) {
+        enviar(criarSala ? Protocolo.CRIAR_SALA : Protocolo.ENTRAR_SALA);
         enviar(Protocolo.NOME + nome);
         enviar(Protocolo.SALDO + fichas);
         enviar(Protocolo.APOSTAR + aposta);

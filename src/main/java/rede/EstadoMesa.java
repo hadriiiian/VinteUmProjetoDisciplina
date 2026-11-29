@@ -13,6 +13,9 @@ public class EstadoMesa {
     private boolean fim;
     private int votosRevanche;
     private int totalJogadoresRevanche;
+    private String codigoSincronizacao;
+    private String dataHora;
+    private int maiorAposta;
     private List<JogadorEstado> jogadores = new ArrayList<>();
 
     public EstadoMesa() {
@@ -64,6 +67,30 @@ public class EstadoMesa {
 
     public void setTotalJogadoresRevanche(int totalJogadoresRevanche) {
         this.totalJogadoresRevanche = totalJogadoresRevanche;
+    }
+
+    public String getCodigoSincronizacao() {
+        return codigoSincronizacao;
+    }
+
+    public void setCodigoSincronizacao(String codigoSincronizacao) {
+        this.codigoSincronizacao = codigoSincronizacao;
+    }
+
+    public String getDataHora() {
+        return dataHora;
+    }
+
+    public void setDataHora(String dataHora) {
+        this.dataHora = dataHora;
+    }
+
+    public int getMaiorAposta() {
+        return maiorAposta;
+    }
+
+    public void setMaiorAposta(int maiorAposta) {
+        this.maiorAposta = maiorAposta;
     }
 
     public List<JogadorEstado> getJogadores() {

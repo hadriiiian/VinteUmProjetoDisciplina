@@ -6,6 +6,8 @@ public class Protocolo {
     public static final int MINIMO = 2;
     public static final int MAXIMO = 4;
 
+    public static final String CRIAR_SALA = "CRIAR_SALA";
+    public static final String ENTRAR_SALA = "ENTRAR_SALA";
     public static final String NOME = "NOME:";
     public static final String SALDO = "SALDO:";
     public static final String APOSTAR = "APOSTAR:";

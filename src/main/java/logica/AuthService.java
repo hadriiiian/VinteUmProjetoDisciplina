@@ -228,13 +228,13 @@ public class AuthService {
 		}
 	}
 	
-	private void validarSenha(String senha) throws AuthException {
+	void validarSenha(String senha) throws AuthException {
 		if (senha == null || senha.length() < SENHA_MIN) {
 			throw new AuthException("A senha deve ter pelo menos " + SENHA_MIN + " caracteres.");
 		}
 	}
 	
-	private String gerarHash(String senha) throws AuthException {
+	String gerarHash(String senha) throws AuthException {
 		try {
 			MessageDigest md = MessageDigest.getInstance("SHA-256");
 			byte[] bytes = md.digest(senha.getBytes());
@@ -248,7 +248,7 @@ public class AuthService {
 		}
 	}
 	
-	private static String normalizarEmail(String e) {
+	static String normalizarEmail(String e) {
 		return e == null ? "" : e.trim().toLowerCase();
 	}
 	

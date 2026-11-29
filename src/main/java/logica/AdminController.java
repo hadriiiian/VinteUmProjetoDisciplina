@@ -212,6 +212,46 @@ public class AdminController {
 		throw new NoSuchElementException("Usuário com  ID " 
 				+ idUsuario + " não encontrado");
 	}
+
+	public boolean atualizarDadosUsuario(int idUsuario, String novoNome, String novoEmail, String novaSenha) throws AuthException {
+		Central central = persistencia.carregarCentral();
+		Usuario alvo = central.buscarPorId(idUsuario);
+		if (alvo == null) {
+			throw new NoSuchElementException("Usuário com ID " + idUsuario + " não encontrado");
+		}
+
+		if (novoNome != null && !novoNome.isBlank()) {
+			String nome = novoNome.trim();
+			if (nome.length() < 3) {
+				throw new AuthException("O nome deve ter pelo menos 3 caracteres.");
+			}
+			Usuario existente = central.buscarPorNome(nome);
+			if (existente != null && existente.getId() != idUsuario) {
+				throw new AuthException("Esse nome de usuário já está em uso.");
+			}
+			alvo.setNome(nome);
+		}
+
+		if (novoEmail != null && !novoEmail.isBlank()) {
+			String mail = AuthService.normalizarEmail(novoEmail);
+			if (!mail.contains("@") || !mail.contains(".")) {
+				throw new AuthException("E-mail inválido.");
+			}
+			Usuario existente = central.buscarPorEmail(mail);
+			if (existente != null && existente.getId() != idUsuario) {
+				throw new AuthException("Esse e-mail já está cadastrado.");
+			}
+			alvo.setEmail(mail);
+		}
+
+		if (novaSenha != null && !novaSenha.isBlank()) {
+			AuthService auth = AuthService.padrao();
+			auth.validarSenha(novaSenha);
+			alvo.setSenhaHash(auth.gerarHash(novaSenha));
+		}
+
+		return persistencia.salvarCentral(central);
+	}
 	
 	public boolean enviarAviso(String titulo, String mensagem, Integer idDestino) {
 		if (titulo == null || titulo.isBlank() || 
