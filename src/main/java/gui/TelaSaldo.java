@@ -128,8 +128,23 @@ public class TelaSaldo extends TelaMesa {
 	}
 
 	private boolean executarDepositarOuSacar(int valor, boolean deposito) {
-		//augusto faz isso pelo amor de deus 😭
-		return true;
+		
+		try {
+			
+			if (deposito) {
+				auth.depositar(usuario, valor);
+			} else {
+				auth.sacar(usuario, valor);
+			}
+			
+			atualizarSaldo();
+			return true;
+			
+		} catch (AuthException e) {
+			erro(e.getMessage());
+			return false;
+		}
+		
 	}
 
 	private void atualizarSaldo() {
@@ -139,10 +154,5 @@ public class TelaSaldo extends TelaMesa {
 		if (botaoSaldoOrigem != null) {
 			botaoSaldoOrigem.setText(textoSaldo);
 		}
-	}
-
-	public static void main(String[] args) {
-		Usuario u = new Usuario(1, "João Silva", "joao.silva@email.com", 12, 8, 5, 250, "15/03/2025", "hash_senha_teste");
-		new TelaSaldo(u).setVisible(true);
 	}
 }
