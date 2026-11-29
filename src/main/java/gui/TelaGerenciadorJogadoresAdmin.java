@@ -19,7 +19,7 @@ import javax.swing.table.TableCellRenderer;
 import logica.AdminController;
 import modelo.Usuario;
 
-public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
+public class TelaGerenciadorJogadoresAdmin extends TelaTabela{
 	private static final long serialVersionUID = 1L;
 	
 	private JTable tabela;
@@ -209,7 +209,6 @@ public class TelaGerenciadorJogadoresAdmin extends TelaTabelaAdmin{
 	
 	protected void botoes() {
 		int tamanhoFonte = 14;
-		
 		
 		JButton btnAdmin = new JButton("Promover Admin");
 		btnAdmin.setFont(new Font("Henny Penny", Font.PLAIN, tamanhoFonte));

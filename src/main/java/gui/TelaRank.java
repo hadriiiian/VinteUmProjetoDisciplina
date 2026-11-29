@@ -14,7 +14,7 @@ import javax.swing.table.DefaultTableModel;
 
 import logica.AdminController;
 
-public class TelaRank extends TelaTabelaAdmin{
+public class TelaRank extends TelaTabela{
 	private static final long serialVersionUID = 1L;
 	
 	

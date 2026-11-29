@@ -2,6 +2,7 @@ package gui;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Container;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -53,7 +54,7 @@ public abstract class TelaMesa extends TelaBase {
 		add(pBordaEscura, BorderLayout.CENTER);
 	}
 
-	private void adicionarEspacadores(java.awt.Container destino, int tamanho, Color cor) {
+	private void adicionarEspacadores(Container destino, int tamanho, Color cor) {
 		String[] posicoes = { BorderLayout.NORTH, BorderLayout.SOUTH, BorderLayout.EAST, BorderLayout.WEST };
 		String[] letras = { "a", "b", "c", "d" };
 		for (int i = 0; i < posicoes.length; i++) {
@@ -85,6 +86,17 @@ public abstract class TelaMesa extends TelaBase {
 		b.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		b.setOpaque(true);
 		painelMesaFundo.add(b);
+		return b;
+	}
+	
+	protected JButton botaoMesa(String texto) {
+		JButton b = new JButton(texto);
+		b.setFont(new Font(FONTE, Font.PLAIN, 18));
+		b.setBackground(Cores.DOURADO);
+		b.setForeground(Cores.MARROM_ESCURO);
+		b.setFocusPainted(false);
+		b.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		b.setOpaque(true);
 		return b;
 	}
 }

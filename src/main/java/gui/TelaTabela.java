@@ -12,7 +12,7 @@ import javax.swing.JPanel;
 
 import logica.AdminController;
 
-public abstract class TelaTabelaAdmin extends JFrame {
+public abstract class TelaTabela extends JFrame {
 	private static final long serialVersionUID = 1L;
 	
 	private JPanel painelBotoes;
@@ -43,11 +43,11 @@ public abstract class TelaTabelaAdmin extends JFrame {
 	}
 
 	//construtor
-	public TelaTabelaAdmin(int wJanela, int hJanela, AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo, boolean botoesRodapeEsquerda) {
+	public TelaTabela(int wJanela, int hJanela, AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo, boolean botoesRodapeEsquerda) {
 		this(wJanela, hJanela, controller, bExiste, cExiste, cEmbaixo, botoesRodapeEsquerda, Cores.VERDE_ESCURO);
 	}
 
-	public TelaTabelaAdmin(int wJanela, int hJanela, AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo, boolean botoesRodapeEsquerda, Color corFundo) {
+	public TelaTabela(int wJanela, int hJanela, AdminController controller, boolean bExiste, boolean cExiste, boolean cEmbaixo, boolean botoesRodapeEsquerda, Color corFundo) {
 		this.corFundo = corFundo != null ? corFundo : Cores.VERDE_ESCURO;
 		desenhar(wJanela, hJanela);
 		this.controller = controller;
@@ -56,7 +56,7 @@ public abstract class TelaTabelaAdmin extends JFrame {
 		assistentes(bExiste, cExiste, cEmbaixo);
 	}
 	
-	public TelaTabelaAdmin() {
+	public TelaTabela() {
 		this(750, 400, new AdminController(), true, true, true, false);
 	}
 

@@ -27,7 +27,7 @@ public class TelaPerfil extends TelaMesa {
 
 	private JButton botaoEditarPerfil;
 	private JButton botaoAlterarSenha;
-	private JButton botaoConquistas;
+//	private JButton botaoConquistas;
 	private JButton botaoHistorico;
 	private JButton botaoVoltarHome;
 	private JButton botaoAvisos;
@@ -92,10 +92,12 @@ public class TelaPerfil extends TelaMesa {
 	private void botoes() {
 		botaoEditarPerfil = botaoMesa("Editar perfil", 40 + moverComponentesX, 264 + moverComponentesY, 180);
 		botaoAlterarSenha = botaoMesa("Alterar senha", 240 + moverComponentesX, 264 + moverComponentesY, 180);
-		botaoConquistas = botaoMesa("Conquistas", 40 + moverComponentesX, 318 + moverComponentesY, 180);
+//		botaoConquistas = botaoMesa("Conquistas", 40 + moverComponentesX, 318 + moverComponentesY, 180); //pro botao de conquista
 		botaoHistorico = botaoMesa("Histórico", 240 + moverComponentesX, 318 + moverComponentesY, 180);
-		botaoAvisos = botaoMesa("Avisos", 140 + moverComponentesX, 372 + moverComponentesY, 180);
-		botaoVoltarHome = botaoMesa("Voltar à Home", 140 + moverComponentesX, 428 + moverComponentesY, 180);
+//		botaoAvisos = botaoMesa("Avisos", 140 + moverComponentesX, 372 + moverComponentesY, 180);  //pro botao de conquista
+		botaoAvisos = botaoMesa("Avisos", 40 + moverComponentesX, 318 + moverComponentesY, 180);
+//		botaoVoltarHome = botaoMesa("Voltar à Home", 140 + moverComponentesX, 428 + moverComponentesY, 180);  //pro botao de conquista
+		botaoVoltarHome = botaoMesa("Voltar à Home", 140 + moverComponentesX, 372 + moverComponentesY, 180);
 		botaoPrincipal = botaoVoltarHome;
 	}
 
@@ -114,11 +116,11 @@ public class TelaPerfil extends TelaMesa {
 			}
 		});
 		
-		botaoConquistas.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				info("Tela de Conquistas em breve!");
-			}
-		});
+//		botaoConquistas.addActionListener(new ActionListener() {  //pro botao de conquista
+//			public void actionPerformed(ActionEvent e) {
+//				info("Tela de Conquistas em breve!");
+//			}
+//		});
 		
 		botaoHistorico.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {

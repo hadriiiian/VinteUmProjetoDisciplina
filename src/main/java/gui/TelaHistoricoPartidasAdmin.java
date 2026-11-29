@@ -25,7 +25,7 @@ import modelo.Partida;
 import modelo.PartidaMultiplayer;
 import modelo.Resultado;
 
-public class TelaHistoricoPartidasAdmin extends TelaTabelaAdmin {
+public class TelaHistoricoPartidasAdmin extends TelaTabela {
 
 	private static final long serialVersionUID = 1L;
 

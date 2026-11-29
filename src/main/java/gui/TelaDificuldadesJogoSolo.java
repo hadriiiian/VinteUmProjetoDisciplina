@@ -43,8 +43,6 @@ public class TelaDificuldadesJogoSolo extends TelaPrincipal {
 		});
 	}
 
-	
-	
 	@Override
 	protected void botoes() {
 		int saldoAtual = usuario != null ? Math.max(0, usuario.getFichas()) : 0;

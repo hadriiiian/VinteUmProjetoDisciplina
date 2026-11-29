@@ -1,8 +1,6 @@
 package modelo;
 import java.util.List;
 import java.util.ArrayList;
-import modelo.Usuario;
-import java.util.Comparator;
 import java.util.stream.Collectors;
 
 public class Central {
@@ -175,6 +173,40 @@ public class Central {
 		}
 		return maxId + 1;
 	}
+	
+	public List<Usuario> getTodosJogadores() {
+	       List<Usuario> lista = new ArrayList<>();
+	       if (usuarios != null) {
+	           for (Usuario u : usuarios) {
+	               if (u instanceof Usuario) {
+	                   lista.add((Usuario) u);
+	               }
+	           }
+	       }
+       return lista;
+	}
+	
+	public int getPosicaoRankingSolo(Usuario u) {
+        if (u == null) return -1;
+        List<Usuario> r = getRankingSolo();
+        for (int i = 0; i < r.size(); i++) {
+            if (r.get(i).getId() == u.getId()) {
+                return i + 1;
+            }
+        }
+        return -1;
+    }
+
+	public int getPosicaoRankingCompetitivo(Usuario u) {
+        if (u == null) return -1;
+        List<Usuario> r = getRankingCompetitivo();
+        for (int i = 0; i < r.size(); i++) {
+            if (r.get(i).getId() == u.getId()) {
+                return i + 1;
+            }
+        }
+        return -1;
+    }
 	
 	public int calcularPontosCompetitivos(Usuario u) {
 		if(u == null) {

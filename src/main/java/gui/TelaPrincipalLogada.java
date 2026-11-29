@@ -69,7 +69,7 @@ public class TelaPrincipalLogada extends TelaPrincipal {
 		buscar.setBounds((wJanela - 230) / 2, 345, 230, 44);
 		buscar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				JOptionPane.showMessageDialog(null, "WIP!", "Não implementado", JOptionPane.WARNING_MESSAGE);
+				new TelaBuscarJogadores(usuario).setVisible(true);
 			}
 		});
 		add(buscar);
