@@ -56,6 +56,7 @@ public class TelaJogo1v1 extends TelaJogoSimples {
 				botaoPuxar, botaoFicar, botaoRevanche, painelBotoes, resultado,
 				this::atualizarMesaRede
 		);
+		this.controladorRede.iniciar();
 		configurarModoRede(() -> controladorRede.sairParaMenu());
 		setVisible(true);
 	}

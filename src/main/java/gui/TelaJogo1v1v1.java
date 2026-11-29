@@ -57,6 +57,7 @@ public class TelaJogo1v1v1 extends TelaJogoGrande {
 				botaoPuxar, botaoFicar, botaoRevanche, painelBotoes, resultado,
 				this::desenharCartasRede
 		);
+		this.controladorRede.iniciar();
 		configurarModoRede(() -> controladorRede.sairParaMenu());
 		setVisible(true);
 	}

@@ -40,6 +40,10 @@ public class JogoMultiplayer {
 	public boolean isFim() {
 		return fim;
 	}
+
+	public boolean isParou(int jogador) {
+		return parou != null && jogador >= 0 && jogador < parou.length && parou[jogador];
+	}
 	
 	public void iniciar() {
 		b = new Baralho();
@@ -74,11 +78,11 @@ public class JogoMultiplayer {
 		
 		maos[jogador].addCartas(b.puxarCarta());
 		
-		// se passou de 21 ou cravou, passa a vez
+		// se passou de 21 ou cravou, encerra a participacao na rodada
 		if (maos[jogador].totalDePontosAtual() >= 21) {
 			parou[jogador] = true;
-			avancar();
 		}
+		avancar();
 		
 		return true;
 	}

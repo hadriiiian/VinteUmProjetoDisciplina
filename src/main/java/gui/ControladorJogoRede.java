@@ -53,7 +53,12 @@ public class ControladorJogoRede implements OuvinteRede {
         this.aoRenderizar = aoRenderizar;
 
         this.cliente.setOuvinte(this);
-        aplicarEstado(estadoInicial);
+    }
+
+    public void iniciar() {
+        if (estadoAtual != null) {
+            aplicarEstado(estadoAtual);
+        }
     }
 
     public EstadoMesa getEstadoAtual() {

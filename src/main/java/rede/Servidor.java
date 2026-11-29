@@ -468,7 +468,7 @@ public class Servidor {
             je.setFichas(u != null ? u.getFichas() : 0);
             je.setAposta(c.getAposta());
             je.setPontos(mao.totalDePontosAtual());
-            je.setParou(jogo.isFim() || mao.totalDePontosAtual() >= 21);
+            je.setParou(jogo.isFim() || jogo.isParou(i));
 
             if (jogo.isFim()) {
                 je.setResultadoTexto(jogo.resultado(i));
