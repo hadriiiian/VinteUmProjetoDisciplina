@@ -178,8 +178,8 @@ public class Central {
 	       List<Usuario> lista = new ArrayList<>();
 	       if (usuarios != null) {
 	           for (Usuario u : usuarios) {
-	               if (u instanceof Usuario) {
-	                   lista.add((Usuario) u);
+	               if (u != null && !u.isAdmin()) {
+	                   lista.add(u);
 	               }
 	           }
 	       }
@@ -220,7 +220,7 @@ public class Central {
 			return new ArrayList<>();
 		}
 		return usuarios.stream()
-				.filter(u -> u != null)
+				.filter(u -> u != null && !u.isAdmin())
 				.sorted((a, b) -> {
 		            int pontosA = calcularPontosCompetitivos(a);
 		            int pontosB = calcularPontosCompetitivos(b);
@@ -248,7 +248,7 @@ public class Central {
 			return new ArrayList<>();
 		}
 		return usuarios.stream()
-	            .filter(u -> u != null)
+	            .filter(u -> u != null && !u.isAdmin())
 	            .sorted((a, b) -> {
 	                int pontosA = calcularPontosSolo(a.getId());
 	                int pontosB = calcularPontosSolo(b.getId());

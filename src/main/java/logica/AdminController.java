@@ -172,7 +172,7 @@ public class AdminController {
 	
 	public List<Usuario> listarUsuarios() {
 		Central central = persistencia.carregarCentral();
-		return central.getUsuarios();
+		return central.getTodosJogadores();
 	}
 	
 	public boolean alterarStatusAtivo (int idUsuario, boolean novoStatus) {
