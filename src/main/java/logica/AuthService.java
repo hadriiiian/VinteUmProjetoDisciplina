@@ -251,4 +251,48 @@ public class AuthService {
 	private static String normalizarEmail(String e) {
 		return e == null ? "" : e.trim().toLowerCase();
 	}
+	
+	
+	// SALDO E FICHA AQUI:
+	public synchronized void depositar(Usuario usuario, int valor) throws AuthException {
+		
+		if (valor <= 0) {
+			throw new AuthException("O valor deve ser maior que zero.");
+		}
+		
+		Central central = persistencia.carregarCentral();
+		Usuario noBanco = central.buscarPorEmail(normalizarEmail(usuario.getEmail()));
+		
+		if (noBanco == null) {
+			throw new AuthException("Usuário não encontrado.");
+		}
+		
+		noBanco.adicionarFichas(valor);
+		usuario.adicionarFichas(valor);
+		salvar(central);
+		
+	}
+
+	public synchronized void sacar(Usuario usuario, int valor) throws AuthException {
+		
+		if (valor <= 0) {
+			throw new AuthException("O valor deve ser maior que zero");
+		}
+		
+		if (!usuario.temFichas(valor)) {
+			throw new AuthException("Saldo insuficiente");
+		}
+		
+		Central central = persistencia.carregarCentral();
+		Usuario noBanco = central.buscarPorEmail(normalizarEmail(usuario.getEmail()));
+		
+		if (noBanco == null) {
+			throw new AuthException("Usuário não encontrado");
+		}
+		
+		noBanco.removerFichas(valor);
+		usuario.removerFichas(valor);
+		salvar(central);
+		
+	}
 }
