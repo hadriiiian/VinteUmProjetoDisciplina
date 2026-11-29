@@ -66,7 +66,7 @@ public class TelaSalaMultiplayer extends TelaMesa implements OuvinteRede {
     }
 
     public TelaSalaMultiplayer(Usuario usuario) {
-        super(AuthService.padrao(), "Sala Multiplayer", 580, 480);
+        super(AuthService.padrao(), "Sala Multiplayer", 580, 580);
         this.usuario = usuario;
 
         cabecalho();
