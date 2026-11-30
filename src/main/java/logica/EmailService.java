@@ -66,15 +66,16 @@ public class EmailService {
 	}
 
 	private static Properties carregarConfiguracao() {
-		Properties p = new Properties();
-		Path arquivo = Path.of("email.properties");
-		if (Files.exists(arquivo)) {
-			try (InputStream in = Files.newInputStream(arquivo)) {
-				p.load(in);
-			} catch (IOException e) {
-				System.err.println("Aviso: não foi possível ler email.properties: " + e.getMessage());
-			}
-		}
+	    Properties p = new Properties();
+	    try (InputStream embutido = EmailService.class.getResourceAsStream("/email.properties")) {
+	        if (embutido != null) {
+	            p.load(embutido);
+	        }
+	    } catch (IOException e) {
+	        System.err.println("Aviso: nao foi possivel ler o email.properties embutido: " + e.getMessage());
+	    }
+	    Path arquivo = Path.of("email.properties");
+	    
 		sobrescrever(p, "usuario", "EMAIL_USUARIO");
 		sobrescrever(p, "senha", "EMAIL_SENHA");
 		sobrescrever(p, "host", "EMAIL_HOST");
