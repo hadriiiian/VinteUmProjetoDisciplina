@@ -1,99 +1,89 @@
-# VinteUmProjetoDisciplina (Blackjack)
+<table>
+  <tr>
+    <td valign="top" width="210">
+      <p align="center">
+        <img src="src/main/resources/icone_vinteum_transparente.png" alt="Logo VinteUm" width="150" />
+      </p>
 
-Aplicação desktop de Blackjack (Vinte e Um) desenvolvida em Java SE 21 com interface gráfica escrita à mão em Java Swing, persistência atômica em JSON e suporte a partidas multiplayer em rede via Sockets TCP.
+      <h3>VinteUm<br/>Blackjack</h3>
 
-Projeto desenvolvido para a disciplina de Programação Orientada a Objetos (2026.2) do curso de Análise e Desenvolvimento de Sistemas no IFPB Campus Santa Rita, sob orientação do Prof. Me. Cleyton Caetano de Souza.
+      <p>
+        <img src="https://img.shields.io/badge/JAVA-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21" /><br/>
+        <img src="https://img.shields.io/badge/INTERFACE-SWING-1E6F50?style=flat-square" alt="Java Swing" /><br/>
+        <img src="https://img.shields.io/badge/REDE-SOCKETS%20TCP-2F80ED?style=flat-square" alt="Sockets TCP" />
+      </p>
 
-## Funcionalidades
+      <h4>Tecnologias</h4>
 
-- Autenticação completa com cadastro único, senha protegida por hash SHA-256, verificação de conta e recuperação de senha via código OTP de 6 dígitos enviado por e-mail.
-- Definição automática do primeiro usuário cadastrado como administrador do sistema.
-- Perfil do jogador com estatísticas, edição de nome, alteração de senha, busca de outros usuários e gerenciamento fictício de fichas (depósito e saque).
-- Modo Solo contra o croupier nos níveis Fácil, Médio e Difícil, com cálculo dinâmico do Ás (1 ou 11), apostas e registro de histórico.
-- Modo Multiplayer em rede para 2, 3 ou 4 jogadores via Sockets TCP (porta padrão `8439`), com sala de espera, apostas, turnos alternados, croupier controlado pelo servidor e suporte a servidor dedicado ou host.
-- Rankings Solo e Competitivo independentes, excluindo contas administrativas.
-- Painel administrativo para gerenciar contas (promover ou rebaixar administradores, ativar ou inativar jogadores preservando histórico) e enviar avisos.
-- Persistência em arquivo único (`central.json`) com gravação atômica via arquivo temporário.
+      <p>
+        <img src="https://img.shields.io/badge/Java_SE_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java SE 21" />
+        <img src="https://img.shields.io/badge/Java_Swing-2E7D32?style=flat-square" alt="Java Swing" />
+        <img src="https://img.shields.io/badge/POO-6A1B9A?style=flat-square" alt="POO" />
+        <img src="https://img.shields.io/badge/Gson_2.14-4285F4?style=flat-square&logo=google&logoColor=white" alt="Gson" />
+        <img src="https://img.shields.io/badge/JavaMail-D14836?style=flat-square&logo=gmail&logoColor=white" alt="JavaMail" />
+        <img src="https://img.shields.io/badge/Eclipse_IDE-2C2255?style=flat-square&logo=eclipseide&logoColor=white" alt="Eclipse" />
+        <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
+      </p>
 
-## Tecnologias e Bibliotecas
+      <h4>Equipe</h4>
 
-- **Java SE 21** (`javax.swing`, `java.awt`, `java.net.Socket`, `java.time`, `java.security.MessageDigest`)
-- **Eclipse IDE** (projeto Java puro, sem Maven)
-- **Bibliotecas em `lib/`:**
-  - `gson-2.14.0.jar` (serialização e desserialização de `central.json`)
-  - `javax.mail-1.6.2.jar` e `activation-1.1.1.jar` (envio de e-mails via SMTP)
+      <p>
+        <b>Hádrian Renê</b><br/>
+        <b>Eduardo Hipólito</b><br/>
+        <b>João Augusto</b>
+      </p>
+    </td>
+    <td valign="top">
 
-## Estrutura do Projeto
+## VinteUm (Blackjack) · Java 21 · Swing · Sockets TCP · POO
 
-```text
-VinteUmProjetoDisciplina/
-├── lib/                       # Bibliotecas externas (.jar)
-├── src/main/
-│   ├── java/
-│   │   ├── app/               # Ponto de entrada (Main.java) e classes de teste
-│   │   ├── dados/             # Persistência atômica em JSON (Persistencia.java)
-│   │   ├── gui/               # Interfaces gráficas em Swing puro e controlador de rede
-│   │   ├── logica/            # Regras do jogo, AuthService, EmailService, Sessao, AdminController
-│   │   ├── modelo/            # Central, Usuario, Carta, Baralho, Mao, Partida, Aviso e enums
-│   │   └── rede/              # Protocolo, Servidor, ClienteHandler, GerenciadorClientes e ClienteRede
-│   └── resources/             # Cartas do baralho, ícones, fundos de mesa e fonte Henny Penny
-├── VinteUmSemLookAndFeel.jar  # Executável principal da aplicação
-└── VinteUmServidor.jar        # Executável do servidor dedicado multiplayer
-```
+### Principais funcionalidades
 
-## Como Executar
+- 🃏 **Modo Solo** contra o croupier nos níveis Fácil, Médio e Difícil, com cálculo dinâmico do Ás (1 ou 11), apostas e histórico de partidas
+- 🌐 **Multiplayer em rede** para 2, 3 ou 4 jogadores via Sockets TCP (porta `8439`), com sala de espera, turnos alternados, croupier no servidor e suporte a servidor dedicado ou host
+- 🔐 **Autenticação e segurança** com cadastro único, senha em hash SHA-256, verificação de conta e recuperação de senha via código OTP de 6 dígitos enviado por e-mail
+- 🏆 **Rankings e perfil** com tabelas Solo e Competitivo independentes (excluindo administradores), busca de jogadores, edição de conta e saldo fictício de fichas
+- 🛡️ **Painel administrativo** com definição automática do primeiro usuário como admin, promoção de contas, ativação ou inativação preservando histórico e envio de avisos
+- 💾 **Persistência atômica** em arquivo único (`central.json`) utilizando Google Gson e gravação segura via arquivo temporário
 
-### 1. Pelos arquivos `.jar`
+### 🎓 Contexto acadêmico
 
-Certifique-se de ter o **Java 21** instalado.
+Projeto da disciplina de **Programação Orientada a Objetos (2026.2)** no curso de Análise e Desenvolvimento de Sistemas (IFPB Campus Santa Rita), orientado pelo Prof. Me. Cleyton Caetano de Souza.
 
-Para abrir o jogo (cliente):
+### 📁 Estrutura do projeto
+
+| Pacote / Arquivo | Descrição |
+| --- | --- |
+| `src/main/java/app` | Ponto de entrada (`Main.java`) e rotinas de teste |
+| `src/main/java/modelo` | `Central`, `Usuario`, `Carta`, `Baralho`, `Mao`, `Partida`, `Aviso` e enums |
+| `src/main/java/logica` | Regras de jogo, `AuthService`, `EmailService`, `Sessao` e `AdminController` |
+| `src/main/java/dados` | Persistência atômica em JSON (`Persistencia.java`) |
+| `src/main/java/rede` | `Protocolo`, `Servidor`, `ClienteHandler`, `GerenciadorClientes` e `ClienteRede` |
+| `src/main/java/gui` | Telas escritas à mão em Java Swing e `ControladorJogoRede` |
+| `src/main/resources` | Baralho em português, fundos de mesa, ícones e fonte `Henny Penny` |
+| `lib/` | `gson-2.14.0.jar`, `javax.mail-1.6.2.jar` e `activation-1.1.1.jar` |
+
+### 🚀 Como executar
+
+Com **Java 21** instalado, execute diretamente pelos arquivos `.jar` na raiz do repositório:
 
 ```bash
+# Abrir o cliente do jogo
 java -jar VinteUmSemLookAndFeel.jar
-```
 
-Para iniciar o servidor dedicado multiplayer (porta padrão `8439`):
-
-```bash
+# Subir o servidor dedicado multiplayer (porta padrão 8439)
 java -jar VinteUmServidor.jar
-```
 
-Também é possível subir o servidor em modo console diretamente pelo `Main` passando a flag `--servidor` (e uma porta opcional):
-
-```bash
+# Alternativa: iniciar o servidor em console via Main
 java -cp "bin;lib/*" app.Main --servidor 8439
 ```
 
-### 2. Pelo Eclipse IDE
+Para rodar no **Eclipse IDE**, importe o projeto (`File > Open Projects from File System...`), verifique o JRE **JavaSE-21** com as bibliotecas da pasta `lib/` no Build Path e execute `app.Main`.
 
-1. Importe o diretório do projeto no Eclipse (`File > Open Projects from File System...`).
-2. Confirme que o JRE do projeto está apontando para o **JavaSE-21** e que os `.jar` da pasta `lib/` estão no Build Path.
-3. Execute a classe `app.Main`.
+### ✉️ E-mail e persistência
 
-## Configuração de E-mail (Opcional)
+O envio de códigos via SMTP pode ser configurado criando `email.properties` na raiz (com `EMAIL_USUARIO`, `EMAIL_SENHA`, `EMAIL_HOST` e `EMAIL_PORTA`) ou pelas mesmas variáveis de ambiente. Sem configuração, o sistema entra automaticamente em `[EMAIL - MODO DEV]` e exibe o código no console. Os dados ficam salvos em `central.json` na raiz de execução.
 
-O envio de códigos de verificação e recuperação de senha utiliza SMTP via JavaMail. Você pode configurar as credenciais de duas formas:
-
-1. Criando ou editando o arquivo `email.properties` na raiz do projeto:
-
-```properties
-EMAIL_USUARIO=seu_email@gmail.com
-EMAIL_SENHA=sua_senha_de_app
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORTA=587
-```
-
-2. Ou definindo as variáveis de ambiente `EMAIL_USUARIO`, `EMAIL_SENHA`, `EMAIL_HOST` e `EMAIL_PORTA`.
-
-Caso nenhuma configuração seja informada, o sistema opera automaticamente em modo de desenvolvimento (`[EMAIL - MODO DEV]`), imprimindo o código de verificação no console.
-
-## Persistência
-
-Os dados de usuários, partidas solo, partidas multiplayer e avisos são salvos automaticamente no arquivo `central.json`, criado na raiz de execução do projeto.
-
-## Equipe
-
-- **Hádrian Renê**
-- **Eduardo Hipólito**
-- **João Augusto dos Santos**
+    </td>
+  </tr>
+</table>
